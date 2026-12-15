@@ -15,13 +15,13 @@ A warm, editorial Obsidian theme inspired by Claude / Anthropic.
 
 The active vault (`Learning`) loads this repository directly through a symlink:
 
-`Learning/.obsidian/themes/Claude` → `Project/claude-obsidian-theme`
+`Learning/.obsidian/themes/Claude` → `Project/Theme_Project/obsidian`
 
 ## Git workflow
 
 - `main` is the stable mainline (what Obsidian currently renders).
 - `dev` is checked out in a separate worktree for ongoing development:
-  `Project/claude-obsidian-theme-dev`
+  `Project/Theme_Project-dev`
 - Work in the dev worktree, test, then merge back to `main`.
 
 ## Preview theme in another vault
