@@ -70,7 +70,7 @@ body {
   --claude-sidebar: #f2eee4;
   --claude-surface: #fffcf5;
   --claude-surface-2: #f3efe5;
-  --claude-code-bg: #f1ede2;
+  --claude-code-bg: #f2eee4;
   --claude-border: #e4ded1;
   --claude-border-strong: #d3ccbc;
   --claude-text: #171512;
@@ -373,7 +373,7 @@ body {
   --claude-sidebar: #181512;
   --claude-surface: #26221e;
   --claude-surface-2: #2f2a25;
-  --claude-code-bg: #151210;
+  --claude-code-bg: #181512;
   --claude-border: #38322b;
   --claude-border-strong: #4d453b;
   --claude-text: #f4efe6;
