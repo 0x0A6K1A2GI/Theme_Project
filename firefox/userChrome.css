@@ -1,0 +1,536 @@
+/* ==========================================================================
+   Claude · 暖纸 — Firefox chrome theme
+   Matches the Obsidian / T3 Code Claude paper palette.
+   Requires: about:config → toolkit.legacyUserProfileCustomizations.stylesheets = true
+   No font-family / font-size overrides on purpose.
+   ========================================================================== */
+
+:root {
+  --claude-bg: #faf7f0;
+  --claude-bg-alt: #f2eee4;
+  --claude-surface: #fffcf5;
+  --claude-text: #171512;
+  --claude-text-2: #3d3a34;
+  --claude-muted: #69645a;
+  --claude-border: #e4ded1;
+  --claude-border-strong: #d3ccbc;
+  --claude-accent: #b85534;
+  --claude-accent-hover: #c46342;
+  --claude-accent-soft: rgba(184, 85, 52, 0.12);
+  --claude-accent-soft-hover: rgba(184, 85, 52, 0.18);
+  --claude-hover: rgba(20, 20, 19, 0.045);
+  --claude-selection: rgba(184, 85, 52, 0.22);
+  --claude-code-bg: #f2eee4;
+  --claude-code-text: #9a4e33;
+  --claude-shadow: 0 2px 8px rgba(20, 20, 19, 0.08);
+  --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'%20opacity%3D'0.16'%2F%3E%3C%2Fsvg%3E");
+  --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'%20opacity%3D'0.16'%2F%3E%3C%2Fsvg%3E");
+
+  /* Firefox theme variables */
+  --lwt-accent-color: var(--claude-bg) !important;
+  --lwt-text-color: var(--claude-text) !important;
+  --toolbar-bgcolor: var(--claude-bg-alt) !important;
+  --toolbar-color: var(--claude-text) !important;
+  --toolbarbutton-icon-fill: var(--claude-text-2) !important;
+  --toolbarbutton-hover-background: var(--claude-hover) !important;
+  --toolbarbutton-active-background: var(--claude-accent-soft) !important;
+  --tab-selected-bgcolor: var(--claude-bg) !important;
+  --tab-selected-textcolor: var(--claude-text) !important;
+  --tab-selected-color: var(--claude-text) !important;
+  --arrowpanel-background: var(--claude-surface) !important;
+  --arrowpanel-color: var(--claude-text) !important;
+  --arrowpanel-border-color: var(--claude-border) !important;
+  --panel-background: var(--claude-surface) !important;
+  --panel-color: var(--claude-text) !important;
+  --panel-border-color: var(--claude-border) !important;
+  --input-bgcolor: var(--claude-surface) !important;
+  --input-color: var(--claude-text) !important;
+  --border-color: var(--claude-border) !important;
+  --button-bgcolor: var(--claude-surface) !important;
+  --button-color: var(--claude-text) !important;
+  --button-hover-bgcolor: var(--claude-bg-alt) !important;
+  --button-active-bgcolor: var(--claude-accent-soft) !important;
+  --focus-outline-color: var(--claude-accent) !important;
+  --sidebar-background-color: var(--claude-bg-alt) !important;
+  --sidebar-text-color: var(--claude-text) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --claude-bg: #1e1b18;
+    --claude-bg-alt: #181512;
+    --claude-surface: #26221e;
+    --claude-text: #f4efe6;
+    --claude-text-2: #d7d0c4;
+    --claude-muted: #a69e92;
+    --claude-border: #38322b;
+    --claude-border-strong: #4d453b;
+    --claude-accent: #d97757;
+    --claude-accent-hover: #e28b6d;
+    --claude-accent-soft: rgba(217, 119, 87, 0.16);
+    --claude-accent-soft-hover: rgba(217, 119, 87, 0.24);
+    --claude-hover: rgba(245, 244, 239, 0.06);
+    --claude-selection: rgba(217, 119, 87, 0.28);
+    --claude-code-bg: #181512;
+    --claude-code-text: #e6a48b;
+    --claude-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Window / toolbars / tabs
+   -------------------------------------------------------------------------- */
+
+#main-window,
+#browser {
+  background-color: var(--claude-bg) !important;
+}
+
+#navigator-toolbox {
+  background-color: var(--claude-bg-alt) !important;
+  background-image: var(--claude-fiber-image), var(--claude-mottle-image) !important;
+  background-repeat: repeat, repeat !important;
+  background-size: 320px 320px, 600px 600px !important;
+  border-bottom: 1px solid var(--claude-border) !important;
+  color: var(--claude-text) !important;
+}
+
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar,
+#toolbar-menubar {
+  background-color: transparent !important;
+  color: var(--claude-text) !important;
+}
+
+#TabsToolbar {
+  padding-top: 3px !important;
+}
+
+.tabbrowser-tab {
+  padding-inline: 2px !important;
+}
+
+.tab-background {
+  border-radius: 8px 8px 0 0 !important;
+  margin-block: 3px 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected]) {
+  background-color: var(--claude-hover) !important;
+}
+
+.tabbrowser-tab > .tab-stack > .tab-background[selected] {
+  background-color: var(--claude-bg) !important;
+  box-shadow: inset 0 2px 0 0 var(--claude-accent), 0 0 0 1px var(--claude-border) !important;
+}
+
+.tab-label {
+  color: var(--claude-muted) !important;
+}
+
+.tabbrowser-tab[selected] .tab-label {
+  color: var(--claude-text) !important;
+}
+
+.tab-close-button:hover {
+  background-color: var(--claude-hover) !important;
+  border-radius: 6px !important;
+}
+
+#tabs-newtab-button:hover,
+#new-tab-button:hover {
+  background-color: var(--claude-hover) !important;
+  border-radius: 8px !important;
+}
+
+/* Toolbar buttons & icons */
+toolbarbutton,
+.toolbarbutton-1 {
+  border-radius: 8px !important;
+}
+
+.toolbarbutton-1 > .toolbarbutton-icon,
+.toolbarbutton-1 > .toolbarbutton-badge-stack,
+toolbar .toolbarbutton-1 > .toolbarbutton-icon {
+  border-radius: 8px !important;
+}
+
+.toolbarbutton-1:hover:not([disabled]) {
+  background-color: var(--claude-hover) !important;
+  color: var(--claude-accent) !important;
+}
+
+.toolbarbutton-1[open="true"],
+.toolbarbutton-1:active:not([disabled]) {
+  background-color: var(--claude-accent-soft) !important;
+}
+
+#back-button:hover:not([disabled]),
+#forward-button:hover:not([disabled]),
+#reload-button:hover:not([disabled]),
+#stop-button:hover:not([disabled]),
+#home-button:hover:not([disabled]) {
+  background-color: var(--claude-hover) !important;
+  border-radius: 8px !important;
+}
+
+#PanelUI-menu-button:hover,
+#unified-extensions-button:hover {
+  background-color: var(--claude-hover) !important;
+  border-radius: 8px !important;
+}
+
+/* Bookmark toolbar */
+toolbarbutton.bookmark-item {
+  border-radius: 6px !important;
+  color: var(--claude-text-2) !important;
+}
+
+toolbarbutton.bookmark-item:hover {
+  background-color: var(--claude-hover) !important;
+  color: var(--claude-text) !important;
+}
+
+#PlacesToolbarItems > .bookmark-item[open="true"] {
+  background-color: var(--claude-accent-soft) !important;
+}
+
+toolbarseparator {
+  border-color: var(--claude-border) !important;
+  margin-inline: 6px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Address bar & urlbar results
+   -------------------------------------------------------------------------- */
+
+#urlbar {
+  color: var(--claude-text) !important;
+}
+
+#urlbar-background {
+  background-color: var(--claude-surface) !important;
+  border: 1px solid var(--claude-border) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--claude-edge-light) !important;
+}
+
+#urlbar:hover > #urlbar-background {
+  border-color: var(--claude-border-strong) !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background,
+#urlbar:focus-within > #urlbar-background {
+  border-color: var(--claude-accent) !important;
+  box-shadow: var(--claude-edge-light) !important;
+  outline: none !important;
+}
+
+#urlbar-input {
+  color: var(--claude-text) !important;
+}
+
+#urlbar-input::placeholder {
+  color: var(--claude-muted) !important;
+  opacity: 1 !important;
+}
+
+#urlbar .urlbar-input-box .urlbar-input::placeholder {
+  color: var(--claude-muted) !important;
+}
+
+#identity-box,
+#tracking-protection-icon-container,
+#page-action-buttons {
+  color: var(--claude-muted) !important;
+}
+
+#identity-box:hover,
+#tracking-protection-icon-container:hover,
+#page-action-buttons > #star-button-box:hover {
+  background-color: var(--claude-hover) !important;
+  border-radius: 6px !important;
+}
+
+.urlbarView {
+  background-color: var(--claude-surface) !important;
+  color: var(--claude-text) !important;
+  border: 1px solid var(--claude-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--claude-shadow) !important;
+  padding: 4px !important;
+}
+
+.urlbarView-row {
+  border-radius: 8px !important;
+}
+
+.urlbarView-row:hover {
+  background-color: var(--claude-hover) !important;
+}
+
+.urlbarView-row[selected] {
+  background-color: var(--claude-accent-soft) !important;
+}
+
+.urlbarView-title {
+  color: var(--claude-text) !important;
+}
+
+.urlbarView-url {
+  color: var(--claude-muted) !important;
+}
+
+.urlbarView-row[type="tip"] {
+  color: var(--claude-text-2) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar / panels / findbar / status
+   -------------------------------------------------------------------------- */
+
+#sidebar-box {
+  background-color: var(--claude-bg-alt) !important;
+  background-image: var(--claude-fiber-image), var(--claude-mottle-image) !important;
+  background-repeat: repeat, repeat !important;
+  background-size: 320px 320px, 600px 600px !important;
+  color: var(--claude-text) !important;
+}
+
+#sidebar-header {
+  background-color: transparent !important;
+  color: var(--claude-text) !important;
+  border-bottom: 1px solid var(--claude-border) !important;
+}
+
+#sidebar-title {
+  color: var(--claude-text) !important;
+}
+
+#sidebar-splitter {
+  border-color: var(--claude-border) !important;
+  background-color: var(--claude-border) !important;
+}
+
+#sidebar-search-container {
+  padding: 6px !important;
+}
+
+#sidebar-search-container textbox,
+#sidebar-search-container input,
+#search-box {
+  background-color: var(--claude-surface) !important;
+  color: var(--claude-text) !important;
+  border: 1px solid var(--claude-border) !important;
+  border-radius: 8px !important;
+}
+
+#sidebar-search-container textbox:focus-within,
+#sidebar-search-container input:focus,
+#search-box:focus {
+  border-color: var(--claude-accent) !important;
+  outline: none !important;
+}
+
+#sidebar-box treechildren::-moz-tree-row(hover) {
+  background-color: var(--claude-hover) !important;
+  border-radius: 6px !important;
+}
+
+#sidebar-box treechildren::-moz-tree-row(selected) {
+  background-color: var(--claude-accent-soft) !important;
+  border-radius: 6px !important;
+}
+
+#sidebar-box treechildren::-moz-tree-cell-text {
+  color: var(--claude-text-2) !important;
+}
+
+#sidebar-box treechildren::-moz-tree-cell-text(selected) {
+  color: var(--claude-text) !important;
+}
+
+#findbar {
+  background-color: var(--claude-surface) !important;
+  color: var(--claude-text) !important;
+  border-top: 1px solid var(--claude-border) !important;
+}
+
+.findbar-textbox {
+  background-color: var(--claude-bg) !important;
+  color: var(--claude-text) !important;
+  border: 1px solid var(--claude-border) !important;
+  border-radius: 8px !important;
+}
+
+.findbar-textbox:focus {
+  border-color: var(--claude-accent) !important;
+  outline: none !important;
+}
+
+#statuspanel-label {
+  background-color: var(--claude-surface) !important;
+  color: var(--claude-text) !important;
+  border: 1px solid var(--claude-border) !important;
+  border-radius: 6px !important;
+  box-shadow: var(--claude-shadow) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Menus, popups, arrow panels
+   -------------------------------------------------------------------------- */
+
+panel {
+  --panel-background: var(--claude-surface) !important;
+  --panel-color: var(--claude-text) !important;
+  --panel-border-color: var(--claude-border) !important;
+  --panel-border-radius: 12px !important;
+}
+
+panelview,
+.panel-subview-body,
+panelmultiview {
+  background-color: var(--claude-surface) !important;
+  color: var(--claude-text) !important;
+}
+
+.panel-header {
+  background-color: transparent !important;
+  color: var(--claude-text) !important;
+  border-bottom: 1px solid var(--claude-border) !important;
+}
+
+.subviewbutton {
+  border-radius: 8px !important;
+  color: var(--claude-text) !important;
+}
+
+.subviewbutton:hover {
+  background-color: var(--claude-hover) !important;
+}
+
+.subviewbutton[checked="true"] {
+  background-color: var(--claude-accent-soft) !important;
+}
+
+.panel-subview-body toolbarbutton:hover {
+  background-color: var(--claude-hover) !important;
+  border-radius: 8px !important;
+}
+
+menupopup {
+  --panel-background: var(--claude-surface) !important;
+  --panel-color: var(--claude-text) !important;
+  --panel-border-color: var(--claude-border) !important;
+  --panel-border-radius: 10px !important;
+  appearance: none !important;
+  background-color: var(--claude-surface) !important;
+  color: var(--claude-text) !important;
+  border: 1px solid var(--claude-border) !important;
+  border-radius: 10px !important;
+  padding: 4px !important;
+  box-shadow: var(--claude-shadow) !important;
+}
+
+menu,
+menuitem {
+  appearance: none !important;
+  color: var(--claude-text) !important;
+  border-radius: 6px !important;
+  padding: 4px 8px !important;
+}
+
+menu:hover,
+menuitem:hover,
+menu[_moz-menuactive="true"],
+menuitem[_moz-menuactive="true"],
+menuitem.selected {
+  background-color: var(--claude-accent-soft) !important;
+  color: var(--claude-text) !important;
+}
+
+menu[disabled="true"],
+menuitem[disabled="true"] {
+  color: var(--claude-muted) !important;
+  opacity: 0.6 !important;
+}
+
+menuseparator {
+  border-color: var(--claude-border) !important;
+  margin: 4px 6px !important;
+  padding: 0 !important;
+}
+
+menuitem[type="checkbox"][checked="true"],
+menuitem[type="radio"][checked="true"] {
+  background-color: var(--claude-accent-soft) !important;
+}
+
+/* Notification bars */
+notificationbox,
+.notificationbox-stack {
+  --infoBar-background-color: var(--claude-surface) !important;
+  --infoBar-text-color: var(--claude-text) !important;
+}
+
+notification-message,
+notification {
+  border-radius: 10px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Selection, scrollbars
+   -------------------------------------------------------------------------- */
+
+::selection {
+  background-color: var(--claude-selection) !important;
+  color: var(--claude-text) !important;
+}
+
+* {
+  scrollbar-color: var(--claude-border-strong) transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Tear-down fixes for stock styles that fight the paper palette
+   -------------------------------------------------------------------------- */
+
+#navigator-toolbox::after {
+  border-bottom: none !important;
+}
+
+#navigator-toolbox:-moz-lwtheme {
+  background-color: var(--claude-bg-alt) !important;
+}
+
+#nav-bar {
+  box-shadow: none !important;
+}
+
+#TabsToolbar {
+  box-shadow: none !important;
+}
+
+#titlebar,
+#titlebar-buttonbox {
+  background-color: transparent !important;
+  color: var(--claude-text) !important;
+}
+
+.titlebar-button {
+  border-radius: 6px !important;
+}
+
+.titlebar-button:hover {
+  background-color: var(--claude-hover) !important;
+}
+
+.titlebar-close:hover {
+  background-color: rgba(184, 85, 52, 0.22) !important;
+}
