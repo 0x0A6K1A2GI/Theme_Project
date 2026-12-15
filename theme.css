@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Claude for Obsidian · v3.0.0
-   A warm, editorial palette inspired by Claude / Anthropic.
+   Claude for Obsidian · v3.1.0 (paper edition)
+   A warm, tactile paper-inspired palette by Claude / Anthropic.
 
-   Scope: colors, surfaces, borders, radius, shadows and spacing ONLY.
+   Scope: colors, surfaces, paper texture, borders, radius, shadows and spacing ONLY.
    This theme contains zero font-family, font-size, font-weight or
    letter-spacing declarations — all typography comes from Obsidian and your
    Appearance settings.
@@ -22,6 +22,14 @@ settings:
     max: 16
     step: 1
     format: px
+  -
+    id: claude-grain-opacity
+    title: Paper grain opacity
+    type: variable-number-slider
+    default: 0.045
+    min: 0
+    max: 0.12
+    step: 0.005
 */
 
 /* --------------------------------------------------------------------------
@@ -43,6 +51,10 @@ body {
   --accent-h: 15;
   --accent-s: 56%;
   --accent-l: 46%;
+
+  /* Paper grain overlay (SVG fractal noise, tiled) */
+  --claude-grain-opacity: 0.045;
+  --claude-grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
 }
 
 /* --------------------------------------------------------------------------
@@ -51,18 +63,18 @@ body {
 
 .theme-light {
   /* Claude surface scale */
-  --claude-bg: #faf9f5;
-  --claude-bg-alt: #f4f2ec;
-  --claude-sidebar: #f3f1ea;
-  --claude-surface: #fffefa;
-  --claude-surface-2: #f4f2ec;
-  --claude-code-bg: #f0eee6;
-  --claude-border: #e6e3d8;
-  --claude-border-strong: #d5d1c4;
-  --claude-text: #141413;
-  --claude-text-2: #3d3d3a;
-  --claude-muted: #66655e;
-  --claude-faint: #95938b;
+  --claude-bg: #faf7f0;
+  --claude-bg-alt: #f3efe5;
+  --claude-sidebar: #f2eee4;
+  --claude-surface: #fffcf5;
+  --claude-surface-2: #f3efe5;
+  --claude-code-bg: #f1ede2;
+  --claude-border: #e4ded1;
+  --claude-border-strong: #d3ccbc;
+  --claude-text: #171512;
+  --claude-text-2: #3d3a34;
+  --claude-muted: #69645a;
+  --claude-faint: #979188;
   --claude-accent: #b85534;
   --claude-accent-hover: #c46342;
   --claude-accent-soft: rgba(184, 85, 52, 0.09);
@@ -71,6 +83,13 @@ body {
   --claude-hover: rgba(20, 20, 19, 0.042);
   --claude-active: rgba(184, 85, 52, 0.105);
   --claude-flash: rgba(184, 85, 52, 0.14);
+  --claude-fibers:
+    repeating-linear-gradient(0deg, rgba(120, 95, 60, 0.014) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(120, 95, 60, 0.01) 0 1px, transparent 1px 7px);
+  --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 251, 238, 0.55), transparent 62%);
+  --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --claude-letterpress: 0 1px 0 rgba(255, 255, 255, 0.5);
+  --claude-link-underline: rgba(166, 75, 42, 0.35);
 
   /* Core surfaces */
   --background-primary: var(--claude-bg);
@@ -100,8 +119,8 @@ body {
   --text-warning: #8a6519;
   --text-selection: var(--claude-selection);
   --text-selection-active: rgba(184, 85, 52, 0.28);
-  --text-highlight-bg: rgba(217, 119, 87, 0.26);
-  --text-highlight-bg-active: rgba(217, 119, 87, 0.4);
+  --text-highlight-bg: rgba(232, 183, 94, 0.36);
+  --text-highlight-bg-active: rgba(232, 183, 94, 0.52);
 
   /* Interactive & accent */
   --interactive-normal: var(--claude-surface);
@@ -180,12 +199,12 @@ body {
   --table-border-width: 1px;
 
   /* Tags — neutral chips, accent on hover */
-  --tag-background: #efede5;
+  --tag-background: #eeeae0;
   --tag-background-hover: var(--claude-accent-soft-hover);
-  --tag-color: #5d5c56;
+  --tag-color: #5d584f;
   --tag-color-hover: #8a3d21;
-  --tag-border-color: transparent;
-  --tag-border-color-hover: transparent;
+  --tag-border-color: rgba(120, 95, 60, 0.14);
+  --tag-border-color-hover: rgba(184, 85, 52, 0.3);
   --tag-radius: 6px;
   --tag-padding-x: 8px;
   --tag-padding-y: 2px;
@@ -348,18 +367,18 @@ body {
    -------------------------------------------------------------------------- */
 
 .theme-dark {
-  --claude-bg: #1f1e1d;
-  --claude-bg-alt: #181817;
-  --claude-sidebar: #191918;
-  --claude-surface: #262624;
-  --claude-surface-2: #2e2d2b;
-  --claude-code-bg: #161615;
-  --claude-border: #353431;
-  --claude-border-strong: #4a4844;
-  --claude-text: #f5f4ef;
-  --claude-text-2: #d8d6ce;
-  --claude-muted: #a6a49c;
-  --claude-faint: #7b7972;
+  --claude-bg: #1e1b18;
+  --claude-bg-alt: #171512;
+  --claude-sidebar: #181512;
+  --claude-surface: #26221e;
+  --claude-surface-2: #2f2a25;
+  --claude-code-bg: #151210;
+  --claude-border: #38322b;
+  --claude-border-strong: #4d453b;
+  --claude-text: #f4efe6;
+  --claude-text-2: #d7d0c4;
+  --claude-muted: #a69e92;
+  --claude-faint: #7c7468;
   --claude-accent: #d97757;
   --claude-accent-hover: #e28b6d;
   --claude-accent-soft: rgba(217, 119, 87, 0.13);
@@ -368,6 +387,13 @@ body {
   --claude-hover: rgba(245, 244, 239, 0.055);
   --claude-active: rgba(217, 119, 87, 0.14);
   --claude-flash: rgba(217, 119, 87, 0.2);
+  --claude-fibers:
+    repeating-linear-gradient(0deg, rgba(235, 215, 180, 0.012) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(235, 215, 180, 0.008) 0 1px, transparent 1px 7px);
+  --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 235, 205, 0.035), transparent 62%);
+  --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  --claude-letterpress: 0 1px 0 rgba(0, 0, 0, 0.35);
+  --claude-link-underline: rgba(232, 161, 132, 0.35);
 
   --background-primary: var(--claude-bg);
   --background-primary-alt: var(--claude-surface);
@@ -395,8 +421,8 @@ body {
   --text-warning: #d9b86c;
   --text-selection: var(--claude-selection);
   --text-selection-active: rgba(217, 119, 87, 0.36);
-  --text-highlight-bg: rgba(217, 119, 87, 0.3);
-  --text-highlight-bg-active: rgba(217, 119, 87, 0.46);
+  --text-highlight-bg: rgba(217, 184, 108, 0.28);
+  --text-highlight-bg-active: rgba(217, 184, 108, 0.42);
 
   --interactive-normal: var(--claude-surface);
   --interactive-hover: var(--claude-surface-2);
@@ -468,12 +494,12 @@ body {
   --table-row-alt-background: rgba(245, 244, 239, 0.025);
   --table-border-width: 1px;
 
-  --tag-background: #2e2d2b;
+  --tag-background: #2f2a25;
   --tag-background-hover: var(--claude-accent-soft-hover);
-  --tag-color: #c7c5bd;
+  --tag-color: #cbc3b6;
   --tag-color-hover: #f2b59c;
-  --tag-border-color: transparent;
-  --tag-border-color-hover: transparent;
+  --tag-border-color: rgba(245, 244, 239, 0.08);
+  --tag-border-color-hover: rgba(217, 119, 87, 0.32);
   --tag-radius: 6px;
   --tag-padding-x: 8px;
   --tag-padding-y: 2px;
@@ -622,12 +648,56 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   4. Workspace chrome
+   3b. Paper texture layer
    -------------------------------------------------------------------------- */
 
+/* Fine grain over the whole window (pointer-events: none). */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  background-image: var(--claude-grain-image);
+  background-size: 220px 220px;
+  opacity: var(--claude-grain-opacity);
+  mix-blend-mode: multiply;
+}
+
+body.theme-dark::after {
+  mix-blend-mode: soft-light;
+  opacity: calc(var(--claude-grain-opacity) * 1.5);
+}
+
+/* Paper fibers + a soft warm light sweep anchored to the viewport. */
 .workspace {
   background-color: var(--background-primary);
+  background-image: var(--claude-fibers), var(--claude-paper-glow);
+  background-attachment: fixed;
 }
+
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  background-color: var(--background-secondary);
+  background-image: var(--claude-fibers);
+  background-attachment: fixed;
+}
+
+/* Let the paper sheet show through panes instead of flat fills. */
+.workspace-leaf,
+.workspace-tabs,
+.workspace-leaf-content,
+.view-content {
+  background-color: transparent;
+}
+
+.view-header {
+  background-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   4. Workspace chrome
+   -------------------------------------------------------------------------- */
 
 .workspace-split.mod-left-split,
 .workspace-split.mod-right-split {
@@ -697,7 +767,7 @@ body {
 /* View header & status bar */
 .view-header {
   border-bottom: 1px solid var(--background-modifier-border);
-  background-color: var(--background-primary);
+  background-color: transparent;
 }
 
 .view-header-title-container:not(.mod-at-end)::after {
@@ -797,9 +867,25 @@ body {
 .cm-hmd-internal-link {
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
+  text-decoration-color: var(--claude-link-underline);
+}
+
+.markdown-rendered a:hover {
+  text-decoration-color: currentColor;
 }
 
 /* Headings — spacing only (live preview + reading view keep native fonts/sizes) */
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.cm-header-1,
+.cm-header-2,
+.cm-header-3,
+.cm-header-4 {
+  text-shadow: var(--claude-letterpress);
+}
+
 .markdown-rendered h1,
 .markdown-preview-view h1 {
   margin-block: 1em 0.5em;
@@ -850,7 +936,7 @@ body {
   border: 1px solid var(--background-modifier-border);
   border-radius: var(--radius-l);
   padding: 14px 16px;
-  box-shadow: none;
+  box-shadow: var(--claude-edge-light);
 }
 
 .markdown-rendered pre code {
@@ -957,7 +1043,7 @@ mark {
   padding: var(--callout-padding);
   margin-block: 1em;
   mix-blend-mode: normal;
-  box-shadow: none;
+  box-shadow: var(--claude-edge-light);
 }
 
 .theme-dark .callout {
@@ -988,6 +1074,7 @@ mark {
 .markdown-rendered th {
   background-color: var(--table-header-background);
   text-align: left;
+  border-bottom: 1px solid var(--claude-border-strong);
 }
 
 .markdown-rendered th,
@@ -1008,16 +1095,18 @@ a.tag,
 .cm-hashtag {
   background-color: var(--tag-background);
   color: var(--tag-color);
-  border: none;
+  border: 1px solid var(--tag-border-color);
   border-radius: var(--tag-radius);
   padding: var(--tag-padding-y) var(--tag-padding-x);
   text-decoration: none;
-  transition: background-color 120ms ease, color 120ms ease;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
 }
 
-a.tag:hover {
+a.tag:hover,
+.cm-hashtag:hover {
   background-color: var(--tag-background-hover);
   color: var(--tag-color-hover);
+  border-color: var(--tag-border-color-hover);
 }
 
 .markdown-rendered .task-list-item-checkbox,
@@ -1105,14 +1194,14 @@ select:focus {
   border: 1px solid var(--modal-border-color);
   border-radius: var(--modal-radius);
   background-color: var(--modal-background);
-  box-shadow: var(--shadow-l);
+  box-shadow: var(--shadow-l), var(--claude-edge-light);
 }
 
 .prompt {
   border: 1px solid var(--prompt-border-color);
   border-radius: var(--prompt-radius);
   background-color: var(--modal-background);
-  box-shadow: var(--shadow-l);
+  box-shadow: var(--shadow-l), var(--claude-edge-light);
 }
 
 .prompt-input {
@@ -1143,7 +1232,7 @@ select:focus {
   background-color: var(--menu-background);
   border: 1px solid var(--menu-border-color);
   border-radius: var(--menu-radius);
-  box-shadow: var(--shadow-m);
+  box-shadow: var(--shadow-m), var(--claude-edge-light);
   padding: 4px;
 }
 
@@ -1281,6 +1370,10 @@ select:focus {
 }
 
 @media print {
+  body::after {
+    display: none;
+  }
+
   body {
     --background-primary: #ffffff;
     --text-normal: #141413;
