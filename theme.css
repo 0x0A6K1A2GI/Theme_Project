@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Claude for Obsidian · v3.2.0 (paper edition)
+   Claude for Obsidian · v3.3.0 (paper edition)
    A warm, tactile paper-inspired palette by Claude / Anthropic.
 
    Scope: colors, surfaces, paper texture, borders, radius, shadows and spacing ONLY.
@@ -90,6 +90,7 @@ body {
   --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.65);
   --claude-letterpress: 0 1px 0 rgba(255, 255, 255, 0.5);
   --claude-link-underline: rgba(166, 75, 42, 0.35);
+  --claude-accent-line: rgba(184, 85, 52, 0.28);
 
   /* Core surfaces */
   --background-primary: var(--claude-bg);
@@ -233,7 +234,7 @@ body {
   --indentation-guide-width: 1px;
 
   /* Lists: quiet markers, accent checkboxes */
-  --list-marker-color: var(--claude-faint);
+  --list-marker-color: var(--claude-accent);
   --list-marker-color-hover: var(--claude-text);
   --list-marker-color-collapsed: var(--claude-faint);
   --list-bullet-size: 0.32em;
@@ -392,6 +393,7 @@ body {
   --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.045);
   --claude-letterpress: 0 1px 0 rgba(0, 0, 0, 0.35);
   --claude-link-underline: rgba(232, 161, 132, 0.35);
+  --claude-accent-line: rgba(217, 119, 87, 0.32);
 
   --background-primary: var(--claude-bg);
   --background-primary-alt: var(--claude-surface);
@@ -524,7 +526,7 @@ body {
   --indentation-guide-color-active: rgba(217, 119, 87, 0.38);
   --indentation-guide-width: 1px;
 
-  --list-marker-color: var(--claude-faint);
+  --list-marker-color: var(--claude-accent);
   --list-marker-color-hover: var(--claude-text);
   --list-marker-color-collapsed: var(--claude-faint);
   --list-bullet-size: 0.32em;
@@ -739,6 +741,7 @@ body.theme-dark::after {
 .workspace-leaf-content[data-type='file-explorer'] .nav-file-title.is-active {
   background-color: var(--nav-item-background-active);
   color: var(--nav-item-color-active);
+  box-shadow: inset 2px 0 0 0 var(--claude-accent);
 }
 
 .nav-folder.mod-root > .nav-folder-title {
@@ -755,6 +758,10 @@ body.theme-dark::after {
 .workspace-ribbon .clickable-icon {
   border-radius: var(--radius-m);
   margin-block: 2px;
+}
+
+.workspace-ribbon .clickable-icon:hover {
+  color: var(--claude-accent);
 }
 
 /* Tabs — flat, quiet, accent hairline on the active tab */
@@ -777,13 +784,17 @@ body.theme-dark::after {
   box-shadow: inset 0 2px 0 0 var(--claude-accent);
 }
 
+.workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--claude-accent);
+}
+
 .workspace-tab-header-inner-close-button {
   border-radius: var(--radius-s);
 }
 
 /* View header & status bar */
 .view-header {
-  border-bottom: 1px solid var(--background-modifier-border);
+  border-bottom: 1px solid var(--claude-accent-line);
   background-color: transparent;
 }
 
@@ -804,7 +815,7 @@ body.theme-dark::after {
 
 .clickable-icon:hover {
   background-color: var(--background-modifier-hover);
-  color: var(--icon-color-hover);
+  color: var(--claude-accent);
 }
 
 /* --------------------------------------------------------------------------
@@ -912,7 +923,7 @@ body.theme-dark::after {
 .markdown-preview-view h2 {
   margin-block: 1.4em 0.48em;
   padding-bottom: 0.22em;
-  border-bottom: 1px solid var(--background-modifier-border);
+  border-bottom: 1px solid var(--claude-accent-line);
 }
 
 .markdown-rendered h3,
