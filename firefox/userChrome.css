@@ -27,10 +27,9 @@
   --claude-focus-ring: 0 0 0 3px rgba(184, 85, 52, 0.16);
   --claude-close-hover: rgba(184, 85, 52, 0.22);
   --claude-scroll-thumb: rgba(120, 95, 60, 0.32);
-  --claude-paper-blend: multiply;
 
-  --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'%20opacity%3D'0.16'%2F%3E%3C%2Fsvg%3E");
-  --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'%20opacity%3D'0.16'%2F%3E%3C%2Fsvg%3E");
+  --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.26%200%200%200%200.14'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+  --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.24%200%200%200%200.13'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
 
   /* Firefox theme variables */
   --lwt-accent-color: var(--claude-bg) !important;
@@ -84,7 +83,8 @@
     --claude-focus-ring: 0 0 0 3px rgba(217, 119, 87, 0.22);
     --claude-close-hover: rgba(217, 119, 87, 0.3);
     --claude-scroll-thumb: rgba(244, 239, 230, 0.2);
-    --claude-paper-blend: soft-light;
+    --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.1%200%200%200%20-0.045'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+    --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.09%200%200%200%20-0.04'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
   }
 }
 
@@ -103,7 +103,6 @@
   background-repeat: repeat, repeat !important;
   background-size: 320px 320px, 600px 600px !important;
   background-attachment: fixed !important;
-  background-blend-mode: var(--claude-paper-blend) !important;
   border-bottom: 1px solid var(--claude-border) !important;
   color: var(--claude-text) !important;
 }
@@ -126,7 +125,6 @@
   background-repeat: repeat, repeat !important;
   background-size: 320px 320px, 600px 600px !important;
   background-attachment: fixed !important;
-  background-blend-mode: var(--claude-paper-blend) !important;
 }
 
 #nav-bar,
@@ -350,7 +348,6 @@ toolbarseparator {
   background-repeat: repeat, repeat !important;
   background-size: 320px 320px, 600px 600px !important;
   background-attachment: fixed !important;
-  background-blend-mode: var(--claude-paper-blend) !important;
   color: var(--claude-text) !important;
 }
 

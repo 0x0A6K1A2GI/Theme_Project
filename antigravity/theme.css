@@ -9,13 +9,13 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Shared paper texture assets
+   1. Shared paper defaults (light pure-alpha assets; overridden in dark)
    -------------------------------------------------------------------------- */
 
 html:root {
-  --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'%2F%3E%3C%2Fsvg%3E");
-  --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'%20opacity%3D'0.16'%2F%3E%3C%2Fsvg%3E");
-  --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'%20opacity%3D'0.16'%2F%3E%3C%2Fsvg%3E");
+  --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-1.3%200%200%200%200.72'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
+  --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.26%200%200%200%200.14'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+  --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.24%200%200%200%200.13'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
 }
 
 /* --------------------------------------------------------------------------
@@ -160,6 +160,9 @@ html:has(body.dark) {
   --claude-code-border: rgba(244, 239, 230, 0.08);
   --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 235, 205, 0.035), transparent 62%);
   --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
+  --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.55%200%200%200%20-0.25'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
+  --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.1%200%200%200%20-0.045'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+  --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.09%200%200%200%20-0.04'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
   --claude-ink: #F4EFE6;
   --claude-card: #26221E;
   --claude-line: #38322B;
@@ -195,24 +198,23 @@ html:has(body.dark) {
    4. Paper texture layers
    -------------------------------------------------------------------------- */
 
-/* Soft warm light sweep anchored to the viewport, matching Obsidian / T3 / Firefox. */
+/* Soft warm light sweep anchored to the window shell, matching Obsidian / T3 / Firefox. */
 body {
   background-image: var(--claude-paper-glow);
   background-repeat: no-repeat;
-  background-attachment: fixed;
 }
 
-/* Paper body: anisotropic fibers + low-frequency mottling + page vignette. */
+/* Pure-alpha paper overlays (no mix-blend-mode → zero backdrop compositor shift). */
 body::before {
   content: '' !important;
   position: fixed !important;
   inset: 0 !important;
   z-index: 99998 !important;
   pointer-events: none !important;
+  contain: strict !important;
   background-image: var(--claude-fiber-image), var(--claude-mottle-image), var(--claude-vignette) !important;
   background-size: 320px 320px, 600px 600px, cover !important;
   background-repeat: repeat, repeat, no-repeat !important;
-  mix-blend-mode: multiply !important;
 }
 
 /* Fine speckle grain over the whole window. */
@@ -222,21 +224,10 @@ body::after {
   inset: 0 !important;
   z-index: 99999 !important;
   pointer-events: none !important;
+  contain: strict !important;
   background-image: var(--claude-grain-image) !important;
   background-size: 220px 220px !important;
   opacity: 0.14 !important;
-  mix-blend-mode: multiply !important;
-}
-
-body.theme-dark::before,
-body.dark::before {
-  mix-blend-mode: soft-light !important;
-}
-
-body.theme-dark::after,
-body.dark::after {
-  mix-blend-mode: soft-light !important;
-  opacity: calc(0.14 * 1.15) !important;
 }
 
 /* --------------------------------------------------------------------------
