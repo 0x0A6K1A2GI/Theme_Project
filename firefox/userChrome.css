@@ -109,15 +109,16 @@
 }
 
 #TabsToolbar,
-#PersonalToolbar,
 #toolbar-menubar {
   background-color: transparent !important;
   color: var(--claude-text) !important;
 }
 
-/* The selected tab and the nav bar are one continuous sheet of paper lying on
-   the darker tab strip. Both share fixed-attachment fibres so the seam vanishes. */
+/* The selected tab, nav bar, and bookmarks bar are one continuous sheet of
+   paper lying on the darker tab strip. Shared fixed-attachment fibres keep
+   the grain seamless across all three bands. */
 #nav-bar,
+#PersonalToolbar,
 .tabbrowser-tab > .tab-stack > .tab-background[selected],
 .tabbrowser-tab[visuallyselected] > .tab-stack > .tab-background {
   background-color: var(--claude-bg) !important;
@@ -128,8 +129,15 @@
   background-blend-mode: var(--claude-paper-blend) !important;
 }
 
-#nav-bar {
+#nav-bar,
+#PersonalToolbar {
   color: var(--claude-text) !important;
+}
+
+#nav-bar {
+  position: relative !important;
+  z-index: 1 !important;
+  border-top: 1px solid var(--claude-border) !important;
 }
 
 #TabsToolbar {
@@ -140,11 +148,18 @@
   padding-inline: 2px !important;
 }
 
+.tabbrowser-tab[selected],
+.tabbrowser-tab[visuallyselected] {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
 .tab-background {
   border-radius: 8px 8px 0 0 !important;
   margin-block: 3px 0 !important;
   border: none !important;
   box-shadow: none !important;
+  transition: background-color 120ms ease !important;
 }
 
 .tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected]) {
@@ -153,7 +168,8 @@
 
 .tabbrowser-tab > .tab-stack > .tab-background[selected],
 .tabbrowser-tab[visuallyselected] > .tab-stack > .tab-background {
-  /* accent cap on top, hairline on top/left/right only — open at the bottom */
+  /* Overlap the nav-bar hairline by 1px so the tab opens seamlessly into the sheet. */
+  margin-bottom: -1px !important;
   box-shadow:
     inset 0 2px 0 0 var(--claude-accent),
     0 -1px 0 0 var(--claude-border),
@@ -184,6 +200,7 @@
 toolbarbutton,
 .toolbarbutton-1 {
   border-radius: 8px !important;
+  transition: background-color 120ms ease, color 120ms ease !important;
 }
 
 .toolbarbutton-1 > .toolbarbutton-icon,
@@ -250,6 +267,7 @@ toolbarseparator {
   border: 1px solid var(--claude-border) !important;
   border-radius: 10px !important;
   box-shadow: var(--claude-edge-light) !important;
+  transition: border-color 120ms ease, box-shadow 120ms ease !important;
 }
 
 #urlbar:hover > #urlbar-background {

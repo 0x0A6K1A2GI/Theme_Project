@@ -36,6 +36,12 @@
   --claude-code-ink: #9A4E33;
   --claude-code-border: rgba(120, 95, 60, 0.14);
 
+  --claude-table-border: #E4DED1;
+  --claude-table-border-strong: #D3CCBC;
+  --claude-table-head: #F3EFE5;
+  --claude-table-stripe: rgba(23, 21, 18, 0.022);
+  --claude-table-hover: rgba(23, 21, 18, 0.042);
+
   --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.6);
   --claude-shadow-s: 0 1px 2px rgba(74, 52, 30, 0.07);
   --claude-shadow-m: 0 1px 2px rgba(74, 52, 30, 0.05), 0 4px 14px rgba(74, 52, 30, 0.08);
@@ -75,6 +81,12 @@
   --claude-code-bg: #181512;
   --claude-code-ink: #E6A48B;
   --claude-code-border: rgba(244, 239, 230, 0.08);
+
+  --claude-table-border: #38322B;
+  --claude-table-border-strong: #4D453B;
+  --claude-table-head: #2F2A25;
+  --claude-table-stripe: rgba(244, 239, 230, 0.025);
+  --claude-table-hover: rgba(244, 239, 230, 0.055);
 
   --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.045);
   --claude-shadow-s: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -181,10 +193,12 @@ mark,
 
 [data-slot="input"] {
   border-radius: 8px;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
 }
 
 [data-slot="button"] {
   border-radius: 10px;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
 }
 
 svg.lucide {
@@ -290,14 +304,69 @@ svg.lucide {
   border-left: 3px solid var(--claude-accent);
   background: var(--claude-quote-bg);
   border-radius: 0 8px 8px 0;
-  padding-left: 12px;
+  padding: 8px 14px;
+}
+
+.chat-markdown blockquote p:first-child {
+  margin-top: 0;
+}
+
+.chat-markdown blockquote p:last-child {
+  margin-bottom: 0;
 }
 
 .chat-markdown :not(pre) > code {
   color: var(--claude-code-ink);
   background-color: var(--claude-code-bg);
   border-radius: 5px;
+  padding: 0.12em 0.36em;
   box-shadow: inset 0 0 0 1px var(--claude-code-border);
+}
+
+.chat-markdown pre code {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.chat-markdown table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--claude-table-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--claude-shadow-s);
+}
+
+.chat-markdown th {
+  background-color: var(--claude-table-head);
+  text-align: left;
+  border-bottom: 1px solid var(--claude-table-border-strong);
+}
+
+.chat-markdown th,
+.chat-markdown td {
+  padding: 8px 12px;
+  border-right: 1px solid var(--claude-table-border);
+  border-bottom: 1px solid var(--claude-table-border);
+}
+
+.chat-markdown th:last-child,
+.chat-markdown td:last-child {
+  border-right: none;
+}
+
+.chat-markdown tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.chat-markdown tbody tr:nth-child(even) td {
+  background-color: var(--claude-table-stripe);
+}
+
+.chat-markdown tbody tr:hover td {
+  background-color: var(--claude-table-hover);
 }
 
 .chat-markdown hr {
