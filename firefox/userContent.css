@@ -1,6 +1,7 @@
 /* ==========================================================================
    Claude · 暖纸 — Firefox content styles
    Scoped to Reader View (about:reader) so regular websites are untouched.
+   No font-family / font-size overrides on purpose.
    ========================================================================== */
 
 @-moz-document url-prefix("about:reader") {
@@ -11,9 +12,25 @@
     --claude-text-2: #3d3a34;
     --claude-muted: #69645a;
     --claude-border: #e4ded1;
+    --claude-border-strong: #d3ccbc;
     --claude-accent: #b85534;
+    --claude-link: #a64b2a;
+    --claude-link-underline: rgba(184, 85, 52, 0.4);
+    --claude-accent-line: rgba(184, 85, 52, 0.28);
+    --claude-quote-bg: rgba(184, 85, 52, 0.055);
+    --claude-selection: rgba(184, 85, 52, 0.2);
+    --claude-mark: rgba(232, 183, 94, 0.36);
     --claude-code-text: #9a4e33;
     --claude-code-bg: #f2eee4;
+    --claude-code-border: rgba(120, 95, 60, 0.14);
+    --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    --claude-kbd-bg: #fffcf5;
+    --claude-kbd-shadow: inset 0 -1px 0 #d3ccbc, inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 1px rgba(74, 52, 30, 0.06);
+    --claude-paper-blend: multiply;
+    --claude-grain-opacity: 0.14;
+    --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 251, 238, 0.55), transparent 62%);
+    --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(120, 90, 50, 0.06) 100%);
+    --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'%2F%3E%3C%2Fsvg%3E");
     --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'%20opacity%3D'0.16'%2F%3E%3C%2Fsvg%3E");
     --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'%20opacity%3D'0.16'%2F%3E%3C%2Fsvg%3E");
   }
@@ -26,9 +43,24 @@
       --claude-text-2: #d7d0c4;
       --claude-muted: #a69e92;
       --claude-border: #38322b;
+      --claude-border-strong: #4d453b;
       --claude-accent: #d97757;
+      --claude-link: #e8a184;
+      --claude-link-underline: rgba(217, 119, 87, 0.4);
+      --claude-accent-line: rgba(217, 119, 87, 0.32);
+      --claude-quote-bg: rgba(217, 119, 87, 0.07);
+      --claude-selection: rgba(217, 119, 87, 0.27);
+      --claude-mark: rgba(217, 184, 108, 0.28);
       --claude-code-text: #e6a48b;
       --claude-code-bg: #181512;
+      --claude-code-border: rgba(244, 239, 230, 0.08);
+      --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      --claude-kbd-bg: #2a2622;
+      --claude-kbd-shadow: inset 0 -1px 0 #4d453b, inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 1px rgba(0, 0, 0, 0.3);
+      --claude-paper-blend: soft-light;
+      --claude-grain-opacity: 0.16;
+      --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 235, 205, 0.035), transparent 62%);
+      --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
     }
   }
 
@@ -39,9 +71,33 @@
   }
 
   body {
-    background-image: var(--claude-fiber-image), var(--claude-mottle-image) !important;
-    background-repeat: repeat, repeat !important;
-    background-size: 320px 320px, 600px 600px !important;
+    background-image: var(--claude-paper-glow) !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+  }
+
+  /* Same three-layer paper as the other apps: fibres + mottling + vignette, then grain. */
+  body::before,
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: var(--claude-paper-blend);
+  }
+
+  body::before {
+    z-index: 2147483646;
+    background-image: var(--claude-fiber-image), var(--claude-mottle-image), var(--claude-vignette);
+    background-size: 320px 320px, 600px 600px, cover;
+    background-repeat: repeat, repeat, no-repeat;
+  }
+
+  body::after {
+    z-index: 2147483647;
+    background-image: var(--claude-grain-image);
+    background-size: 220px 220px;
+    opacity: var(--claude-grain-opacity);
   }
 
   .moz-reader-content,
@@ -51,13 +107,16 @@
 
   a,
   .moz-reader-content a {
-    color: #a64b2a !important;
-    text-decoration-color: rgba(184, 85, 52, 0.45) !important;
+    color: var(--claude-link) !important;
+    text-decoration-color: var(--claude-link-underline) !important;
+    text-decoration-thickness: 1px !important;
+    text-underline-offset: 2px !important;
   }
 
   a:hover,
   .moz-reader-content a:hover {
     color: var(--claude-accent) !important;
+    text-decoration-color: currentColor !important;
   }
 
   .moz-reader-content h1,
@@ -68,14 +127,14 @@
   }
 
   .moz-reader-content h2 {
-    border-bottom: 1px solid rgba(184, 85, 52, 0.28) !important;
+    border-bottom: 1px solid var(--claude-accent-line) !important;
     padding-bottom: 0.2em !important;
   }
 
   blockquote,
   .moz-reader-content blockquote {
     border-left: 3px solid var(--claude-accent) !important;
-    background-color: rgba(184, 85, 52, 0.055) !important;
+    background-color: var(--claude-quote-bg) !important;
     border-radius: 0 10px 10px 0 !important;
     padding: 10px 16px !important;
     color: var(--claude-muted) !important;
@@ -89,7 +148,7 @@
   }
 
   code {
-    box-shadow: inset 0 0 0 1px rgba(120, 95, 60, 0.14) !important;
+    box-shadow: inset 0 0 0 1px var(--claude-code-border) !important;
     padding: 0.12em 0.36em !important;
   }
 
@@ -97,7 +156,7 @@
     border: 1px solid var(--claude-border) !important;
     border-radius: 12px !important;
     padding: 14px 16px !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+    box-shadow: var(--claude-edge-light) !important;
   }
 
   pre code {
@@ -107,10 +166,23 @@
     color: var(--claude-text-2) !important;
   }
 
-  table {
-    border-color: var(--claude-border) !important;
+  kbd {
+    background-color: var(--claude-kbd-bg) !important;
+    color: var(--claude-text-2) !important;
+    border: 1px solid var(--claude-border-strong) !important;
+    border-radius: 5px !important;
+    padding: 0.06em 0.42em 0.1em !important;
+    box-shadow: var(--claude-kbd-shadow) !important;
   }
 
+  mark {
+    background-color: var(--claude-mark) !important;
+    color: inherit !important;
+    border-radius: 3px !important;
+    padding: 0 2px !important;
+  }
+
+  table,
   th,
   td {
     border-color: var(--claude-border) !important;
@@ -121,11 +193,19 @@
   }
 
   hr {
-    border-color: var(--claude-border) !important;
+    border: none !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, transparent, var(--claude-border-strong) 18%, var(--claude-border-strong) 82%, transparent) !important;
+  }
+
+  figcaption,
+  .caption,
+  .wp-caption-text {
+    color: var(--claude-muted) !important;
   }
 
   ::selection {
-    background-color: rgba(184, 85, 52, 92%) !important;
-    color: var(--claude-text) !important;
+    background-color: var(--claude-selection) !important;
+    color: inherit !important;
   }
 }

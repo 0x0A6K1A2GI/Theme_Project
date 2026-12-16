@@ -5,7 +5,7 @@ Firefox chrome + Reader View theme matching the Obsidian / T3 Code Claude paper 
 ## Files
 
 - `userChrome.css` — browser UI (tabs, toolbars, address bar, sidebar, menus, popups, page texture).
-- `userContent.css` — Reader View (`about:reader`) paper styling. Regular websites are untouched.
+- `userContent.css` — Reader View (`about:reader`) paper styling (fibres, mottling, vignette and grain, light + dark). Regular websites are untouched.
 
 No `font-family` / `font-size` rules are included — typography follows Firefox.
 

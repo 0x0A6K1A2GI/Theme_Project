@@ -18,12 +18,16 @@
   --claude-accent-hover: #c46342;
   --claude-accent-soft: rgba(184, 85, 52, 0.12);
   --claude-accent-soft-hover: rgba(184, 85, 52, 0.18);
-  --claude-hover: rgba(20, 20, 19, 0.045);
+  --claude-hover: rgba(23, 21, 18, 0.045);
   --claude-selection: rgba(184, 85, 52, 0.22);
   --claude-code-bg: #f2eee4;
   --claude-code-text: #9a4e33;
-  --claude-shadow: 0 2px 8px rgba(20, 20, 19, 0.08);
+  --claude-shadow: 0 1px 2px rgba(74, 52, 30, 0.05), 0 4px 14px rgba(74, 52, 30, 0.08);
   --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --claude-focus-ring: 0 0 0 3px rgba(184, 85, 52, 0.16);
+  --claude-close-hover: rgba(184, 85, 52, 0.22);
+  --claude-scroll-thumb: rgba(120, 95, 60, 0.32);
+  --claude-paper-blend: multiply;
 
   --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'%20opacity%3D'0.16'%2F%3E%3C%2Fsvg%3E");
   --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'%20opacity%3D'0.16'%2F%3E%3C%2Fsvg%3E");
@@ -71,12 +75,16 @@
     --claude-accent-hover: #e28b6d;
     --claude-accent-soft: rgba(217, 119, 87, 0.16);
     --claude-accent-soft-hover: rgba(217, 119, 87, 0.24);
-    --claude-hover: rgba(245, 244, 239, 0.06);
+    --claude-hover: rgba(244, 239, 230, 0.06);
     --claude-selection: rgba(217, 119, 87, 0.28);
     --claude-code-bg: #181512;
     --claude-code-text: #e6a48b;
-    --claude-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    --claude-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.35);
     --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    --claude-focus-ring: 0 0 0 3px rgba(217, 119, 87, 0.22);
+    --claude-close-hover: rgba(217, 119, 87, 0.3);
+    --claude-scroll-thumb: rgba(244, 239, 230, 0.2);
+    --claude-paper-blend: soft-light;
   }
 }
 
@@ -94,15 +102,33 @@
   background-image: var(--claude-fiber-image), var(--claude-mottle-image) !important;
   background-repeat: repeat, repeat !important;
   background-size: 320px 320px, 600px 600px !important;
+  background-attachment: fixed !important;
+  background-blend-mode: var(--claude-paper-blend) !important;
   border-bottom: 1px solid var(--claude-border) !important;
   color: var(--claude-text) !important;
 }
 
 #TabsToolbar,
-#nav-bar,
 #PersonalToolbar,
 #toolbar-menubar {
   background-color: transparent !important;
+  color: var(--claude-text) !important;
+}
+
+/* The selected tab and the nav bar are one continuous sheet of paper lying on
+   the darker tab strip. Both share fixed-attachment fibres so the seam vanishes. */
+#nav-bar,
+.tabbrowser-tab > .tab-stack > .tab-background[selected],
+.tabbrowser-tab[visuallyselected] > .tab-stack > .tab-background {
+  background-color: var(--claude-bg) !important;
+  background-image: var(--claude-fiber-image), var(--claude-mottle-image) !important;
+  background-repeat: repeat, repeat !important;
+  background-size: 320px 320px, 600px 600px !important;
+  background-attachment: fixed !important;
+  background-blend-mode: var(--claude-paper-blend) !important;
+}
+
+#nav-bar {
   color: var(--claude-text) !important;
 }
 
@@ -125,9 +151,14 @@
   background-color: var(--claude-hover) !important;
 }
 
-.tabbrowser-tab > .tab-stack > .tab-background[selected] {
-  background-color: var(--claude-bg) !important;
-  box-shadow: inset 0 2px 0 0 var(--claude-accent), 0 0 0 1px var(--claude-border) !important;
+.tabbrowser-tab > .tab-stack > .tab-background[selected],
+.tabbrowser-tab[visuallyselected] > .tab-stack > .tab-background {
+  /* accent cap on top, hairline on top/left/right only — open at the bottom */
+  box-shadow:
+    inset 0 2px 0 0 var(--claude-accent),
+    0 -1px 0 0 var(--claude-border),
+    -1px 0 0 0 var(--claude-border),
+    1px 0 0 0 var(--claude-border) !important;
 }
 
 .tab-label {
@@ -228,7 +259,7 @@ toolbarseparator {
 #urlbar[focused="true"] > #urlbar-background,
 #urlbar:focus-within > #urlbar-background {
   border-color: var(--claude-accent) !important;
-  box-shadow: var(--claude-edge-light) !important;
+  box-shadow: var(--claude-edge-light), var(--claude-focus-ring) !important;
   outline: none !important;
 }
 
@@ -300,6 +331,8 @@ toolbarseparator {
   background-image: var(--claude-fiber-image), var(--claude-mottle-image) !important;
   background-repeat: repeat, repeat !important;
   background-size: 320px 320px, 600px 600px !important;
+  background-attachment: fixed !important;
+  background-blend-mode: var(--claude-paper-blend) !important;
   color: var(--claude-text) !important;
 }
 
@@ -335,6 +368,7 @@ toolbarseparator {
 #sidebar-search-container input:focus,
 #search-box:focus {
   border-color: var(--claude-accent) !important;
+  box-shadow: var(--claude-focus-ring) !important;
   outline: none !important;
 }
 
@@ -371,6 +405,7 @@ toolbarseparator {
 
 .findbar-textbox:focus {
   border-color: var(--claude-accent) !important;
+  box-shadow: var(--claude-focus-ring) !important;
   outline: none !important;
 }
 
@@ -494,7 +529,7 @@ notification {
 }
 
 * {
-  scrollbar-color: var(--claude-border-strong) transparent;
+  scrollbar-color: var(--claude-scroll-thumb) transparent;
 }
 
 /* --------------------------------------------------------------------------
@@ -532,5 +567,5 @@ notification {
 }
 
 .titlebar-close:hover {
-  background-color: rgba(184, 85, 52, 0.22) !important;
+  background-color: var(--claude-close-hover) !important;
 }

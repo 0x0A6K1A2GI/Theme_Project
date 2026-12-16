@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Claude for Obsidian · v3.3.0 (paper edition)
+   Claude for Obsidian · v3.4.0 (paper edition)
    A warm, tactile paper-inspired palette by Claude / Anthropic.
 
    Scope: colors, surfaces, paper texture, borders, radius, shadows and spacing ONLY.
@@ -82,7 +82,7 @@ body {
   --claude-accent-soft: rgba(184, 85, 52, 0.09);
   --claude-accent-soft-hover: rgba(184, 85, 52, 0.15);
   --claude-selection: rgba(184, 85, 52, 0.2);
-  --claude-hover: rgba(20, 20, 19, 0.042);
+  --claude-hover: rgba(23, 21, 18, 0.042);
   --claude-active: rgba(184, 85, 52, 0.105);
   --claude-flash: rgba(184, 85, 52, 0.14);
   --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(120, 90, 50, 0.06) 100%);
@@ -92,6 +92,13 @@ body {
   --claude-link-underline: rgba(166, 75, 42, 0.35);
   --claude-accent-line: rgba(184, 85, 52, 0.28);
   --claude-code-border: rgba(120, 95, 60, 0.14);
+  --claude-focus-ring: 0 0 0 3px rgba(184, 85, 52, 0.16);
+  /* Hand-made rule: hairline that fades out at both ends like a ruled sheet. */
+  --claude-rule: linear-gradient(90deg, transparent, var(--claude-border-strong) 18%, var(--claude-border-strong) 82%, transparent);
+  /* Paper keycap */
+  --claude-kbd-bg: #fffcf5;
+  --claude-kbd-border: #d3ccbc;
+  --claude-kbd-shadow: inset 0 -1px 0 #d3ccbc, inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 1px rgba(74, 52, 30, 0.06);
 
   /* Core surfaces */
   --background-primary: var(--claude-bg);
@@ -105,8 +112,8 @@ body {
   --background-modifier-form-field-highlighted: var(--claude-surface);
   --background-modifier-hover: var(--claude-hover);
   --background-modifier-active-hover: var(--claude-active);
-  --background-modifier-box-shadow: rgba(20, 20, 19, 0.1);
-  --background-modifier-cover: rgba(20, 20, 19, 0.32);
+  --background-modifier-box-shadow: rgba(74, 52, 30, 0.12);
+  --background-modifier-cover: rgba(23, 18, 14, 0.32);
   --background-modifier-success: #eaf1e5;
   --background-modifier-error: #f7e4dc;
   --background-modifier-error-hover: #f0d2c7;
@@ -134,7 +141,7 @@ body {
   --text-accent: var(--claude-accent);
   --text-accent-hover: var(--claude-accent-hover);
   --text-on-accent: #ffffff;
-  --text-on-accent-inverted: #141413;
+  --text-on-accent-inverted: #171512;
   --color-accent: var(--claude-accent);
   --color-accent-1: var(--claude-accent-hover);
   --color-accent-2: #a64b2a;
@@ -159,8 +166,8 @@ body {
 
   /* Code */
   --code-background: var(--claude-code-bg);
-  --code-normal: #2b2a27;
-  --code-comment: #6e6d66;
+  --code-normal: #2b2722;
+  --code-comment: #6d665b;
   --code-function: #9a4e33;
   --code-keyword: #a3442c;
   --code-important: #a3442c;
@@ -168,8 +175,8 @@ body {
   --code-property: #4a6c94;
   --code-value: #7e6220;
   --code-tag: #82547e;
-  --code-operator: #63625b;
-  --code-punctuation: #77756d;
+  --code-operator: #645d53;
+  --code-punctuation: #7a7368;
   --code-radius: 5px;
 
   /* Links */
@@ -184,8 +191,8 @@ body {
   --link-decoration-thickness: 1px;
 
   /* Headings & marks */
-  --bold-color: #141413;
-  --italic-color: #3d3d3a;
+  --bold-color: #110f0c;
+  --italic-color: #3d3a34;
   --h1-color: var(--claude-text);
   --h2-color: var(--claude-text);
   --h3-color: var(--claude-text);
@@ -197,7 +204,7 @@ body {
   --table-border-color: var(--claude-border);
   --table-header-background: var(--claude-bg-alt);
   --table-header-background-hover: var(--claude-hover);
-  --table-row-alt-background: rgba(20, 20, 19, 0.022);
+  --table-row-alt-background: rgba(23, 21, 18, 0.022);
   --table-border-width: 1px;
 
   /* Tags — neutral chips, accent on hover */
@@ -230,7 +237,7 @@ body {
   --collapse-icon-color: var(--claude-faint);
   --collapse-icon-color-collapsed: var(--claude-muted);
 
-  --indentation-guide-color: rgba(20, 20, 19, 0.085);
+  --indentation-guide-color: rgba(23, 21, 18, 0.085);
   --indentation-guide-color-active: rgba(184, 85, 52, 0.32);
   --indentation-guide-width: 1px;
 
@@ -276,8 +283,8 @@ body {
 
   /* Scrollbars */
   --scrollbar-bg: transparent;
-  --scrollbar-thumb-bg: rgba(20, 20, 19, 0.16);
-  --scrollbar-active-thumb-bg: rgba(20, 20, 19, 0.3);
+  --scrollbar-thumb-bg: rgba(120, 95, 60, 0.24);
+  --scrollbar-active-thumb-bg: rgba(184, 85, 52, 0.72);
   --scrollbar-width: 10px;
 
   /* Overlays */
@@ -289,8 +296,8 @@ body {
   --menu-background: var(--claude-surface);
   --menu-border-color: var(--claude-border);
   --menu-radius: var(--radius-m);
-  --tooltip-background: #1f1e1d;
-  --tooltip-color: #f5f4ef;
+  --tooltip-background: #2a2621;
+  --tooltip-color: #f4efe6;
 
   /* Quotes, embeds, rules */
   --blockquote-border-color: var(--claude-accent);
@@ -351,7 +358,7 @@ body {
   --callout-error: 176, 76, 52;
   --callout-bug: 176, 76, 52;
   --callout-example: 117, 95, 150;
-  --callout-quote: 131, 129, 122;
+  --callout-quote: 138, 128, 114;
   --callout-border-width: 0px;
   --callout-border-opacity: 0.2;
   --callout-padding: 12px 16px;
@@ -359,9 +366,10 @@ body {
   --callout-content-padding: 0;
 
   /* Shadows */
-  --shadow-s: 0 1px 2px rgba(20, 20, 19, 0.05);
-  --shadow-m: 0 2px 8px rgba(20, 20, 19, 0.08);
-  --shadow-l: 0 8px 28px rgba(20, 20, 19, 0.13);
+  /* Layered, umber-tinted shadows: paper resting on a warm desk, not grey CSS fog. */
+  --shadow-s: 0 1px 2px rgba(74, 52, 30, 0.07);
+  --shadow-m: 0 1px 2px rgba(74, 52, 30, 0.05), 0 4px 14px rgba(74, 52, 30, 0.08);
+  --shadow-l: 0 2px 4px rgba(74, 52, 30, 0.05), 0 14px 36px -6px rgba(74, 52, 30, 0.18);
 }
 
 /* --------------------------------------------------------------------------
@@ -386,7 +394,7 @@ body {
   --claude-accent-soft: rgba(217, 119, 87, 0.13);
   --claude-accent-soft-hover: rgba(217, 119, 87, 0.21);
   --claude-selection: rgba(217, 119, 87, 0.27);
-  --claude-hover: rgba(245, 244, 239, 0.055);
+  --claude-hover: rgba(244, 239, 230, 0.055);
   --claude-active: rgba(217, 119, 87, 0.14);
   --claude-flash: rgba(217, 119, 87, 0.2);
   --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
@@ -395,7 +403,12 @@ body {
   --claude-letterpress: 0 1px 0 rgba(0, 0, 0, 0.35);
   --claude-link-underline: rgba(232, 161, 132, 0.35);
   --claude-accent-line: rgba(217, 119, 87, 0.32);
-  --claude-code-border: rgba(245, 244, 239, 0.08);
+  --claude-code-border: rgba(244, 239, 230, 0.08);
+  --claude-focus-ring: 0 0 0 3px rgba(217, 119, 87, 0.22);
+  --claude-rule: linear-gradient(90deg, transparent, var(--claude-border-strong) 18%, var(--claude-border-strong) 82%, transparent);
+  --claude-kbd-bg: #2a2622;
+  --claude-kbd-border: #4d453b;
+  --claude-kbd-shadow: inset 0 -1px 0 #4d453b, inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 1px rgba(0, 0, 0, 0.3);
 
   --background-primary: var(--claude-bg);
   --background-primary-alt: var(--claude-surface);
@@ -434,8 +447,8 @@ body {
   --interactive-accent-rgb: 217, 119, 87;
   --text-accent: var(--claude-accent);
   --text-accent-hover: var(--claude-accent-hover);
-  --text-on-accent: #1f1e1d;
-  --text-on-accent-inverted: #f5f4ef;
+  --text-on-accent: #1e1b18;
+  --text-on-accent-inverted: #f4efe6;
   --color-accent: var(--claude-accent);
   --color-accent-1: var(--claude-accent-hover);
   --color-accent-2: #c46346;
@@ -458,8 +471,8 @@ body {
   --color-pink-rgb: 212, 154, 172;
 
   --code-background: var(--claude-code-bg);
-  --code-normal: #e8e6de;
-  --code-comment: #8c8b82;
+  --code-normal: #ebe5da;
+  --code-comment: #918a7e;
   --code-function: #e6a48b;
   --code-keyword: #e8a184;
   --code-important: #f09a84;
@@ -467,8 +480,8 @@ body {
   --code-property: #94aecb;
   --code-value: #d9b86c;
   --code-tag: #d0a9d8;
-  --code-operator: #a8a69e;
-  --code-punctuation: #8c8b82;
+  --code-operator: #ada597;
+  --code-punctuation: #918a7e;
   --code-radius: 5px;
 
   --link-color: #e8a184;
@@ -481,8 +494,8 @@ body {
   --link-decoration: underline;
   --link-decoration-thickness: 1px;
 
-  --bold-color: #faf9f5;
-  --italic-color: #d8d6ce;
+  --bold-color: #fbf6ee;
+  --italic-color: #d7d0c4;
   --h1-color: var(--claude-text);
   --h2-color: var(--claude-text);
   --h3-color: var(--claude-text);
@@ -493,14 +506,14 @@ body {
   --table-border-color: var(--claude-border);
   --table-header-background: var(--claude-surface-2);
   --table-header-background-hover: var(--claude-hover);
-  --table-row-alt-background: rgba(245, 244, 239, 0.025);
+  --table-row-alt-background: rgba(244, 239, 230, 0.025);
   --table-border-width: 1px;
 
   --tag-background: #2f2a25;
   --tag-background-hover: var(--claude-accent-soft-hover);
   --tag-color: #cbc3b6;
   --tag-color-hover: #f2b59c;
-  --tag-border-color: rgba(245, 244, 239, 0.08);
+  --tag-border-color: rgba(244, 239, 230, 0.08);
   --tag-border-color-hover: rgba(217, 119, 87, 0.32);
   --tag-radius: 6px;
   --tag-padding-x: 8px;
@@ -524,7 +537,7 @@ body {
   --collapse-icon-color: var(--claude-faint);
   --collapse-icon-color-collapsed: var(--claude-muted);
 
-  --indentation-guide-color: rgba(245, 244, 239, 0.085);
+  --indentation-guide-color: rgba(244, 239, 230, 0.085);
   --indentation-guide-color-active: rgba(217, 119, 87, 0.38);
   --indentation-guide-width: 1px;
 
@@ -536,7 +549,7 @@ body {
   --checkbox-color-hover: var(--claude-accent-hover);
   --checkbox-border-color: var(--claude-border-strong);
   --checkbox-border-color-hover: var(--claude-accent);
-  --checkbox-marker-color: #1f1e1d;
+  --checkbox-marker-color: #1e1b18;
   --checkbox-radius: 5px;
 
   --tab-container-background: var(--claude-bg-alt);
@@ -567,8 +580,8 @@ body {
   --vault-name-padding: 8px 4px 10px;
 
   --scrollbar-bg: transparent;
-  --scrollbar-thumb-bg: rgba(245, 244, 239, 0.16);
-  --scrollbar-active-thumb-bg: rgba(245, 244, 239, 0.3);
+  --scrollbar-thumb-bg: rgba(244, 239, 230, 0.16);
+  --scrollbar-active-thumb-bg: rgba(217, 119, 87, 0.72);
   --scrollbar-width: 10px;
 
   --modal-background: var(--claude-surface);
@@ -579,8 +592,8 @@ body {
   --menu-background: var(--claude-surface);
   --menu-border-color: var(--claude-border);
   --menu-radius: var(--radius-m);
-  --tooltip-background: #30302e;
-  --tooltip-color: #f5f4ef;
+  --tooltip-background: #3a342d;
+  --tooltip-color: #f4efe6;
 
   --blockquote-border-color: var(--claude-accent);
   --blockquote-border-thickness: 3px;
@@ -611,12 +624,12 @@ body {
   --graph-node-focused: #e8a184;
   --graph-node-tag: #9ab894;
   --graph-node-attachment: #d9b86c;
-  --graph-node-unresolved: #7b7972;
+  --graph-node-unresolved: #7c7468;
   --graph-node-other: #94aecb;
-  --graph-line: #4a4844;
+  --graph-line: #4d453b;
   --graph-text: var(--claude-text-2);
   --canvas-background: var(--claude-bg-alt);
-  --canvas-dot-pattern: #353431;
+  --canvas-dot-pattern: #38322b;
   --canvas-color-1: 224, 135, 112;
   --canvas-color-2: 224, 155, 98;
   --canvas-color-3: 217, 184, 108;
@@ -637,7 +650,7 @@ body {
   --callout-error: 224, 135, 112;
   --callout-bug: 224, 135, 112;
   --callout-example: 179, 162, 207;
-  --callout-quote: 166, 164, 156;
+  --callout-quote: 166, 158, 146;
   --callout-border-width: 0px;
   --callout-border-opacity: 0.2;
   --callout-padding: 12px 16px;
@@ -693,11 +706,6 @@ body.theme-dark::after {
   background-color: var(--background-primary);
   background-image: var(--claude-paper-glow);
   background-attachment: fixed;
-}
-
-.workspace-split.mod-left-split,
-.workspace-split.mod-right-split {
-  background-color: var(--background-secondary);
 }
 
 /* Let the paper sheet show through editors, reading view and panes. */
@@ -1155,10 +1163,24 @@ a.tag:hover,
   border-color: var(--checkbox-color);
 }
 
-.markdown-rendered hr {
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 hr {
   border: none;
-  border-top: var(--hr-thickness) solid var(--hr-color);
+  height: var(--hr-thickness);
+  background: var(--claude-rule);
   margin-block: 2em;
+}
+
+/* Keyboard keys: little raised paper keycaps. */
+.markdown-rendered kbd,
+.markdown-source-view.mod-cm6 kbd {
+  background-color: var(--claude-kbd-bg);
+  color: var(--claude-text-2);
+  border: 1px solid var(--claude-kbd-border);
+  border-radius: 5px;
+  padding: 0.06em 0.42em 0.1em;
+  box-shadow: var(--claude-kbd-shadow);
+  vertical-align: 0.06em;
 }
 
 /* --------------------------------------------------------------------------
@@ -1218,7 +1240,7 @@ input[type='password']:focus,
 textarea:focus,
 select:focus {
   border-color: var(--background-modifier-border-focus);
-  box-shadow: 0 0 0 3px rgba(var(--interactive-accent-rgb), 0.16);
+  box-shadow: var(--claude-focus-ring);
   outline: none;
 }
 
@@ -1402,16 +1424,21 @@ select:focus {
 }
 
 @media print {
+  body::before,
   body::after {
     display: none;
   }
 
+  .workspace {
+    background-image: none;
+  }
+
   body {
     --background-primary: #ffffff;
-    --text-normal: #141413;
-    --text-muted: #55544f;
-    --background-modifier-border: #dcd9cf;
-    --code-background: #f5f4ef;
+    --text-normal: #171512;
+    --text-muted: #5a554c;
+    --background-modifier-border: #ddd6c8;
+    --code-background: #f6f2ea;
   }
 
   .markdown-rendered h1,
