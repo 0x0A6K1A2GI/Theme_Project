@@ -959,6 +959,7 @@ body::after {
    -------------------------------------------------------------------------- */
 
 .markdown-rendered code,
+.cm-s-obsidian span.cm-inline-code,
 .cm-inline-code {
   background-color: var(--code-background);
   color: var(--code-function);
