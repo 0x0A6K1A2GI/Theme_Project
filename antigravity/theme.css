@@ -1,0 +1,481 @@
+/* ==========================================================================
+   Claude · 暖纸 for Antigravity (Google Antigravity desktop / Hub UI)
+   Warm paper-inspired palette by Claude / Anthropic.
+
+   Scope: colors, surfaces, paper texture, borders, shadows and accent details
+   ONLY. This theme contains zero font-family, font-size, font-weight,
+   font-style or letter-spacing declarations — typography stays completely
+   native to Antigravity and your fontconfig / Appearance setup.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Shared paper texture assets
+   -------------------------------------------------------------------------- */
+
+html:root {
+  --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'%2F%3E%3C%2Fsvg%3E");
+  --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'%20opacity%3D'0.16'%2F%3E%3C%2Fsvg%3E");
+  --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'%20opacity%3D'0.16'%2F%3E%3C%2Fsvg%3E");
+}
+
+/* --------------------------------------------------------------------------
+   2. Light palette — warm paper, terracotta ink
+   -------------------------------------------------------------------------- */
+
+html:has(body.theme-light) {
+  --background: #FAF7F0 !important;
+  --content: #FAF7F0 !important;
+  --foreground: #171512 !important;
+  --primary: #B85534 !important;
+  --primary-foreground: #FFFBF5 !important;
+  --error: #B04C34 !important;
+  --warning: #B07A22 !important;
+  --link: #A64B2A !important;
+  --success: #4E6E46 !important;
+  --code-foreground: #9A4E33 !important;
+  --chart-1: #B85534 !important;
+  --chart-2: #B8662C !important;
+  --chart-3: #4E6E46 !important;
+  --chart-4: #755F96 !important;
+  --chart-5: #A55B72 !important;
+  --chart-6: #4A6C94 !important;
+  --secondary: #EFE9DC !important;
+  --secondary-foreground: #3D3A34 !important;
+  --muted: #F3EFE5 !important;
+  --muted-foreground: #69645A !important;
+  --placeholder: #8A857B !important;
+  --border: #E4DED1 !important;
+  --card: #FFFCF5 !important;
+  --card-border: #E4DED1 !important;
+  --sidebar: #F2EEE4 !important;
+  --sidebar-secondary: #E8E2D4 !important;
+  --sidebar-muted: #EAE5D8 !important;
+  --shell: #F2EEE4 !important;
+  --glass: #FFFCF5 !important;
+  --glass-border: #E4DED1 !important;
+  --glass-highlight: rgba(255, 255, 255, 0.65) !important;
+  --scrim: rgba(23, 18, 14, 0.32) !important;
+  --onyx-frame: #F2EEE4 !important;
+  --onyx-well: rgba(120, 95, 60, 0.08) !important;
+  --onyx-raised: #FFFCF5 !important;
+  --onyx-selected: #E9E2D3 !important;
+  --onyx-key: #FFFCF5 !important;
+  --home-glow: color-mix(in srgb, var(--primary) 10%, transparent) !important;
+  --editor-code-block-background: #F2EEE4 !important;
+  --editor-selection-background: rgba(184, 85, 52, 0.22) !important;
+  --editor-comment-selection-background: rgba(184, 85, 52, 0.13) !important;
+  --claude-accent: #B85534;
+  --claude-accent-hover: #C46342;
+  --claude-accent-soft: rgba(184, 85, 52, 0.09);
+  --claude-accent-line: rgba(184, 85, 52, 0.28);
+  --claude-selection: rgba(184, 85, 52, 0.2);
+  --claude-code-bg: #F2EEE4;
+  --claude-code-border: rgba(120, 95, 60, 0.14);
+  --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 251, 238, 0.55), transparent 62%);
+  --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(120, 90, 50, 0.06) 100%);
+}
+
+/* --------------------------------------------------------------------------
+   3. Dark palette — candle-lit ink paper
+   -------------------------------------------------------------------------- */
+
+html:has(body.theme-dark) {
+  --background: #1E1B18 !important;
+  --content: #1E1B18 !important;
+  --foreground: #F4EFE6 !important;
+  --primary: #D97757 !important;
+  --primary-foreground: #1E1B18 !important;
+  --error: #E08770 !important;
+  --warning: #D9B86C !important;
+  --link: #E8A184 !important;
+  --success: #A9C4A3 !important;
+  --code-foreground: #E6A48B !important;
+  --chart-1: #D97757 !important;
+  --chart-2: #E0A36E !important;
+  --chart-3: #A9C4A3 !important;
+  --chart-4: #D0A9D8 !important;
+  --chart-5: #E39AAE !important;
+  --chart-6: #94AECB !important;
+  --secondary: #2F2A25 !important;
+  --secondary-foreground: #D7D0C4 !important;
+  --muted: #2A2622 !important;
+  --muted-foreground: #A69E92 !important;
+  --placeholder: #8A8275 !important;
+  --border: #38322B !important;
+  --card: #26221E !important;
+  --card-border: #38322B !important;
+  --sidebar: #181512 !important;
+  --sidebar-secondary: #221E1A !important;
+  --sidebar-muted: #221E1A !important;
+  --shell: #181512 !important;
+  --glass: #26221E !important;
+  --glass-border: #38322B !important;
+  --glass-highlight: rgba(255, 255, 255, 0.06) !important;
+  --scrim: rgba(0, 0, 0, 0.5) !important;
+  --onyx-frame: #181512 !important;
+  --onyx-well: rgba(0, 0, 0, 0.25) !important;
+  --onyx-raised: #26221E !important;
+  --onyx-selected: #2C2721 !important;
+  --onyx-key: #26221E !important;
+  --home-glow: color-mix(in srgb, var(--primary) 12%, transparent) !important;
+  --editor-code-block-background: #181512 !important;
+  --editor-selection-background: rgba(217, 119, 87, 0.3) !important;
+  --editor-comment-selection-background: rgba(217, 119, 87, 0.18) !important;
+  --claude-accent: #D97757;
+  --claude-accent-hover: #E28B6D;
+  --claude-accent-soft: rgba(217, 119, 87, 0.12);
+  --claude-accent-line: rgba(217, 119, 87, 0.32);
+  --claude-selection: rgba(217, 119, 87, 0.27);
+  --claude-code-bg: #181512;
+  --claude-code-border: rgba(245, 244, 239, 0.08);
+  --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 235, 205, 0.035), transparent 62%);
+  --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
+}
+
+/* --------------------------------------------------------------------------
+   4. Paper texture layers
+   -------------------------------------------------------------------------- */
+
+/* Paper body: anisotropic fibers + low-frequency mottling + page vignette. */
+body::before {
+  content: '' !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99998 !important;
+  pointer-events: none !important;
+  background-image: var(--claude-fiber-image), var(--claude-mottle-image), var(--claude-vignette) !important;
+  background-size: 320px 320px, 600px 600px, cover !important;
+  background-repeat: repeat, repeat, no-repeat !important;
+  mix-blend-mode: multiply !important;
+}
+
+/* Fine speckle grain over the whole window. */
+body::after {
+  content: '' !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  pointer-events: none !important;
+  background-image: var(--claude-grain-image) !important;
+  background-size: 220px 220px !important;
+  opacity: 0.14 !important;
+  mix-blend-mode: multiply !important;
+}
+
+body.theme-dark::before,
+body.dark::before {
+  mix-blend-mode: soft-light !important;
+}
+
+body.theme-dark::after,
+body.dark::after {
+  mix-blend-mode: soft-light !important;
+  opacity: calc(0.14 * 1.15) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Selection, highlights & semantic syntax palette
+   -------------------------------------------------------------------------- */
+
+::selection {
+  background: var(--claude-selection) !important;
+}
+
+mark {
+  background: rgba(232, 183, 94, 0.4) !important;
+  color: #2A1A08 !important;
+}
+
+body.theme-dark mark,
+body.dark mark {
+  background: rgba(217, 184, 108, 0.28) !important;
+  color: #F7EBD9 !important;
+}
+
+body.theme-light {
+  --syntax-default-fg: #2B2A27 !important;
+  --syntax-comment: #6E6D66 !important;
+  --syntax-punctuation: #77756D !important;
+  --syntax-property: #4A6C94 !important;
+  --syntax-deleted: #B04C34 !important;
+  --syntax-inserted: #4E6E46 !important;
+  --syntax-tag: #82547E !important;
+  --syntax-constant: #7E6220 !important;
+  --syntax-number: #7E6220 !important;
+  --syntax-string: #4E6E46 !important;
+  --syntax-attr-name: #9A4E33 !important;
+  --syntax-builtin: #7E6220 !important;
+  --syntax-operator: #63625B !important;
+  --syntax-variable: #9A4E33 !important;
+  --syntax-attr-value: #4E6E46 !important;
+  --syntax-keyword: #A3442C !important;
+  --syntax-function: #9A4E33 !important;
+  --syntax-class-name: #7E6220 !important;
+  --syntax-regex: #7E6220 !important;
+}
+
+body.theme-dark,
+body.dark {
+  --syntax-default-fg: #E8E6DE !important;
+  --syntax-comment: #8C8B82 !important;
+  --syntax-punctuation: #8C8B82 !important;
+  --syntax-property: #94AECB !important;
+  --syntax-deleted: #F09A84 !important;
+  --syntax-inserted: #A9C4A3 !important;
+  --syntax-tag: #D0A9D8 !important;
+  --syntax-constant: #D9B86C !important;
+  --syntax-number: #D9B86C !important;
+  --syntax-string: #A9C4A3 !important;
+  --syntax-attr-name: #E6A48B !important;
+  --syntax-builtin: #D9B86C !important;
+  --syntax-operator: #A8A69E !important;
+  --syntax-variable: #E6A48B !important;
+  --syntax-attr-value: #A9C4A3 !important;
+  --syntax-keyword: #E8A184 !important;
+  --syntax-function: #E6A48B !important;
+  --syntax-class-name: #D9B86C !important;
+  --syntax-regex: #D9B86C !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Sidebar — paper navigation with terracotta accents
+   -------------------------------------------------------------------------- */
+
+/* The seasonal holiday frost/snow decoration would cover the clean paper composer. */
+[data-testid^="holiday-"] {
+  display: none !important;
+}
+
+[data-testid="new-conversation-button"] {
+  background-color: #FFFCF5 !important;
+  color: #171512 !important;
+  box-shadow: inset 0 0 0 1px #E4DED1, 0 1px 2px rgba(90, 60, 30, 0.05) !important;
+}
+
+[data-testid="new-conversation-button"] svg {
+  color: var(--claude-accent) !important;
+}
+
+[data-testid="new-conversation-button"]:hover {
+  background-color: #FFFCF5 !important;
+  box-shadow: inset 0 0 0 1px var(--claude-accent-line), 0 2px 5px -1px rgba(90, 60, 30, 0.10) !important;
+}
+
+body.theme-dark [data-testid="new-conversation-button"],
+body.dark [data-testid="new-conversation-button"] {
+  background-color: #221E1A !important;
+  color: #F4EFE6 !important;
+  box-shadow: inset 0 0 0 1px #38322B, 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+
+body.theme-dark [data-testid="new-conversation-button"]:hover,
+body.dark [data-testid="new-conversation-button"]:hover {
+  background-color: #26221E !important;
+  box-shadow: inset 0 0 0 1px var(--claude-accent-line), 0 2px 6px -1px rgba(0, 0, 0, 0.35) !important;
+}
+
+[data-testid="sidebar-navigation-items"] .agy-button:hover,
+[data-testid="settings-button"]:hover {
+  color: var(--claude-accent) !important;
+}
+
+/* Selected conversation: lifted paper row with a terracotta rail */
+[data-testid="conversation-row-sidebar"][data-selected="true"] {
+  background-color: #FFFCF5 !important;
+  --row-bg: #FFFCF5 !important;
+  box-shadow: inset 2px 0 0 var(--claude-accent), inset 0 0 0 1px var(--claude-accent-line), 0 1px 2px rgba(90, 60, 30, 0.06) !important;
+}
+
+body.theme-dark [data-testid="conversation-row-sidebar"][data-selected="true"],
+body.dark [data-testid="conversation-row-sidebar"][data-selected="true"] {
+  background-color: #26221E !important;
+  --row-bg: #26221E !important;
+  box-shadow: inset 2px 0 0 var(--claude-accent), inset 0 0 0 1px var(--claude-accent-line), 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Titlebar, breadcrumbs & top controls
+   -------------------------------------------------------------------------- */
+
+nav[aria-label="Breadcrumb"] li:last-child [data-testid="breadcrumb-segment"] {
+  color: var(--claude-accent) !important;
+}
+
+[data-testid="pane-titlebar-toolbar"] .agy-button:hover,
+[data-testid="titlebar-more-actions"] button:hover,
+[data-testid="toggle-aux-sidebar"]:hover,
+[data-testid="sidebar-toggle"]:hover {
+  color: var(--claude-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Conversation: user bubble, assistant markdown, code
+   -------------------------------------------------------------------------- */
+
+/* User message bubble: paper card with terracotta edge + left rail */
+body[data-agy-theme] .agy-user-bubble-frame {
+  background: linear-gradient(90deg, rgba(184, 85, 52, 0.55), rgba(184, 85, 52, 0.20)) !important;
+}
+
+body[data-agy-theme] .agy-user-bubble {
+  background-color: #FFFCF5 !important;
+  box-shadow: inset 2px 0 0 var(--claude-accent), inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(90, 60, 30, 0.07) !important;
+}
+
+body.theme-dark[data-agy-theme] .agy-user-bubble-frame,
+body.dark[data-agy-theme] .agy-user-bubble-frame {
+  background: linear-gradient(90deg, rgba(217, 119, 87, 0.62), rgba(217, 119, 87, 0.24)) !important;
+}
+
+body.theme-dark[data-agy-theme] .agy-user-bubble,
+body.dark[data-agy-theme] .agy-user-bubble {
+  background-color: #26221E !important;
+  box-shadow: inset 2px 0 0 var(--claude-accent), inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Assistant markdown */
+[data-markdown-root] h2 {
+  border-bottom: 1px solid var(--claude-accent-line);
+  padding-bottom: 0.22em;
+}
+
+[data-markdown-root] strong,
+[data-markdown-root] b {
+  color: #171512;
+}
+
+[data-markdown-root] a {
+  color: #A64B2A !important;
+  text-decoration-color: rgba(166, 75, 42, 0.35) !important;
+}
+
+[data-markdown-root] a:hover {
+  color: #B85534 !important;
+  text-decoration-color: currentColor !important;
+}
+
+[data-markdown-root] blockquote {
+  border-left: 2px solid var(--claude-accent-line) !important;
+  background: rgba(184, 85, 52, 0.055) !important;
+  color: var(--muted-foreground);
+  padding-left: 0.9em;
+  border-radius: 0 8px 8px 0;
+}
+
+[data-markdown-root] li::marker {
+  color: var(--claude-accent);
+}
+
+[data-markdown-root] hr {
+  border-color: #E4DED1 !important;
+}
+
+body.theme-dark [data-markdown-root] strong,
+body.dark [data-markdown-root] strong,
+body.theme-dark [data-markdown-root] b,
+body.dark [data-markdown-root] b {
+  color: #F4EFE6;
+}
+
+body.theme-dark [data-markdown-root] a,
+body.dark [data-markdown-root] a {
+  color: #E8A184 !important;
+  text-decoration-color: rgba(217, 119, 87, 0.4) !important;
+}
+
+body.theme-dark [data-markdown-root] a:hover,
+body.dark [data-markdown-root] a:hover {
+  color: #F2B59C !important;
+}
+
+body.theme-dark [data-markdown-root] blockquote,
+body.dark [data-markdown-root] blockquote {
+  background: rgba(217, 119, 87, 0.07) !important;
+  border-left-color: var(--claude-accent) !important;
+}
+
+body.theme-dark [data-markdown-root] hr,
+body.dark [data-markdown-root] hr {
+  border-color: #38322B !important;
+}
+
+/* Inline code: paper chip with hairline outline */
+code:not(pre code) {
+  background-color: #F2EEE4 !important;
+  color: #9A4E33 !important;
+  border-radius: 4px !important;
+  box-shadow: inset 0 0 0 1px var(--claude-code-border) !important;
+}
+
+body.theme-dark code:not(pre code),
+body.dark code:not(pre code) {
+  background-color: #181512 !important;
+  color: #E6A48B !important;
+  box-shadow: inset 0 0 0 1px var(--claude-code-border) !important;
+}
+
+/* Fenced code blocks: warm paper surface */
+.md-code-surface {
+  background-color: #F2EEE4 !important;
+  border-color: var(--claude-code-border) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45) !important;
+}
+
+body.theme-dark .md-code-surface,
+body.dark .md-code-surface {
+  background-color: #181512 !important;
+  border-color: var(--claude-code-border) !important;
+  box-shadow: inset 0 0 0 1px rgba(245, 244, 239, 0.04) !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. Composer send/voice pill
+   -------------------------------------------------------------------------- */
+
+[data-testid="voice-live-pill"] {
+  background-color: var(--claude-accent) !important;
+  color: #FFFBF5 !important;
+}
+
+[data-testid="voice-live-pill"]:hover {
+  background-color: var(--claude-accent-hover) !important;
+}
+
+body.theme-dark [data-testid="voice-live-pill"],
+body.dark [data-testid="voice-live-pill"] {
+  color: #1E1B18 !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. Scrollbars
+   -------------------------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(120, 95, 60, 0.22);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--claude-accent);
+}
+
+body.theme-dark ::-webkit-scrollbar-thumb,
+body.dark ::-webkit-scrollbar-thumb {
+  background-color: rgba(245, 244, 239, 0.16);
+}
+
+body.theme-dark ::-webkit-scrollbar-thumb:hover,
+body.dark ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--claude-accent);
+}
