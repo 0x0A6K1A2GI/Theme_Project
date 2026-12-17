@@ -282,7 +282,6 @@ svg.lucide {
 
 .chat-markdown h1,
 .chat-markdown h2 {
-  color: var(--claude-accent);
   border-bottom: 1px solid var(--claude-heading-rule);
   padding-bottom: 0.18em;
 }
