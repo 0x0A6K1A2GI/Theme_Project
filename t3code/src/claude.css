@@ -236,6 +236,20 @@ svg.lucide {
   border-bottom: 1px solid var(--claude-accent-line);
 }
 
+/* Keep horizontal ellipsis truncation while preventing overflow:hidden from
+   slicing off serif descenders (y, p, g, q) in header thread titles. */
+[data-chat-header] h1,
+[data-chat-header] h2,
+[data-chat-header] h1 > *,
+[data-chat-header] h2 > *,
+[data-chat-header] [data-slot="workspace-breadcrumb-text"],
+[data-chat-header] [data-slot="workspace-breadcrumb-text"] > * {
+  overflow-x: clip;
+  overflow-y: visible;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
 [data-chat-header] [data-slot="button"]:hover,
 [data-chat-header] button:hover,
 [data-slot="sidebar"] [data-slot="button"]:hover,
