@@ -237,17 +237,20 @@ svg.lucide {
 }
 
 /* Keep horizontal ellipsis truncation while preventing overflow:hidden from
-   slicing off serif descenders (y, p, g, q) in header thread titles. */
+   slicing off serif descenders (y, p, g, q) in header & empty-state hero titles. */
 [data-chat-header] h1,
 [data-chat-header] h2,
-[data-chat-header] h1 > *,
-[data-chat-header] h2 > *,
+[data-chat-header] h1 span,
+[data-chat-header] h2 span,
 [data-chat-header] [data-slot="workspace-breadcrumb-text"],
-[data-chat-header] [data-slot="workspace-breadcrumb-text"] > * {
+[data-chat-header] [data-slot="workspace-breadcrumb-text"] span,
+[class*="draft-hero"] h1,
+[class*="draft-hero"] h1 span,
+[class*="draft-hero"] h1 button {
   overflow-x: clip;
   overflow-y: visible;
-  padding-bottom: 0.16em;
-  margin-bottom: -0.16em;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
 }
 
 [data-chat-header] [data-slot="button"]:hover,
