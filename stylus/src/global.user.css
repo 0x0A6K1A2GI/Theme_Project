@@ -1,0 +1,92 @@
+/* ==UserStyle==
+@name           Claude · 暖纸 — 全局
+@namespace      claude-paper
+@version        1.0.0
+@description    全站暖纸底色、墨色文字、纸纹、选区与滚动条；Wikipedia / GitHub / Bilibili 由各自的专用样式接管。
+@author         akagisan
+@preprocessor   default
+==/UserStyle== */
+
+@-moz-document regexp("^(?!https?://([^/]+[.])?(wikipedia[.]org|github[.]com|bilibili[.]com)(/|$))https?://") {
+/* @@TOKENS@@ */
+
+  html,
+  body {
+    background-color: var(--claude-bg) !important;
+    color: var(--claude-text) !important;
+  }
+
+  body {
+    background-image: var(--claude-paper-glow) !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+  }
+
+  html::before,
+  html::after {
+    content: "" !important;
+    position: fixed !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    contain: strict !important;
+  }
+
+  html::before {
+    z-index: 2147483646 !important;
+    background-image:
+      var(--claude-fiber-image),
+      var(--claude-mottle-image),
+      var(--claude-vignette) !important;
+    background-size: 320px 320px, 600px 600px, cover !important;
+    background-repeat: repeat, repeat, no-repeat !important;
+  }
+
+  html::after {
+    z-index: 2147483647 !important;
+    background-image: var(--claude-grain-image) !important;
+    background-size: 220px 220px !important;
+    opacity: var(--claude-grain-opacity) !important;
+  }
+
+  ::selection {
+    background-color: var(--claude-selection) !important;
+    color: inherit !important;
+  }
+
+  mark {
+    background-color: var(--claude-mark) !important;
+    color: inherit !important;
+    border-radius: 3px !important;
+    padding: 0 2px !important;
+  }
+
+  a:not([class]):not([role]) {
+    color: var(--claude-link) !important;
+    text-decoration-color: var(--claude-link-underline) !important;
+    text-underline-offset: 2px !important;
+  }
+
+  a:not([class]):not([role]):hover {
+    color: var(--claude-accent) !important;
+    text-decoration-color: currentColor !important;
+  }
+
+  html {
+    scrollbar-color: var(--claude-muted) var(--claude-bg);
+  }
+
+  :focus-visible {
+    outline-color: var(--claude-accent) !important;
+  }
+
+  @media print {
+    html::before,
+    html::after {
+      display: none !important;
+    }
+
+    body {
+      background-image: none !important;
+    }
+  }
+}

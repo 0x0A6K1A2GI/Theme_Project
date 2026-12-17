@@ -1,0 +1,472 @@
+/* ==UserStyle==
+@name           Claude · 暖纸 — GitHub
+@namespace      claude-paper
+@version        1.0.0
+@description    GitHub 的暖纸主题：覆盖 Primer 明暗色板、按钮/控件、代码与 Markdown、贡献图配色。
+@author         akagisan
+@preprocessor   default
+==/UserStyle== */
+
+@-moz-document domain("github.com") {
+  :root,
+  html[data-color-mode="light"],
+  html[data-color-mode="auto"] {
+    --claude-bg: #faf7f0;
+    --claude-surface: #fffcf5;
+    --claude-surface-alt: #f2eee4;
+    --claude-text: #171512;
+    --claude-text-2: #3d3a34;
+    --claude-muted: #69645a;
+    --claude-border: #e4ded1;
+    --claude-border-strong: #d3ccbc;
+    --claude-hover: rgba(23, 21, 18, 0.045);
+    --claude-accent: #b85534;
+    --claude-accent-soft: rgba(184, 85, 52, 0.12);
+    --claude-link: #a64b2a;
+    --claude-link-underline: rgba(184, 85, 52, 0.4);
+    --claude-accent-line: rgba(184, 85, 52, 0.28);
+    --claude-quote-bg: rgba(184, 85, 52, 0.055);
+    --claude-selection: rgba(184, 85, 52, 0.2);
+    --claude-mark: rgba(232, 183, 94, 0.36);
+    --claude-code-text: #9a4e33;
+    --claude-code-bg: #f2eee4;
+    --claude-code-border: rgba(120, 95, 60, 0.14);
+    --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    --claude-shadow-s: 0 1px 2px rgba(74, 52, 30, 0.07);
+    --claude-shadow-m: 0 1px 2px rgba(74, 52, 30, 0.05), 0 4px 14px rgba(74, 52, 30, 0.08);
+    --claude-table-stripe: rgba(23, 21, 18, 0.022);
+    --claude-kbd-bg: #fffcf5;
+    --claude-kbd-shadow: inset 0 -1px 0 #d3ccbc, inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 1px rgba(74, 52, 30, 0.06);
+    --claude-grain-opacity: 0.14;
+    --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 251, 238, 0.55), transparent 62%);
+    --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(120, 90, 50, 0.06) 100%);
+    --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-1.3%200%200%200%200.72'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
+    --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.26%200%200%200%200.14'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+    --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.24%200%200%200%200.13'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+    --claude-on-accent: #fffcf5;
+    --claude-ok: #4f7a4a;
+    --claude-ok-soft: rgba(79, 122, 74, 0.14);
+    --claude-warn: #a8782a;
+    --claude-warn-soft: rgba(168, 120, 42, 0.16);
+    --claude-danger: #b4432f;
+    --claude-danger-soft: rgba(180, 67, 47, 0.12);
+    --claude-visited: #7c5a6b;
+    --claude-pink: #c25b6a;
+    --claude-pink-soft: rgba(194, 91, 106, 0.14);
+  }
+
+  html[data-color-mode="dark"] {
+    --claude-bg: #1e1b18;
+    --claude-surface: #26221e;
+    --claude-surface-alt: #2f2a25;
+    --claude-text: #f4efe6;
+    --claude-text-2: #d7d0c4;
+    --claude-muted: #a69e92;
+    --claude-border: #38322b;
+    --claude-border-strong: #4d453b;
+    --claude-hover: rgba(244, 239, 230, 0.06);
+    --claude-accent: #d97757;
+    --claude-accent-soft: rgba(217, 119, 87, 0.16);
+    --claude-link: #e8a184;
+    --claude-link-underline: rgba(217, 119, 87, 0.4);
+    --claude-accent-line: rgba(217, 119, 87, 0.32);
+    --claude-quote-bg: rgba(217, 119, 87, 0.07);
+    --claude-selection: rgba(217, 119, 87, 0.27);
+    --claude-mark: rgba(217, 184, 108, 0.28);
+    --claude-code-text: #e6a48b;
+    --claude-code-bg: #181512;
+    --claude-code-border: rgba(244, 239, 230, 0.08);
+    --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    --claude-shadow-s: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --claude-shadow-m: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.35);
+    --claude-table-stripe: rgba(244, 239, 230, 0.025);
+    --claude-kbd-bg: #2a2622;
+    --claude-kbd-shadow: inset 0 -1px 0 #4d453b, inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 1px rgba(0, 0, 0, 0.3);
+    --claude-grain-opacity: 0.14;
+    --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 235, 205, 0.035), transparent 62%);
+    --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
+    --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.55%200%200%200%20-0.25'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
+    --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.1%200%200%200%20-0.045'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+    --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.09%200%200%200%20-0.04'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+    --claude-on-accent: #1e1b18;
+    --claude-ok: #8fb385;
+    --claude-ok-soft: rgba(143, 179, 133, 0.18);
+    --claude-warn: #d6a85a;
+    --claude-warn-soft: rgba(214, 168, 90, 0.2);
+    --claude-danger: #e07962;
+    --claude-danger-soft: rgba(224, 121, 98, 0.18);
+    --claude-visited: #c4a7b9;
+    --claude-pink: #d98c9a;
+    --claude-pink-soft: rgba(217, 140, 154, 0.18);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html[data-color-mode="auto"],
+    html:not([data-color-mode]) {
+      --claude-bg: #1e1b18;
+      --claude-surface: #26221e;
+      --claude-surface-alt: #2f2a25;
+      --claude-text: #f4efe6;
+      --claude-text-2: #d7d0c4;
+      --claude-muted: #a69e92;
+      --claude-border: #38322b;
+      --claude-border-strong: #4d453b;
+      --claude-hover: rgba(244, 239, 230, 0.06);
+      --claude-accent: #d97757;
+      --claude-accent-soft: rgba(217, 119, 87, 0.16);
+      --claude-link: #e8a184;
+      --claude-link-underline: rgba(217, 119, 87, 0.4);
+      --claude-accent-line: rgba(217, 119, 87, 0.32);
+      --claude-quote-bg: rgba(217, 119, 87, 0.07);
+      --claude-selection: rgba(217, 119, 87, 0.27);
+      --claude-mark: rgba(217, 184, 108, 0.28);
+      --claude-code-text: #e6a48b;
+      --claude-code-bg: #181512;
+      --claude-code-border: rgba(244, 239, 230, 0.08);
+      --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      --claude-shadow-s: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --claude-shadow-m: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.35);
+      --claude-table-stripe: rgba(244, 239, 230, 0.025);
+      --claude-kbd-bg: #2a2622;
+      --claude-kbd-shadow: inset 0 -1px 0 #4d453b, inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 1px rgba(0, 0, 0, 0.3);
+      --claude-grain-opacity: 0.14;
+      --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 235, 205, 0.035), transparent 62%);
+      --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
+      --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.55%200%200%200%20-0.25'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
+      --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.1%200%200%200%20-0.045'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+      --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.09%200%200%200%20-0.04'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+      --claude-on-accent: #1e1b18;
+      --claude-ok: #8fb385;
+      --claude-ok-soft: rgba(143, 179, 133, 0.18);
+      --claude-warn: #d6a85a;
+      --claude-warn-soft: rgba(214, 168, 90, 0.2);
+      --claude-danger: #e07962;
+      --claude-danger-soft: rgba(224, 121, 98, 0.18);
+      --claude-visited: #c4a7b9;
+      --claude-pink: #d98c9a;
+      --claude-pink-soft: rgba(217, 140, 154, 0.18);
+    }
+  }
+
+  /* ---- Primer tokens ---- */
+  html {
+    --bgColor-default: var(--claude-bg) !important;
+    --bgColor-muted: var(--claude-surface-alt) !important;
+    --bgColor-inset: var(--claude-surface-alt) !important;
+    --bgColor-emphasis: var(--claude-text) !important;
+    --bgColor-inverse: var(--claude-text) !important;
+    --bgColor-neutral-muted: var(--claude-hover) !important;
+    --bgColor-neutral-emphasis: var(--claude-muted) !important;
+    --bgColor-disabled: var(--claude-surface-alt) !important;
+    --bgColor-white: var(--claude-surface) !important;
+    --bgColor-black: var(--claude-text) !important;
+
+    --bgColor-accent-emphasis: var(--claude-accent) !important;
+    --bgColor-accent-muted: var(--claude-accent-soft) !important;
+    --bgColor-success-emphasis: var(--claude-ok) !important;
+    --bgColor-success-muted: var(--claude-ok-soft) !important;
+    --bgColor-attention-emphasis: var(--claude-warn) !important;
+    --bgColor-attention-muted: var(--claude-warn-soft) !important;
+    --bgColor-danger-emphasis: var(--claude-danger) !important;
+    --bgColor-danger-muted: var(--claude-danger-soft) !important;
+    --bgColor-done-emphasis: var(--claude-visited) !important;
+    --bgColor-done-muted: color-mix(in srgb, var(--claude-visited) 16%, transparent) !important;
+    --bgColor-severe-emphasis: var(--claude-warn) !important;
+    --bgColor-severe-muted: var(--claude-warn-soft) !important;
+    --bgColor-sponsors-emphasis: var(--claude-visited) !important;
+    --bgColor-sponsors-muted: color-mix(in srgb, var(--claude-visited) 16%, transparent) !important;
+    --bgColor-open-emphasis: var(--claude-ok) !important;
+    --bgColor-open-muted: var(--claude-ok-soft) !important;
+    --bgColor-closed-emphasis: var(--claude-danger) !important;
+    --bgColor-closed-muted: var(--claude-danger-soft) !important;
+    --bgColor-draft-emphasis: var(--claude-muted) !important;
+    --bgColor-draft-muted: var(--claude-hover) !important;
+    --bgColor-upsell-emphasis: var(--claude-visited) !important;
+    --bgColor-upsell-muted: color-mix(in srgb, var(--claude-visited) 16%, transparent) !important;
+    --bgColor-transparent: transparent !important;
+
+    --fgColor-default: var(--claude-text) !important;
+    --fgColor-muted: var(--claude-muted) !important;
+    --fgColor-neutral: var(--claude-text-2) !important;
+    --fgColor-disabled: var(--claude-muted) !important;
+    --fgColor-onEmphasis: var(--claude-on-accent) !important;
+    --fgColor-onInverse: var(--claude-bg) !important;
+    --fgColor-accent: var(--claude-accent) !important;
+    --fgColor-link: var(--claude-link) !important;
+    --fgColor-success: var(--claude-ok) !important;
+    --fgColor-attention: var(--claude-warn) !important;
+    --fgColor-danger: var(--claude-danger) !important;
+    --fgColor-done: var(--claude-visited) !important;
+    --fgColor-severe: var(--claude-warn) !important;
+    --fgColor-sponsors: var(--claude-visited) !important;
+    --fgColor-open: var(--claude-ok) !important;
+    --fgColor-closed: var(--claude-danger) !important;
+    --fgColor-draft: var(--claude-muted) !important;
+    --fgColor-upsell: var(--claude-visited) !important;
+    --fgColor-white: var(--claude-surface) !important;
+    --fgColor-black: var(--claude-text) !important;
+
+    --borderColor-default: var(--claude-border) !important;
+    --borderColor-muted: color-mix(in srgb, var(--claude-border) 70%, var(--claude-bg)) !important;
+    --borderColor-emphasis: var(--claude-border-strong) !important;
+    --borderColor-translucent: color-mix(in srgb, var(--claude-text) 12%, transparent) !important;
+    --borderColor-accent-emphasis: var(--claude-accent) !important;
+    --borderColor-accent-muted: color-mix(in srgb, var(--claude-accent) 32%, transparent) !important;
+    --borderColor-success-emphasis: var(--claude-ok) !important;
+    --borderColor-success-muted: color-mix(in srgb, var(--claude-ok) 36%, transparent) !important;
+    --borderColor-attention-emphasis: var(--claude-warn) !important;
+    --borderColor-attention-muted: color-mix(in srgb, var(--claude-warn) 36%, transparent) !important;
+    --borderColor-danger-emphasis: var(--claude-danger) !important;
+    --borderColor-danger-muted: color-mix(in srgb, var(--claude-danger) 36%, transparent) !important;
+    --borderColor-done-emphasis: var(--claude-visited) !important;
+    --borderColor-done-muted: color-mix(in srgb, var(--claude-visited) 36%, transparent) !important;
+    --borderColor-severe-emphasis: var(--claude-warn) !important;
+    --borderColor-severe-muted: color-mix(in srgb, var(--claude-warn) 36%, transparent) !important;
+    --borderColor-sponsors-emphasis: var(--claude-visited) !important;
+    --borderColor-sponsors-muted: color-mix(in srgb, var(--claude-visited) 36%, transparent) !important;
+    --borderColor-neutral-emphasis: var(--claude-muted) !important;
+    --borderColor-neutral-muted: var(--claude-border) !important;
+    --borderColor-disabled: color-mix(in srgb, var(--claude-text) 10%, transparent) !important;
+    --borderColor-transparent: transparent !important;
+
+    --control-bgColor-rest: var(--claude-surface-alt) !important;
+    --control-bgColor-hover: color-mix(in srgb, var(--claude-surface-alt) 82%, var(--claude-text)) !important;
+    --control-bgColor-active: color-mix(in srgb, var(--claude-surface-alt) 70%, var(--claude-text)) !important;
+    --control-fgColor-rest: var(--claude-text) !important;
+    --control-borderColor-rest: var(--claude-border-strong) !important;
+    --control-borderColor-emphasis: var(--claude-muted) !important;
+    --control-borderColor-disabled: var(--claude-border) !important;
+    --control-transparent-bgColor-rest: transparent !important;
+    --control-transparent-bgColor-hover: var(--claude-hover) !important;
+    --control-transparent-bgColor-active: color-mix(in srgb, var(--claude-text) 9%, transparent) !important;
+    --control-transparent-bgColor-selected: color-mix(in srgb, var(--claude-text) 6%, transparent) !important;
+    --control-checked-bgColor-rest: var(--claude-accent) !important;
+    --control-checked-bgColor-hover: var(--claude-link) !important;
+    --control-checked-bgColor-active: var(--claude-link) !important;
+    --control-checked-fgColor-rest: var(--claude-on-accent) !important;
+
+    --button-default-bgColor-rest: var(--claude-surface-alt) !important;
+    --button-default-bgColor-hover: color-mix(in srgb, var(--claude-surface-alt) 82%, var(--claude-text)) !important;
+    --button-default-bgColor-active: color-mix(in srgb, var(--claude-surface-alt) 70%, var(--claude-text)) !important;
+    --button-default-fgColor-rest: var(--claude-text) !important;
+    --button-default-borderColor-rest: var(--claude-border-strong) !important;
+    --button-default-borderColor-hover: var(--claude-border-strong) !important;
+    --button-default-borderColor-active: var(--claude-border-strong) !important;
+
+    --button-primary-bgColor-rest: var(--claude-accent) !important;
+    --button-primary-bgColor-hover: var(--claude-link) !important;
+    --button-primary-bgColor-active: var(--claude-link) !important;
+    --button-primary-fgColor-rest: var(--claude-on-accent) !important;
+    --button-primary-borderColor-rest: var(--claude-accent) !important;
+
+    --button-danger-bgColor-hover: var(--claude-danger) !important;
+    --button-danger-fgColor-hover: var(--claude-on-accent) !important;
+    --button-danger-fgColor-rest: var(--claude-danger) !important;
+
+    --button-outline-fgColor-rest: var(--claude-accent) !important;
+    --button-outline-bgColor-rest: transparent !important;
+    --button-outline-bgColor-hover: var(--claude-accent) !important;
+    --button-outline-fgColor-hover: var(--claude-on-accent) !important;
+
+    --buttonCounter-default-bgColor-rest: var(--claude-hover) !important;
+    --buttonCounter-danger-bgColor-rest: var(--claude-danger-soft) !important;
+    --buttonCounter-danger-fgColor-rest: var(--claude-danger) !important;
+
+    --underlineNav-borderColor-active: var(--claude-accent) !important;
+    --underlineNav-borderColor-hover: var(--claude-border-strong) !important;
+    --underlineNav-iconColor-rest: var(--claude-muted) !important;
+
+    /* Legacy Primer aliases still referenced by older page modules. */
+    --color-canvas-default: var(--claude-bg) !important;
+    --color-canvas-subtle: var(--claude-surface-alt) !important;
+    --color-canvas-inset: var(--claude-surface-alt) !important;
+    --color-fg-default: var(--claude-text) !important;
+    --color-fg-muted: var(--claude-muted) !important;
+    --color-fg-subtle: var(--claude-muted) !important;
+    --color-border-default: var(--claude-border) !important;
+    --color-border-muted: var(--claude-border) !important;
+    --color-accent-fg: var(--claude-accent) !important;
+    --color-accent-emphasis: var(--claude-accent) !important;
+    --color-accent-muted: var(--claude-accent-soft) !important;
+    --color-neutral-muted: var(--claude-hover) !important;
+    --color-btn-bg: var(--claude-surface-alt) !important;
+    --color-btn-text: var(--claude-text) !important;
+    --color-btn-border: var(--claude-border-strong) !important;
+    --color-btn-hover-bg: color-mix(in srgb, var(--claude-surface-alt) 82%, var(--claude-text)) !important;
+    --color-btn-primary-bg: var(--claude-accent) !important;
+    --color-btn-primary-text: var(--claude-on-accent) !important;
+    --color-btn-primary-hover-bg: var(--claude-link) !important;
+    --focus-outline-color: var(--claude-accent) !important;
+    --selection-bgColor: var(--claude-selection) !important;
+    --highlight-neutral-bgColor: var(--claude-mark) !important;
+
+    --overlay-bgColor: var(--claude-surface) !important;
+    --overlay-borderColor: var(--claude-border) !important;
+    --tooltip-bgColor: var(--claude-text) !important;
+    --tooltip-fgColor: var(--claude-surface) !important;
+    --avatar-bgColor: var(--claude-surface) !important;
+    --avatar-borderColor: var(--claude-border) !important;
+    --avatar-shadow: 0 0 0 2px var(--claude-surface) !important;
+
+    --topicTag-borderColor: var(--claude-accent-soft) !important;
+    --counter-borderColor: var(--claude-border) !important;
+
+    /* Marketing header keeps GitHub's dark bar, warmed to roast brown. */
+    --header-bgColor: #26221e !important;
+    --header-fgColor-default: #d7d0c4 !important;
+    --header-fgColor-logo: #f4efe6 !important;
+    --headerSearch-bgColor: #1e1b18 !important;
+    --headerSearch-borderColor: #4d453b !important;
+    --header-borderColor-divider: rgba(244, 239, 230, 0.12) !important;
+
+    --shadow-resting-xsmall: var(--claude-shadow-s) !important;
+    --shadow-resting-small: var(--claude-shadow-s) !important;
+    --shadow-resting-medium: var(--claude-shadow-m) !important;
+    --shadow-floating-small: var(--claude-shadow-m) !important;
+    --shadow-floating-medium: var(--claude-shadow-m) !important;
+    --shadow-floating-large: var(--claude-shadow-m) !important;
+    --shadow-floating-xlarge: var(--claude-shadow-m) !important;
+    --shadow-inset: inset 0 1px 0 0 color-mix(in srgb, var(--claude-text) 8%, transparent) !important;
+
+    /* Contribution heat map, 0 (empty) -> 4 (most active) */
+    --contribution-default-bgColor-0: var(--claude-surface-alt) !important;
+    --contribution-default-bgColor-1: color-mix(in srgb, var(--claude-accent) 22%, var(--claude-bg)) !important;
+    --contribution-default-bgColor-2: color-mix(in srgb, var(--claude-accent) 45%, var(--claude-bg)) !important;
+    --contribution-default-bgColor-3: color-mix(in srgb, var(--claude-accent) 70%, var(--claude-bg)) !important;
+    --contribution-default-bgColor-4: var(--claude-accent) !important;
+    --contribution-default-borderColor-0: var(--claude-border) !important;
+    --contribution-default-borderColor-1: transparent !important;
+    --contribution-default-borderColor-2: transparent !important;
+    --contribution-default-borderColor-3: transparent !important;
+    --contribution-default-borderColor-4: transparent !important;
+  }
+
+  /* ---- Paper surface & texture ---- */
+  html,
+  body {
+    background-color: var(--claude-bg) !important;
+    color: var(--claude-text) !important;
+  }
+
+  body {
+    background-image: var(--claude-paper-glow) !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+  }
+
+  html::before,
+  html::after {
+    content: "" !important;
+    position: fixed !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    contain: strict !important;
+  }
+
+  html::before {
+    z-index: 2147483646 !important;
+    background-image:
+      var(--claude-fiber-image),
+      var(--claude-mottle-image),
+      var(--claude-vignette) !important;
+    background-size: 320px 320px, 600px 600px, cover !important;
+    background-repeat: repeat, repeat, no-repeat !important;
+  }
+
+  html::after {
+    z-index: 2147483647 !important;
+    background-image: var(--claude-grain-image) !important;
+    background-size: 220px 220px !important;
+    opacity: var(--claude-grain-opacity) !important;
+  }
+
+  /* ---- Markdown & code ---- */
+  .markdown-body {
+    color: var(--claude-text) !important;
+  }
+
+  .markdown-body a {
+    color: var(--claude-link) !important;
+  }
+
+  .markdown-body blockquote {
+    border-left-color: var(--claude-accent) !important;
+    background-color: var(--claude-quote-bg) !important;
+    color: var(--claude-muted) !important;
+  }
+
+  .markdown-body code,
+  .markdown-body tt {
+    background-color: var(--claude-code-bg) !important;
+    color: var(--claude-code-text) !important;
+    box-shadow: inset 0 0 0 1px var(--claude-code-border) !important;
+    border-radius: 5px !important;
+  }
+
+  .markdown-body pre {
+    background-color: var(--claude-code-bg) !important;
+    border-color: var(--claude-border) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--claude-edge-light), var(--claude-shadow-s) !important;
+  }
+
+  .markdown-body pre code {
+    background: transparent !important;
+    color: inherit !important;
+    box-shadow: none !important;
+  }
+
+  .markdown-body table tr {
+    background-color: var(--claude-surface) !important;
+    border-color: var(--claude-border) !important;
+  }
+
+  .markdown-body table tr:nth-child(2n) {
+    background-color: var(--claude-surface-alt) !important;
+  }
+
+  .markdown-body table th,
+  .markdown-body table td {
+    border-color: var(--claude-border) !important;
+  }
+
+  .markdown-body hr {
+    background-color: var(--claude-border-strong) !important;
+  }
+
+  .markdown-body kbd {
+    background-color: var(--claude-kbd-bg) !important;
+    color: var(--claude-text-2) !important;
+    border-color: var(--claude-border-strong) !important;
+    box-shadow: var(--claude-kbd-shadow) !important;
+  }
+
+  .markdown-body mark {
+    background-color: var(--claude-mark) !important;
+    color: inherit !important;
+  }
+
+  ::selection {
+    background-color: var(--claude-selection) !important;
+    color: inherit !important;
+  }
+
+  html {
+    scrollbar-color: var(--claude-muted) var(--claude-bg);
+  }
+
+  :focus-visible {
+    outline-color: var(--claude-accent) !important;
+  }
+
+  @media print {
+    html::before,
+    html::after {
+      display: none !important;
+    }
+
+    body {
+      background-image: none !important;
+    }
+  }
+}

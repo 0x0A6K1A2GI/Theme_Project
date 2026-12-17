@@ -1,0 +1,465 @@
+/* ==UserStyle==
+@name           Claude · 暖纸 — Bilibili
+@namespace      claude-paper
+@version        1.0.0
+@description    B 站桌面网页的暖纸主题：覆盖灰阶/品牌色板与语义变量，适配首页顶栏、搜索框与基础组件。
+@author         akagisan
+@preprocessor   default
+==/UserStyle== */
+
+@-moz-document domain("bilibili.com") {
+  :root,
+  html.bili_light {
+    --claude-bg: #faf7f0;
+    --claude-surface: #fffcf5;
+    --claude-surface-alt: #f2eee4;
+    --claude-text: #171512;
+    --claude-text-2: #3d3a34;
+    --claude-muted: #69645a;
+    --claude-border: #e4ded1;
+    --claude-border-strong: #d3ccbc;
+    --claude-hover: rgba(23, 21, 18, 0.045);
+    --claude-accent: #b85534;
+    --claude-accent-soft: rgba(184, 85, 52, 0.12);
+    --claude-link: #a64b2a;
+    --claude-link-underline: rgba(184, 85, 52, 0.4);
+    --claude-accent-line: rgba(184, 85, 52, 0.28);
+    --claude-quote-bg: rgba(184, 85, 52, 0.055);
+    --claude-selection: rgba(184, 85, 52, 0.2);
+    --claude-mark: rgba(232, 183, 94, 0.36);
+    --claude-code-text: #9a4e33;
+    --claude-code-bg: #f2eee4;
+    --claude-code-border: rgba(120, 95, 60, 0.14);
+    --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    --claude-shadow-s: 0 1px 2px rgba(74, 52, 30, 0.07);
+    --claude-shadow-m: 0 1px 2px rgba(74, 52, 30, 0.05), 0 4px 14px rgba(74, 52, 30, 0.08);
+    --claude-table-stripe: rgba(23, 21, 18, 0.022);
+    --claude-kbd-bg: #fffcf5;
+    --claude-kbd-shadow: inset 0 -1px 0 #d3ccbc, inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 1px rgba(74, 52, 30, 0.06);
+    --claude-grain-opacity: 0.14;
+    --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 251, 238, 0.55), transparent 62%);
+    --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(120, 90, 50, 0.06) 100%);
+    --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-1.3%200%200%200%200.72'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
+    --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.26%200%200%200%200.14'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+    --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.24%200%200%200%200.13'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+    --claude-on-accent: #fffcf5;
+    --claude-ok: #4f7a4a;
+    --claude-ok-soft: rgba(79, 122, 74, 0.14);
+    --claude-warn: #a8782a;
+    --claude-warn-soft: rgba(168, 120, 42, 0.16);
+    --claude-danger: #b4432f;
+    --claude-danger-soft: rgba(180, 67, 47, 0.12);
+    --claude-visited: #7c5a6b;
+    --claude-pink: #c25b6a;
+    --claude-pink-soft: rgba(194, 91, 106, 0.14);
+  }
+
+  html.bili_dark {
+    --claude-bg: #1e1b18;
+    --claude-surface: #26221e;
+    --claude-surface-alt: #2f2a25;
+    --claude-text: #f4efe6;
+    --claude-text-2: #d7d0c4;
+    --claude-muted: #a69e92;
+    --claude-border: #38322b;
+    --claude-border-strong: #4d453b;
+    --claude-hover: rgba(244, 239, 230, 0.06);
+    --claude-accent: #d97757;
+    --claude-accent-soft: rgba(217, 119, 87, 0.16);
+    --claude-link: #e8a184;
+    --claude-link-underline: rgba(217, 119, 87, 0.4);
+    --claude-accent-line: rgba(217, 119, 87, 0.32);
+    --claude-quote-bg: rgba(217, 119, 87, 0.07);
+    --claude-selection: rgba(217, 119, 87, 0.27);
+    --claude-mark: rgba(217, 184, 108, 0.28);
+    --claude-code-text: #e6a48b;
+    --claude-code-bg: #181512;
+    --claude-code-border: rgba(244, 239, 230, 0.08);
+    --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    --claude-shadow-s: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --claude-shadow-m: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.35);
+    --claude-table-stripe: rgba(244, 239, 230, 0.025);
+    --claude-kbd-bg: #2a2622;
+    --claude-kbd-shadow: inset 0 -1px 0 #4d453b, inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 1px rgba(0, 0, 0, 0.3);
+    --claude-grain-opacity: 0.14;
+    --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 235, 205, 0.035), transparent 62%);
+    --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
+    --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.55%200%200%200%20-0.25'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
+    --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.1%200%200%200%20-0.045'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+    --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.09%200%200%200%20-0.04'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+    --claude-on-accent: #1e1b18;
+    --claude-ok: #8fb385;
+    --claude-ok-soft: rgba(143, 179, 133, 0.18);
+    --claude-warn: #d6a85a;
+    --claude-warn-soft: rgba(214, 168, 90, 0.2);
+    --claude-danger: #e07962;
+    --claude-danger-soft: rgba(224, 121, 98, 0.18);
+    --claude-visited: #c4a7b9;
+    --claude-pink: #d98c9a;
+    --claude-pink-soft: rgba(217, 140, 154, 0.18);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html:not(.bili_light) {
+      --claude-bg: #1e1b18;
+      --claude-surface: #26221e;
+      --claude-surface-alt: #2f2a25;
+      --claude-text: #f4efe6;
+      --claude-text-2: #d7d0c4;
+      --claude-muted: #a69e92;
+      --claude-border: #38322b;
+      --claude-border-strong: #4d453b;
+      --claude-hover: rgba(244, 239, 230, 0.06);
+      --claude-accent: #d97757;
+      --claude-accent-soft: rgba(217, 119, 87, 0.16);
+      --claude-link: #e8a184;
+      --claude-link-underline: rgba(217, 119, 87, 0.4);
+      --claude-accent-line: rgba(217, 119, 87, 0.32);
+      --claude-quote-bg: rgba(217, 119, 87, 0.07);
+      --claude-selection: rgba(217, 119, 87, 0.27);
+      --claude-mark: rgba(217, 184, 108, 0.28);
+      --claude-code-text: #e6a48b;
+      --claude-code-bg: #181512;
+      --claude-code-border: rgba(244, 239, 230, 0.08);
+      --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      --claude-shadow-s: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --claude-shadow-m: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.35);
+      --claude-table-stripe: rgba(244, 239, 230, 0.025);
+      --claude-kbd-bg: #2a2622;
+      --claude-kbd-shadow: inset 0 -1px 0 #4d453b, inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 1px rgba(0, 0, 0, 0.3);
+      --claude-grain-opacity: 0.14;
+      --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 235, 205, 0.035), transparent 62%);
+      --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
+      --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.55%200%200%200%20-0.25'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
+      --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.1%200%200%200%20-0.045'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+      --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.09%200%200%200%20-0.04'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+      --claude-on-accent: #1e1b18;
+      --claude-ok: #8fb385;
+      --claude-ok-soft: rgba(143, 179, 133, 0.18);
+      --claude-warn: #d6a85a;
+      --claude-warn-soft: rgba(214, 168, 90, 0.2);
+      --claude-danger: #e07962;
+      --claude-danger-soft: rgba(224, 121, 98, 0.18);
+      --claude-visited: #c4a7b9;
+      --claude-pink: #d98c9a;
+      --claude-pink-soft: rgba(217, 140, 154, 0.18);
+    }
+  }
+
+  /* ---- Palette ---- */
+  html {
+    --Wh0: var(--claude-bg) !important;
+    --Wh0_s: var(--claude-surface) !important;
+    --Wh0_t: var(--claude-bg) !important;
+    --Wh0_u: #fffcf5 !important;
+
+    --Ga0: color-mix(in srgb, var(--claude-bg) 60%, var(--claude-surface-alt)) !important;
+    --Ga0_s: color-mix(in srgb, var(--claude-bg) 60%, var(--claude-surface-alt)) !important;
+    --Ga0_t: color-mix(in srgb, var(--claude-bg) 60%, var(--claude-surface-alt)) !important;
+    --Ga1: var(--claude-surface-alt) !important;
+    --Ga1_s: color-mix(in srgb, var(--claude-border) 55%, var(--claude-bg)) !important;
+    --Ga1_t: var(--claude-surface-alt) !important;
+    --Ga1_e: var(--claude-surface-alt) !important;
+    --Ga2: var(--claude-border) !important;
+    --Ga3: var(--claude-border-strong) !important;
+    --Ga4: color-mix(in srgb, var(--claude-muted) 45%, var(--claude-bg)) !important;
+    --Ga5: color-mix(in srgb, var(--claude-muted) 65%, var(--claude-bg)) !important;
+    --Ga6: color-mix(in srgb, var(--claude-muted) 82%, var(--claude-bg)) !important;
+    --Ga7: var(--claude-muted) !important;
+    --Ga8: var(--claude-text-2) !important;
+    --Ga9: var(--claude-text-2) !important;
+    --Ga10: var(--claude-text) !important;
+    --Ga11: var(--claude-surface) !important;
+    --Ga12: var(--claude-surface-alt) !important;
+    --Ga12_s: color-mix(in srgb, var(--claude-border) 55%, var(--claude-bg)) !important;
+    --Ga13: var(--claude-surface-alt) !important;
+    --Ga13_s: color-mix(in srgb, var(--claude-border) 55%, var(--claude-bg)) !important;
+
+    --Lb1: color-mix(in srgb, var(--claude-accent) 15%, var(--claude-bg)) !important;
+    --Lb5: var(--claude-accent) !important;
+    --Lb6: var(--claude-link) !important;
+    --Lb7: var(--claude-link) !important;
+
+    --Pi1: color-mix(in srgb, var(--claude-pink) 15%, var(--claude-bg)) !important;
+    --Pi5: var(--claude-pink) !important;
+    --Re1: color-mix(in srgb, var(--claude-danger) 14%, var(--claude-bg)) !important;
+    --Re5: var(--claude-danger) !important;
+    --Gr1: color-mix(in srgb, var(--claude-ok) 14%, var(--claude-bg)) !important;
+    --Gr5: var(--claude-ok) !important;
+    --Or1: color-mix(in srgb, var(--claude-warn) 14%, var(--claude-bg)) !important;
+    --Or5: var(--claude-warn) !important;
+    --Ye1: color-mix(in srgb, var(--claude-warn) 14%, var(--claude-bg)) !important;
+    --Ye5: var(--claude-warn) !important;
+    --Ye6: var(--claude-warn) !important;
+    --Cy5_u: var(--claude-accent) !important;
+
+    --brand_blue: var(--claude-accent) !important;
+    --brand_blue_thin: color-mix(in srgb, var(--claude-accent) 15%, var(--claude-bg)) !important;
+    --brand_pink: var(--claude-pink) !important;
+    --brand_pink_thin: color-mix(in srgb, var(--claude-pink) 15%, var(--claude-bg)) !important;
+    --stress_red: var(--claude-danger) !important;
+    --stress_red_thin: color-mix(in srgb, var(--claude-danger) 14%, var(--claude-bg)) !important;
+    --success_green: var(--claude-ok) !important;
+    --success_green_thin: color-mix(in srgb, var(--claude-ok) 14%, var(--claude-bg)) !important;
+    --operate_orange: var(--claude-warn) !important;
+    --operate_orange_thin: color-mix(in srgb, var(--claude-warn) 14%, var(--claude-bg)) !important;
+    --pay_yellow: var(--claude-warn) !important;
+    --pay_yellow_thin: color-mix(in srgb, var(--claude-warn) 14%, var(--claude-bg)) !important;
+
+    --text_white: var(--claude-on-accent) !important;
+    --bg1: var(--claude-bg) !important;
+    --bg2: color-mix(in srgb, var(--claude-bg) 60%, var(--claude-surface-alt)) !important;
+    --bg3: var(--claude-surface-alt) !important;
+    --bg1_float: var(--claude-surface) !important;
+    --bg2_float: var(--claude-surface-alt) !important;
+    --bg3_float: var(--claude-surface-alt) !important;
+    --graph_bg_thin_float: color-mix(in srgb, var(--claude-border) 55%, var(--claude-bg)) !important;
+    --graph_bg_regular_float: color-mix(in srgb, var(--claude-border) 55%, var(--claude-bg)) !important;
+
+    --text1: var(--claude-text) !important;
+    --text2: var(--claude-muted) !important;
+    --text3: color-mix(in srgb, var(--claude-muted) 65%, var(--claude-bg)) !important;
+    --text4: var(--claude-border-strong) !important;
+    --text_link: var(--claude-link) !important;
+    --text_notice: var(--claude-warn) !important;
+
+    --line_light: color-mix(in srgb, var(--claude-border) 55%, var(--claude-bg)) !important;
+    --line_regular: var(--claude-border) !important;
+    --line_bold: var(--claude-border-strong) !important;
+
+    --graph_white: var(--claude-surface) !important;
+    --graph_bg_bright: var(--claude-surface) !important;
+    --graph_bg_thin: color-mix(in srgb, var(--claude-bg) 60%, var(--claude-surface-alt)) !important;
+    --graph_bg_regular: var(--claude-surface-alt) !important;
+    --graph_bg_thick: var(--claude-border) !important;
+    --graph_weak: var(--claude-border-strong) !important;
+    --graph_medium: var(--claude-muted) !important;
+    --graph_bold: var(--claude-text-2) !important;
+    --graph_icon: var(--claude-muted) !important;
+  }
+
+  /* RGB triplets used by Bilibili's rgba(var(--*_rgb), alpha) surfaces. */
+  html {
+    --Ba0_rgb: 0, 0, 0 !important;
+    --Cy5_u_rgb: 184, 85, 52 !important;
+    --Ga0_rgb: 247, 243, 235 !important;
+    --Ga0_s_rgb: 247, 243, 235 !important;
+    --Ga1_rgb: 242, 238, 228 !important;
+    --Ga1_s_rgb: 238, 233, 223 !important;
+    --Ga2_rgb: 228, 222, 209 !important;
+    --Ga3_rgb: 211, 204, 188 !important;
+    --Ga5_rgb: 156, 151, 143 !important;
+    --Ga7_rgb: 105, 100, 90 !important;
+    --Ga10_rgb: 23, 21, 18 !important;
+    --Ga11_rgb: 255, 252, 245 !important;
+    --Ga12_rgb: 242, 238, 228 !important;
+    --Ga12_s_rgb: 238, 233, 223 !important;
+    --Ga13_rgb: 242, 238, 228 !important;
+    --Ga13_s_rgb: 238, 233, 223 !important;
+    --Gr1_rgb: 226, 230, 217 !important;
+    --Gr5_rgb: 79, 122, 74 !important;
+    --Lb1_rgb: 240, 223, 212 !important;
+    --Lb5_rgb: 184, 85, 52 !important;
+    --Lb7_rgb: 166, 75, 42 !important;
+    --Or1_rgb: 239, 229, 212 !important;
+    --Or5_rgb: 168, 120, 42 !important;
+    --Pi1_rgb: 242, 224, 220 !important;
+    --Pi5_rgb: 194, 91, 106 !important;
+    --Re1_rgb: 240, 222, 213 !important;
+    --Re5_rgb: 180, 67, 47 !important;
+    --Wh0_rgb: 250, 247, 240 !important;
+    --Wh0_s_rgb: 255, 252, 245 !important;
+    --Wh0_u_rgb: 255, 252, 245 !important;
+    --Ye1_rgb: 239, 229, 212 !important;
+    --Ye5_rgb: 168, 120, 42 !important;
+    --Ye6_rgb: 168, 120, 42 !important;
+  }
+
+  html.bili_dark {
+    --Ba0_rgb: 0, 0, 0 !important;
+    --Cy5_u_rgb: 217, 119, 87 !important;
+    --Ga0_rgb: 37, 33, 29 !important;
+    --Ga0_s_rgb: 37, 33, 29 !important;
+    --Ga1_rgb: 47, 42, 37 !important;
+    --Ga1_s_rgb: 44, 40, 34 !important;
+    --Ga2_rgb: 56, 50, 43 !important;
+    --Ga3_rgb: 77, 69, 59 !important;
+    --Ga5_rgb: 118, 112, 103 !important;
+    --Ga7_rgb: 166, 158, 146 !important;
+    --Ga10_rgb: 244, 239, 230 !important;
+    --Ga11_rgb: 38, 34, 30 !important;
+    --Ga12_rgb: 47, 42, 37 !important;
+    --Ga12_s_rgb: 44, 40, 34 !important;
+    --Ga13_rgb: 47, 42, 37 !important;
+    --Ga13_s_rgb: 44, 40, 34 !important;
+    --Gr1_rgb: 46, 48, 39 !important;
+    --Gr5_rgb: 143, 179, 133 !important;
+    --Lb1_rgb: 58, 41, 33 !important;
+    --Lb5_rgb: 217, 119, 87 !important;
+    --Lb7_rgb: 232, 161, 132 !important;
+    --Or1_rgb: 56, 47, 33 !important;
+    --Or5_rgb: 214, 168, 90 !important;
+    --Pi1_rgb: 58, 44, 44 !important;
+    --Pi5_rgb: 217, 140, 154 !important;
+    --Re1_rgb: 57, 40, 34 !important;
+    --Re5_rgb: 224, 121, 98 !important;
+    --Wh0_rgb: 30, 27, 24 !important;
+    --Wh0_s_rgb: 38, 34, 30 !important;
+    --Wh0_u_rgb: 255, 252, 245 !important;
+    --Ye1_rgb: 56, 47, 33 !important;
+    --Ye5_rgb: 214, 168, 90 !important;
+    --Ye6_rgb: 214, 168, 90 !important;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html:not(.bili_light) {
+      --Ba0_rgb: 0, 0, 0 !important;
+      --Cy5_u_rgb: 217, 119, 87 !important;
+      --Ga0_rgb: 37, 33, 29 !important;
+      --Ga0_s_rgb: 37, 33, 29 !important;
+      --Ga1_rgb: 47, 42, 37 !important;
+      --Ga1_s_rgb: 44, 40, 34 !important;
+      --Ga2_rgb: 56, 50, 43 !important;
+      --Ga3_rgb: 77, 69, 59 !important;
+      --Ga5_rgb: 118, 112, 103 !important;
+      --Ga7_rgb: 166, 158, 146 !important;
+      --Ga10_rgb: 244, 239, 230 !important;
+      --Ga11_rgb: 38, 34, 30 !important;
+      --Ga12_rgb: 47, 42, 37 !important;
+      --Ga12_s_rgb: 44, 40, 34 !important;
+      --Ga13_rgb: 47, 42, 37 !important;
+      --Ga13_s_rgb: 44, 40, 34 !important;
+      --Gr1_rgb: 46, 48, 39 !important;
+      --Gr5_rgb: 143, 179, 133 !important;
+      --Lb1_rgb: 58, 41, 33 !important;
+      --Lb5_rgb: 217, 119, 87 !important;
+      --Lb7_rgb: 232, 161, 132 !important;
+      --Or1_rgb: 56, 47, 33 !important;
+      --Or5_rgb: 214, 168, 90 !important;
+      --Pi1_rgb: 58, 44, 44 !important;
+      --Pi5_rgb: 217, 140, 154 !important;
+      --Re1_rgb: 57, 40, 34 !important;
+      --Re5_rgb: 224, 121, 98 !important;
+      --Wh0_rgb: 30, 27, 24 !important;
+      --Wh0_s_rgb: 38, 34, 30 !important;
+      --Wh0_u_rgb: 255, 252, 245 !important;
+      --Ye1_rgb: 56, 47, 33 !important;
+      --Ye5_rgb: 214, 168, 90 !important;
+      --Ye6_rgb: 214, 168, 90 !important;
+    }
+  }
+
+  /* ---- Paper surface & texture ---- */
+  html,
+  body {
+    background-color: var(--claude-bg) !important;
+    color: var(--claude-text) !important;
+  }
+
+  body {
+    background-image: var(--claude-paper-glow) !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+  }
+
+  html::before,
+  html::after {
+    content: "" !important;
+    position: fixed !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    contain: strict !important;
+  }
+
+  html::before {
+    z-index: 2147483646 !important;
+    background-image:
+      var(--claude-fiber-image),
+      var(--claude-mottle-image),
+      var(--claude-vignette) !important;
+    background-size: 320px 320px, 600px 600px, cover !important;
+    background-repeat: repeat, repeat, no-repeat !important;
+  }
+
+  html::after {
+    z-index: 2147483647 !important;
+    background-image: var(--claude-grain-image) !important;
+    background-size: 220px 220px !important;
+    opacity: var(--claude-grain-opacity) !important;
+  }
+
+  #app,
+  .bili-layout,
+  .feed2,
+  .feed2 .container,
+  .recommended-container_floor-aside,
+  .bili-footer,
+  .footer-container,
+  .fixed-header {
+    background-color: var(--claude-bg) !important;
+    color: var(--claude-text) !important;
+  }
+
+  .bili-header .bili-header__bar,
+  .bili-header .bili-header__channel,
+  .bili-header .header-channel,
+  .bili-header .fixed-header__bar,
+  .nav-mask {
+    background-color: var(--claude-bg) !important;
+  }
+
+  .bili-header .bili-header__banner {
+    background-color: var(--claude-surface-alt) !important;
+  }
+
+  .bili-header .center-search-container .center-search__bar #nav-searchform,
+  .bili-header .center-search-container .center-search__bar #nav-searchform.is-focus {
+    background-color: var(--claude-surface) !important;
+    border-color: var(--claude-border-strong) !important;
+  }
+
+  .bili-header .center-search-container .center-search__bar #nav-searchform.is-focus {
+    border-color: var(--claude-accent) !important;
+    box-shadow: 0 0 0 3px var(--claude-accent-soft) !important;
+  }
+
+  .nav-search-input,
+  .nav-search-input::placeholder {
+    color: var(--claude-muted) !important;
+  }
+
+  .bili-footer,
+  .bili-footer__logo,
+  .bili-footer__content {
+    color: var(--claude-muted) !important;
+    border-color: var(--claude-border) !important;
+  }
+
+  .bili-footer a:hover {
+    color: var(--claude-accent) !important;
+  }
+
+  ::selection {
+    background-color: var(--claude-selection) !important;
+    color: inherit !important;
+  }
+
+  html {
+    scrollbar-color: var(--claude-muted) var(--claude-bg);
+  }
+
+  :focus-visible {
+    outline-color: var(--claude-accent) !important;
+  }
+
+  @media print {
+    html::before,
+    html::after {
+      display: none !important;
+    }
+
+    body {
+      background-image: none !important;
+    }
+  }
+}

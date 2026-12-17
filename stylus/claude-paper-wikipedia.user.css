@@ -1,0 +1,578 @@
+/* ==UserStyle==
+@name           Claude · 暖纸 — Wikipedia
+@namespace      claude-paper
+@version        1.0.0
+@description    MediaWiki/Vector 2022 的暖纸主题：覆盖 Codex 色板变量、页面表面与正文部件，支持明暗模式。
+@author         akagisan
+@preprocessor   default
+==/UserStyle== */
+
+@-moz-document domain("wikipedia.org") {
+  :root {
+    --claude-bg: #faf7f0;
+    --claude-surface: #fffcf5;
+    --claude-surface-alt: #f2eee4;
+    --claude-text: #171512;
+    --claude-text-2: #3d3a34;
+    --claude-muted: #69645a;
+    --claude-border: #e4ded1;
+    --claude-border-strong: #d3ccbc;
+    --claude-hover: rgba(23, 21, 18, 0.045);
+    --claude-accent: #b85534;
+    --claude-accent-soft: rgba(184, 85, 52, 0.12);
+    --claude-link: #a64b2a;
+    --claude-link-underline: rgba(184, 85, 52, 0.4);
+    --claude-accent-line: rgba(184, 85, 52, 0.28);
+    --claude-quote-bg: rgba(184, 85, 52, 0.055);
+    --claude-selection: rgba(184, 85, 52, 0.2);
+    --claude-mark: rgba(232, 183, 94, 0.36);
+    --claude-code-text: #9a4e33;
+    --claude-code-bg: #f2eee4;
+    --claude-code-border: rgba(120, 95, 60, 0.14);
+    --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    --claude-shadow-s: 0 1px 2px rgba(74, 52, 30, 0.07);
+    --claude-shadow-m: 0 1px 2px rgba(74, 52, 30, 0.05), 0 4px 14px rgba(74, 52, 30, 0.08);
+    --claude-table-stripe: rgba(23, 21, 18, 0.022);
+    --claude-kbd-bg: #fffcf5;
+    --claude-kbd-shadow: inset 0 -1px 0 #d3ccbc, inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 1px rgba(74, 52, 30, 0.06);
+    --claude-grain-opacity: 0.14;
+    --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 251, 238, 0.55), transparent 62%);
+    --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(120, 90, 50, 0.06) 100%);
+    --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-1.3%200%200%200%200.72'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
+    --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.26%200%200%200%200.14'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+    --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.24%200%200%200%200.13'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+    --claude-on-accent: #fffcf5;
+    --claude-ok: #4f7a4a;
+    --claude-ok-soft: rgba(79, 122, 74, 0.14);
+    --claude-warn: #a8782a;
+    --claude-warn-soft: rgba(168, 120, 42, 0.16);
+    --claude-danger: #b4432f;
+    --claude-danger-soft: rgba(180, 67, 47, 0.12);
+    --claude-visited: #7c5a6b;
+    --claude-pink: #c25b6a;
+    --claude-pink-soft: rgba(194, 91, 106, 0.14);
+  }
+
+  html.skin-theme-clientpref-night {
+    --claude-bg: #1e1b18;
+    --claude-surface: #26221e;
+    --claude-surface-alt: #2f2a25;
+    --claude-text: #f4efe6;
+    --claude-text-2: #d7d0c4;
+    --claude-muted: #a69e92;
+    --claude-border: #38322b;
+    --claude-border-strong: #4d453b;
+    --claude-hover: rgba(244, 239, 230, 0.06);
+    --claude-accent: #d97757;
+    --claude-accent-soft: rgba(217, 119, 87, 0.16);
+    --claude-link: #e8a184;
+    --claude-link-underline: rgba(217, 119, 87, 0.4);
+    --claude-accent-line: rgba(217, 119, 87, 0.32);
+    --claude-quote-bg: rgba(217, 119, 87, 0.07);
+    --claude-selection: rgba(217, 119, 87, 0.27);
+    --claude-mark: rgba(217, 184, 108, 0.28);
+    --claude-code-text: #e6a48b;
+    --claude-code-bg: #181512;
+    --claude-code-border: rgba(244, 239, 230, 0.08);
+    --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    --claude-shadow-s: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --claude-shadow-m: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.35);
+    --claude-table-stripe: rgba(244, 239, 230, 0.025);
+    --claude-kbd-bg: #2a2622;
+    --claude-kbd-shadow: inset 0 -1px 0 #4d453b, inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 1px rgba(0, 0, 0, 0.3);
+    --claude-grain-opacity: 0.14;
+    --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 235, 205, 0.035), transparent 62%);
+    --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
+    --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.55%200%200%200%20-0.25'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
+    --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.1%200%200%200%20-0.045'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+    --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.09%200%200%200%20-0.04'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+    --claude-on-accent: #1e1b18;
+    --claude-ok: #8fb385;
+    --claude-ok-soft: rgba(143, 179, 133, 0.18);
+    --claude-warn: #d6a85a;
+    --claude-warn-soft: rgba(214, 168, 90, 0.2);
+    --claude-danger: #e07962;
+    --claude-danger-soft: rgba(224, 121, 98, 0.18);
+    --claude-visited: #c4a7b9;
+    --claude-pink: #d98c9a;
+    --claude-pink-soft: rgba(217, 140, 154, 0.18);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html.skin-theme-clientpref-os {
+      --claude-bg: #1e1b18;
+      --claude-surface: #26221e;
+      --claude-surface-alt: #2f2a25;
+      --claude-text: #f4efe6;
+      --claude-text-2: #d7d0c4;
+      --claude-muted: #a69e92;
+      --claude-border: #38322b;
+      --claude-border-strong: #4d453b;
+      --claude-hover: rgba(244, 239, 230, 0.06);
+      --claude-accent: #d97757;
+      --claude-accent-soft: rgba(217, 119, 87, 0.16);
+      --claude-link: #e8a184;
+      --claude-link-underline: rgba(217, 119, 87, 0.4);
+      --claude-accent-line: rgba(217, 119, 87, 0.32);
+      --claude-quote-bg: rgba(217, 119, 87, 0.07);
+      --claude-selection: rgba(217, 119, 87, 0.27);
+      --claude-mark: rgba(217, 184, 108, 0.28);
+      --claude-code-text: #e6a48b;
+      --claude-code-bg: #181512;
+      --claude-code-border: rgba(244, 239, 230, 0.08);
+      --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      --claude-shadow-s: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --claude-shadow-m: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.35);
+      --claude-table-stripe: rgba(244, 239, 230, 0.025);
+      --claude-kbd-bg: #2a2622;
+      --claude-kbd-shadow: inset 0 -1px 0 #4d453b, inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 1px rgba(0, 0, 0, 0.3);
+      --claude-grain-opacity: 0.14;
+      --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 235, 205, 0.035), transparent 62%);
+      --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
+      --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.55%200%200%200%20-0.25'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
+      --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.1%200%200%200%20-0.045'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+      --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.09%200%200%200%20-0.04'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+      --claude-on-accent: #1e1b18;
+      --claude-ok: #8fb385;
+      --claude-ok-soft: rgba(143, 179, 133, 0.18);
+      --claude-warn: #d6a85a;
+      --claude-warn-soft: rgba(214, 168, 90, 0.2);
+      --claude-danger: #e07962;
+      --claude-danger-soft: rgba(224, 121, 98, 0.18);
+      --claude-visited: #c4a7b9;
+      --claude-pink: #d98c9a;
+      --claude-pink-soft: rgba(217, 140, 154, 0.18);
+    }
+
+    :root:not(.skin-theme-clientpref-day):not(.skin-theme-clientpref-night) {
+      --claude-bg: #1e1b18;
+      --claude-surface: #26221e;
+      --claude-surface-alt: #2f2a25;
+      --claude-text: #f4efe6;
+      --claude-text-2: #d7d0c4;
+      --claude-muted: #a69e92;
+      --claude-border: #38322b;
+      --claude-border-strong: #4d453b;
+      --claude-hover: rgba(244, 239, 230, 0.06);
+      --claude-accent: #d97757;
+      --claude-accent-soft: rgba(217, 119, 87, 0.16);
+      --claude-link: #e8a184;
+      --claude-link-underline: rgba(217, 119, 87, 0.4);
+      --claude-accent-line: rgba(217, 119, 87, 0.32);
+      --claude-quote-bg: rgba(217, 119, 87, 0.07);
+      --claude-selection: rgba(217, 119, 87, 0.27);
+      --claude-mark: rgba(217, 184, 108, 0.28);
+      --claude-code-text: #e6a48b;
+      --claude-code-bg: #181512;
+      --claude-code-border: rgba(244, 239, 230, 0.08);
+      --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      --claude-shadow-s: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --claude-shadow-m: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.35);
+      --claude-table-stripe: rgba(244, 239, 230, 0.025);
+      --claude-kbd-bg: #2a2622;
+      --claude-kbd-shadow: inset 0 -1px 0 #4d453b, inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 1px rgba(0, 0, 0, 0.3);
+      --claude-grain-opacity: 0.14;
+      --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 235, 205, 0.035), transparent 62%);
+      --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
+      --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.55%200%200%200%20-0.25'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
+      --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.1%200%200%200%20-0.045'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+      --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.09%200%200%200%20-0.04'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+      --claude-on-accent: #1e1b18;
+      --claude-ok: #8fb385;
+      --claude-ok-soft: rgba(143, 179, 133, 0.18);
+      --claude-warn: #d6a85a;
+      --claude-warn-soft: rgba(214, 168, 90, 0.2);
+      --claude-danger: #e07962;
+      --claude-danger-soft: rgba(224, 121, 98, 0.18);
+      --claude-visited: #c4a7b9;
+      --claude-pink: #d98c9a;
+      --claude-pink-soft: rgba(217, 140, 154, 0.18);
+    }
+  }
+
+  /* ---- Codex / MediaWiki design tokens ---- */
+  html {
+    --color-base: var(--claude-text) !important;
+    --color-base-fixed: var(--claude-text) !important;
+    --color-base--hover: var(--claude-text-2) !important;
+    --color-base--subtle: var(--claude-muted) !important;
+    --color-emphasized: var(--claude-text) !important;
+    --color-neutral: var(--claude-text-2) !important;
+    --color-subtle: var(--claude-muted) !important;
+    --color-placeholder: var(--claude-muted) !important;
+    --color-disabled: var(--claude-muted) !important;
+    --color-disabled-emphasized: var(--claude-muted) !important;
+    --color-inverted: var(--claude-surface) !important;
+    --color-inverted-fixed: var(--claude-surface) !important;
+
+    --color-progressive: var(--claude-accent) !important;
+    --color-progressive--hover: var(--claude-link) !important;
+    --color-progressive--active: var(--claude-link) !important;
+    --color-progressive--focus: var(--claude-accent) !important;
+
+    --color-destructive: var(--claude-danger) !important;
+    --color-destructive--hover: var(--claude-danger) !important;
+    --color-destructive--active: var(--claude-danger) !important;
+    --color-destructive--focus: var(--claude-danger) !important;
+    --color-destructive--visited: var(--claude-danger) !important;
+    --color-destructive--visited--hover: var(--claude-danger) !important;
+    --color-destructive--visited--active: var(--claude-danger) !important;
+
+    --color-visited: var(--claude-visited) !important;
+    --color-visited--hover: var(--claude-visited) !important;
+    --color-visited--active: var(--claude-visited) !important;
+
+    --color-error: var(--claude-danger) !important;
+    --color-error--hover: var(--claude-danger) !important;
+    --color-error--active: var(--claude-danger) !important;
+    --color-warning: var(--claude-warn) !important;
+    --color-success: var(--claude-ok) !important;
+    --color-notice: var(--claude-muted) !important;
+
+    --color-icon-progressive: var(--claude-accent) !important;
+    --color-icon-error: var(--claude-danger) !important;
+    --color-icon-warning: var(--claude-warn) !important;
+    --color-icon-success: var(--claude-ok) !important;
+    --color-icon-notice: var(--claude-muted) !important;
+
+    --color-content-added: var(--claude-ok) !important;
+    --color-content-removed: var(--claude-danger) !important;
+
+    --color-link: var(--claude-link) !important;
+    --color-link--hover: var(--claude-accent) !important;
+    --color-link--active: var(--claude-link) !important;
+    --color-link--focus: var(--claude-accent) !important;
+    --color-link--visited: var(--claude-visited) !important;
+    --color-link--visited--hover: var(--claude-visited) !important;
+    --color-link--visited--active: var(--claude-visited) !important;
+
+    --color-link-red: var(--claude-danger) !important;
+    --color-link-red--hover: var(--claude-danger) !important;
+    --color-link-red--active: var(--claude-danger) !important;
+    --color-link-red--focus: var(--claude-danger) !important;
+    --color-link-red--visited: var(--claude-danger) !important;
+    --color-link-red--visited--hover: var(--claude-danger) !important;
+    --color-link-red--visited--active: var(--claude-danger) !important;
+
+    --background-color-base: var(--claude-bg) !important;
+    --background-color-base-fixed: var(--claude-bg) !important;
+    --background-color-neutral: var(--claude-surface-alt) !important;
+    --background-color-neutral-subtle: var(--claude-surface) !important;
+    --background-color-interactive: var(--claude-surface-alt) !important;
+    --background-color-interactive--hover: color-mix(in srgb, var(--claude-surface-alt) 82%, var(--claude-text)) !important;
+    --background-color-interactive--active: color-mix(in srgb, var(--claude-surface-alt) 70%, var(--claude-text)) !important;
+    --background-color-interactive-subtle: var(--claude-surface-alt) !important;
+    --background-color-interactive-subtle--hover: var(--claude-hover) !important;
+    --background-color-interactive-subtle--active: color-mix(in srgb, var(--claude-text) 8%, transparent) !important;
+    --background-color-disabled: var(--claude-surface-alt) !important;
+    --background-color-disabled-subtle: var(--claude-surface) !important;
+    --background-color-inverted: var(--claude-text) !important;
+    --background-color-transparent: transparent !important;
+    --background-color-button-quiet--hover: var(--claude-hover) !important;
+    --background-color-button-quiet--active: color-mix(in srgb, var(--claude-text) 8%, transparent) !important;
+
+    --background-color-progressive: var(--claude-accent) !important;
+    --background-color-progressive--hover: var(--claude-link) !important;
+    --background-color-progressive--active: var(--claude-link) !important;
+    --background-color-progressive--focus: var(--claude-accent) !important;
+    --background-color-progressive-subtle: var(--claude-accent-soft) !important;
+    --background-color-progressive-subtle--hover: var(--claude-accent-soft) !important;
+    --background-color-progressive-subtle--active: var(--claude-accent-soft) !important;
+
+    --background-color-destructive: var(--claude-danger) !important;
+    --background-color-destructive--hover: var(--claude-danger) !important;
+    --background-color-destructive--active: var(--claude-danger) !important;
+    --background-color-destructive--focus: var(--claude-danger) !important;
+    --background-color-destructive-subtle: var(--claude-danger-soft) !important;
+    --background-color-destructive-subtle--hover: var(--claude-danger-soft) !important;
+    --background-color-destructive-subtle--active: var(--claude-danger-soft) !important;
+
+    --background-color-error: var(--claude-danger) !important;
+    --background-color-error--hover: var(--claude-danger) !important;
+    --background-color-error--active: var(--claude-danger) !important;
+    --background-color-error-subtle: var(--claude-danger-soft) !important;
+    --background-color-error-subtle--hover: var(--claude-danger-soft) !important;
+    --background-color-error-subtle--active: var(--claude-danger-soft) !important;
+
+    --background-color-success-subtle: var(--claude-ok-soft) !important;
+    --background-color-warning-subtle: var(--claude-warn-soft) !important;
+    --background-color-notice-subtle: var(--claude-warn-soft) !important;
+    --background-color-target-text: var(--claude-mark) !important;
+    --background-color-content-added: var(--claude-ok-soft) !important;
+    --background-color-content-removed: var(--claude-danger-soft) !important;
+    --background-color-tab-list-item-framed--hover: var(--claude-hover) !important;
+    --background-color-tab-list-item-framed--active: var(--claude-accent-soft) !important;
+    --background-color-option-blue: var(--claude-accent-soft) !important;
+    --background-color-option-green: var(--claude-ok-soft) !important;
+    --background-color-option-yellow: var(--claude-warn-soft) !important;
+    --background-color-option-orange: var(--claude-warn-soft) !important;
+    --background-color-option-red: var(--claude-danger-soft) !important;
+    --background-color-option-purple: color-mix(in srgb, var(--claude-visited) 14%, transparent) !important;
+    --background-color-option-pink: var(--claude-pink-soft) !important;
+
+    --border-color-base: var(--claude-border-strong) !important;
+    --border-color-subtle: var(--claude-border) !important;
+    --border-color-muted: color-mix(in srgb, var(--claude-border) 60%, var(--claude-bg)) !important;
+    --border-color-divider: var(--claude-border) !important;
+    --border-color-emphasized: var(--claude-muted) !important;
+    --border-color-interactive: var(--claude-border-strong) !important;
+    --border-color-interactive--hover: var(--claude-muted) !important;
+    --border-color-interactive--active: var(--claude-text-2) !important;
+    --border-color-disabled: var(--claude-border) !important;
+    --border-color-inverted: var(--claude-text) !important;
+    --border-color-inverted-fixed: var(--claude-text) !important;
+    --border-color-transparent: transparent !important;
+
+    --border-color-progressive: var(--claude-accent) !important;
+    --border-color-progressive--hover: var(--claude-accent) !important;
+    --border-color-progressive--active: var(--claude-accent) !important;
+    --border-color-progressive--focus: var(--claude-accent) !important;
+
+    --border-color-destructive: var(--claude-danger) !important;
+    --border-color-destructive--hover: var(--claude-danger) !important;
+    --border-color-destructive--active: var(--claude-danger) !important;
+    --border-color-destructive--focus: var(--claude-danger) !important;
+    --border-color-error: var(--claude-danger) !important;
+    --border-color-error--hover: var(--claude-danger) !important;
+    --border-color-error--active: var(--claude-danger) !important;
+
+    --border-color-success: var(--claude-ok) !important;
+    --border-color-warning: var(--claude-warn) !important;
+    --border-color-warning--hover: var(--claude-warn) !important;
+    --border-color-warning--active: var(--claude-warn) !important;
+    --border-color-notice: var(--claude-muted) !important;
+    --border-color-content-added: var(--claude-ok) !important;
+    --border-color-content-removed: var(--claude-danger) !important;
+
+    --border-color-input-binary: var(--claude-border-strong) !important;
+    --border-color-input-binary--hover: var(--claude-muted) !important;
+    --border-color-input-binary--active: var(--claude-accent) !important;
+    --border-color-input-binary--focus: var(--claude-accent) !important;
+    --border-color-input-binary--checked: var(--claude-accent) !important;
+    --border-color-input--hover: var(--claude-border-strong) !important;
+
+    --box-shadow-color-base: color-mix(in srgb, var(--claude-text) 24%, transparent) !important;
+    --box-shadow-color-progressive--focus: color-mix(in srgb, var(--claude-accent) 36%, transparent) !important;
+    --box-shadow-color-progressive-selected: color-mix(in srgb, var(--claude-accent) 30%, transparent) !important;
+    --box-shadow-color-progressive-selected--hover: color-mix(in srgb, var(--claude-accent) 36%, transparent) !important;
+    --box-shadow-color-progressive-selected--active: color-mix(in srgb, var(--claude-accent) 44%, transparent) !important;
+  }
+
+  /* ---- Paper surface & texture ---- */
+  html,
+  body {
+    background-color: var(--claude-bg) !important;
+    color: var(--claude-text) !important;
+  }
+
+  body {
+    background-image: var(--claude-paper-glow) !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+  }
+
+  html::before,
+  html::after {
+    content: "" !important;
+    position: fixed !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    contain: strict !important;
+  }
+
+  html::before {
+    z-index: 2147483646 !important;
+    background-image:
+      var(--claude-fiber-image),
+      var(--claude-mottle-image),
+      var(--claude-vignette) !important;
+    background-size: 320px 320px, 600px 600px, cover !important;
+    background-repeat: repeat, repeat, no-repeat !important;
+  }
+
+  html::after {
+    z-index: 2147483647 !important;
+    background-image: var(--claude-grain-image) !important;
+    background-size: 220px 220px !important;
+    opacity: var(--claude-grain-opacity) !important;
+  }
+
+  .mw-page-container,
+  .mw-page-container-inner,
+  .mw-content-container,
+  .mw-body,
+  .vector-header-container,
+  .vector-sticky-header,
+  .vector-pinned-container,
+  .vector-menu-content,
+  .vector-dropdown-content,
+  .cdx-menu,
+  .oo-ui-popupWidget-popup,
+  .oo-ui-menuWidget {
+    background-color: var(--claude-bg) !important;
+    color: var(--claude-text) !important;
+    border-color: var(--claude-border) !important;
+  }
+
+  .vector-dropdown-content,
+  .cdx-menu,
+  .oo-ui-popupWidget-popup,
+  .oo-ui-menuWidget,
+  .mw-message-box,
+  .mw-revision {
+    background-color: var(--claude-surface) !important;
+    border: 1px solid var(--claude-border) !important;
+    box-shadow: var(--claude-edge-light), var(--claude-shadow-m) !important;
+  }
+
+  .vector-header-container {
+    border-bottom: 1px solid var(--claude-border) !important;
+  }
+
+  /* ---- Links ---- */
+  .mw-body a:not(.new),
+  .vector-header a:not(.cdx-button),
+  .vector-toc a,
+  .mw-panel a {
+    color: var(--claude-link) !important;
+    text-decoration-color: var(--claude-link-underline) !important;
+    text-underline-offset: 2px !important;
+  }
+
+  .mw-body a:visited:not(.new),
+  .vector-header a:visited:not(.cdx-button),
+  .vector-toc a:visited,
+  .mw-panel a:visited {
+    color: var(--claude-visited) !important;
+  }
+
+  .mw-body a.new {
+    color: var(--claude-danger) !important;
+  }
+
+  .mw-body a:not(.new):hover,
+  .vector-header a:not(.cdx-button):hover,
+  .vector-toc a:hover,
+  .mw-panel a:hover {
+    color: var(--claude-accent) !important;
+    text-decoration-color: currentColor !important;
+  }
+
+  /* ---- Content typography details ---- */
+  .mw-parser-output blockquote,
+  .mw-body blockquote {
+    border-left: 3px solid var(--claude-accent) !important;
+    background-color: var(--claude-quote-bg) !important;
+    border-radius: 0 10px 10px 0 !important;
+    padding: 10px 16px !important;
+    color: var(--claude-muted) !important;
+  }
+
+  .mw-parser-output code,
+  .mw-body code,
+  .mw-parser-output pre,
+  .mw-body pre,
+  .mw-code {
+    background-color: var(--claude-code-bg) !important;
+    color: var(--claude-code-text) !important;
+    border-color: var(--claude-border) !important;
+  }
+
+  .mw-parser-output code,
+  .mw-body code {
+    border-radius: 5px !important;
+    box-shadow: inset 0 0 0 1px var(--claude-code-border) !important;
+    padding: 0.12em 0.36em !important;
+  }
+
+  .mw-parser-output pre,
+  .mw-body pre,
+  .mw-code {
+    border: 1px solid var(--claude-border) !important;
+    border-radius: 12px !important;
+    padding: 14px 16px !important;
+    box-shadow: var(--claude-edge-light), var(--claude-shadow-s) !important;
+  }
+
+  .mw-parser-output pre code,
+  .mw-body pre code {
+    background: transparent !important;
+    color: inherit !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .mw-body kbd {
+    background-color: var(--claude-kbd-bg) !important;
+    color: var(--claude-text-2) !important;
+    border: 1px solid var(--claude-border-strong) !important;
+    border-radius: 5px !important;
+    padding: 0.06em 0.42em 0.1em !important;
+    box-shadow: var(--claude-kbd-shadow) !important;
+  }
+
+  .mw-body mark {
+    background-color: var(--claude-mark) !important;
+    color: inherit !important;
+    border-radius: 3px !important;
+    padding: 0 2px !important;
+  }
+
+  .mw-body hr {
+    border: none !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, transparent, var(--claude-border-strong) 18%, var(--claude-border-strong) 82%, transparent) !important;
+  }
+
+  .mw-body table.wikitable {
+    background-color: var(--claude-surface) !important;
+    color: var(--claude-text) !important;
+    border-color: var(--claude-border) !important;
+  }
+
+  .mw-body table.wikitable > * > tr > th {
+    background-color: var(--claude-surface-alt) !important;
+    color: var(--claude-text) !important;
+    border-color: var(--claude-border) !important;
+  }
+
+  .mw-body table.wikitable > * > tr > td {
+    border-color: var(--claude-border) !important;
+  }
+
+  .mw-body .infobox {
+    background-color: var(--claude-surface) !important;
+    color: var(--claude-text) !important;
+    border-color: var(--claude-border) !important;
+  }
+
+  .mw-body figcaption,
+  .mw-body .thumbcaption,
+  .mw-body .gallerytext {
+    color: var(--claude-muted) !important;
+  }
+
+  ::selection {
+    background-color: var(--claude-selection) !important;
+    color: inherit !important;
+  }
+
+  html {
+    scrollbar-color: var(--claude-muted) var(--claude-bg);
+  }
+
+  :focus-visible {
+    outline-color: var(--claude-accent) !important;
+  }
+
+  @media print {
+    html::before,
+    html::after {
+      display: none !important;
+    }
+
+    body {
+      background-image: none !important;
+    }
+  }
+}
