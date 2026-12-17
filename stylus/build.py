@@ -11,7 +11,10 @@ Firefox reader theme. Run this after changing the Firefox palette:
 from __future__ import annotations
 
 import argparse
+import json
+import re
 import sys
+import uuid
 from pathlib import Path
 
 STYLUS_DIR = Path(__file__).resolve().parent
@@ -46,11 +49,12 @@ DARK_EXTRA = [
 ]
 
 OUTPUTS = {
-    "global.user.css": "claude-paper-global.user.css",
-    "wikipedia.user.css": "claude-paper-wikipedia.user.css",
-    "github.user.css": "claude-paper-github.user.css",
-    "bilibili.user.css": "claude-paper-bilibili.user.css",
+    "global.css": "claude-paper-global.user.css",
+    "wikipedia.css": "claude-paper-wikipedia.user.css",
+    "github.css": "claude-paper-github.user.css",
+    "bilibili.css": "claude-paper-bilibili.user.css",
 }
+BACKUP_NAME = "claude-paper.stylus-backup.json"
 
 
 def extract_firefox_vars(marker: str) -> list[str]:
@@ -165,20 +169,59 @@ def build() -> dict[Path, str]:
         if template.count(marker) != 1:
             raise RuntimeError(f"{src_path} must contain exactly one {marker}")
 
-        if src_name == "global.user.css":
+        if src_name == "global.css":
             tokens = global_tokens()
-        elif src_name == "wikipedia.user.css":
+        elif src_name == "wikipedia.css":
             tokens = wikipedia_tokens(2)
-        elif src_name == "github.user.css":
+        elif src_name == "github.css":
             tokens = github_tokens(2)
-        elif src_name == "bilibili.user.css":
+        elif src_name == "bilibili.css":
             tokens = bilibili_tokens(2)
         else:
             raise RuntimeError(f"No token builder configured for {src_name}")
 
         rendered = template.replace(marker, tokens.rstrip("\n"))
         outputs[STYLUS_DIR / out_name] = rendered
+
+    outputs[STYLUS_DIR / BACKUP_NAME] = build_backup(
+        {name: outputs[STYLUS_DIR / name] for name in OUTPUTS.values()}
+    )
     return outputs
+
+
+def build_backup(styles: dict[str, str]) -> str:
+    """Build a Stylus backup JSON (normal styles) for one-step import."""
+    items = []
+    for css in styles.values():
+        name = re.search(r"(?m)^@name\s+(.+)$", css).group(1).strip()
+        body = css[css.index("==/UserStyle== */") + len("==/UserStyle== */") :].strip()
+        first_line, _, inner = body.partition("\n")
+        match = re.fullmatch(
+            r'@-moz-document\s+(domain|regexp)\("([^"]+)"\)\s*\{', first_line.strip()
+        )
+        if not match:
+            raise RuntimeError(f"Unexpected @-moz-document header in {name!r}: {first_line!r}")
+        inner = inner.rstrip()
+        if not inner.endswith("}"):
+            raise RuntimeError(f"Missing closing brace in {name!r}")
+        code = inner[:-1].rstrip() + "\n"
+        kind, target = match.groups()
+        section = {
+            "code": code,
+            "urls": [],
+            "urlPrefixes": [],
+            "domains": [target] if kind == "domain" else [],
+            "regexps": [target] if kind == "regexp" else [],
+        }
+        items.append(
+            {
+                "_id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"claude-paper:{name}")),
+                "name": name,
+                "enabled": True,
+                "sections": [section],
+            }
+        )
+    return json.dumps(items, ensure_ascii=False, indent=2) + "\n"
 
 
 def main() -> int:

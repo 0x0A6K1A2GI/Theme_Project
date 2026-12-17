@@ -10,8 +10,9 @@
 | `claude-paper-wikipedia.user.css` | `wikipedia.org` 及子域 | 覆盖 MediaWiki Codex 色板变量、页面表面、链接、代码、表格、弹窗 |
 | `claude-paper-github.user.css` | `github.com` 及子域 | 覆盖 Primer 明暗色板、按钮/控件、Markdown、代码、贡献图 |
 | `claude-paper-bilibili.user.css` | `bilibili.com` 及子域 | 覆盖灰阶/品牌/状态色板与语义变量，适配首页顶栏、搜索框与基础表面 |
+| `claude-paper.stylus-backup.json` | — | Stylus 备份格式，包含上面 4 份样式，可一键导入/覆盖同名样式 |
 
-`src/*.css` 是模板与手写规则；`build.py` 把 `firefox/userContent.css` 里的 `--claude-*` 变量注入模板并生成上面的 `.user.css`。**不要直接改生成的 `.user.css`**，改 `src/` 或 `../firefox/userContent.css` 后重新生成：
+`src/*.css` 是**不可直接安装的分发模板**（里面的 `/* @@TOKENS@@ */` 占位符需要由 `build.py` 替换）。`build.py` 把 `firefox/userContent.css` 里的 `--claude-*` 变量注入模板并生成上面的 `.user.css` 与备份 JSON。**不要直接改生成的 `.user.css`**，也不要复制 `src/` 里的模板去安装；改 `src/` 或 `../firefox/userContent.css` 后重新生成：
 
 ```bash
 python3 stylus/build.py
@@ -20,10 +21,20 @@ python3 stylus/build.py --check   # 只检查是否过期
 
 ## 安装到 Stylus
 
+### 方式一：导入备份 JSON（推荐）
+
+1. 打开 Stylus「管理样式」页面。
+2. 点左侧/顶部的「备份」区域里的「导入」，选择 `claude-paper.stylus-backup.json`。
+3. 导入报告里会列出 4 份新增/更新；如果之前装过同名样式，会直接覆盖修正。
+
+### 方式二：逐份粘贴生成的 `.user.css`
+
 1. 确认 Firefox 已安装 Stylus 扩展。
 2. 在 Stylus 扩展菜单里打开「管理样式」→「写新样式」。
-3. 打开对应的 `.user.css`，全选复制，粘贴替换编辑器全部内容。
+3. 打开 `stylus/` 根目录下的 `claude-paper-*.user.css`（**不是 `src/` 里的文件**），全选复制，粘贴替换编辑器全部内容。
 4. 保存并在 Stylus 弹窗中启用。建议四份都启用：全局样式已用 `regexp` 排除 Wikipedia / GitHub / Bilibili，不会和站点样式叠加纸纹。
+
+如果不小心装了 `src/` 里的模板，页面会因为 `--claude-*` 变量全部未定义而背景透明、颜色错乱；用上面的备份 JSON 重新导入即可覆盖修正。
 
 ## 明暗模式
 
