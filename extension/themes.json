@@ -1,7 +1,7 @@
 {
   "extension": {
     "name": "Claude 暖纸 · Web Themes",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "description": "Claude 暖纸网页主题与全网字体（Firefox WebExtension）",
     "author": "akagisan",
     "id": "claude-paper-webthemes@akagisan.local"
