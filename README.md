@@ -46,3 +46,7 @@ Claude / Anthropic 暖纸风格主题的统一仓库（Obsidian / T3 Code / Fire
 - Firefox 的 `user.js` 里已启用 `toolkit.legacyUserProfileCustomizations.stylesheets`，改完需完全退出并重启 Firefox。
 - 网页主题的源码在 `extension/themes/`，色板与纸纹由 `extension/build.py` 从 `firefox/userContent.css` 提取注入；改动后执行 `python3 extension/build.py` 重新生成 `extension/dist/` 和 XPI。详见 `extension/README.md`。
 - `stylus/` 现在只是兼容导出：运行 `python3 stylus/build.py` 可从同一份 `extension/themes/` 生成 Stylus 文件；`python3 stylus/install.py` 仍可在退出 Firefox 后同步到旧 Stylus 安装。
+
+## License
+
+本仓库内容采用 GNU General Public License v3.0 only（GPL-3.0-only）授权，详见 [LICENSE](LICENSE)。
