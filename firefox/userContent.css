@@ -368,3 +368,543 @@
     }
   }
 }
+
+/* ==========================================================================
+   Firefox New Tab — 藏書閣
+   Scoped to about:newtab / about:home. Aged-paper palette, cinnabar seals,
+   a classical title above the search bar, book-slip top sites and a giant
+   ink watermark. No font-size overrides except decorative text.
+   ========================================================================== */
+@-moz-document url-prefix("about:newtab"), url-prefix("about:home") {
+  :root {
+    --nt-paper: #f1e6d0;
+    --nt-paper-light: #fbf4e4;
+    --nt-paper-deep: #e3d1b1;
+    --nt-ink: #2f2418;
+    --nt-ink-soft: #6b543c;
+    --nt-ink-faint: #927a5e;
+    --nt-cinnabar: #a63a25;
+    --nt-cinnabar-soft: rgba(166, 58, 37, 0.13);
+    --nt-gold: #9a7748;
+    --nt-border: rgba(104, 76, 43, 0.42);
+    --nt-border-strong: rgba(104, 76, 43, 0.68);
+    --nt-shadow: 0 2px 7px rgba(65, 43, 22, 0.22);
+    --nt-watermark-opacity: 0.07;
+    --nt-fiber: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.26%200%200%200%200.14'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+    --nt-mottle: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.24%200%200%200%200.13'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+
+    /* Feed the built-in Activity Stream tokens with the same palette. */
+    --newtab-background-color: var(--nt-paper) !important;
+    --newtab-background-color-secondary: var(--nt-paper-light) !important;
+    --newtab-background-card: var(--nt-paper-light) !important;
+    --newtab-text-primary-color: var(--nt-ink) !important;
+    --newtab-text-secondary-color: var(--nt-ink-soft) !important;
+    --newtab-text-secondary-text: var(--nt-ink-soft) !important;
+    --newtab-contextual-text-primary-color: var(--nt-ink) !important;
+    --newtab-contextual-text-secondary-color: var(--nt-ink-soft) !important;
+    --newtab-element-hover-color: rgba(154, 119, 72, 0.16) !important;
+    --newtab-element-active-color: rgba(166, 58, 37, 0.14) !important;
+    --newtab-element-secondary-color: rgba(154, 119, 72, 0.10) !important;
+    --newtab-element-secondary-hover-color: rgba(154, 119, 72, 0.18) !important;
+    --newtab-element-secondary-active-color: rgba(166, 58, 37, 0.18) !important;
+    --newtab-primary-action-background: var(--nt-cinnabar) !important;
+    --newtab-primary-action-background-pocket: var(--nt-cinnabar) !important;
+    --newtab-button-background: var(--nt-paper-light) !important;
+    --newtab-button-text: var(--nt-ink) !important;
+    --newtab-button-hover-background: rgba(154, 119, 72, 0.16) !important;
+    --newtab-button-active-background: rgba(166, 58, 37, 0.14) !important;
+    --newtab-button-static-background: var(--nt-paper-light) !important;
+    --newtab-button-static-hover-background: rgba(154, 119, 72, 0.18) !important;
+    --newtab-button-static-active-background: rgba(166, 58, 37, 0.18) !important;
+    --newtab-overlay-color: rgba(241, 230, 208, 0.92) !important;
+    --newtab-wordmark-color: var(--nt-ink) !important;
+    --newtab-text-topic-label-color: var(--nt-cinnabar) !important;
+    --newtab-section-card-box-shadow-color: rgba(104, 76, 43, 0.22) !important;
+    --card-background-color: var(--nt-paper-light) !important;
+    --text-color: var(--nt-ink) !important;
+    --border-color: var(--nt-border) !important;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root,
+    :root[lwt-newtab-brighttext] {
+      --nt-paper: #1e1913;
+      --nt-paper-light: #2a2219;
+      --nt-paper-deep: #17130f;
+      --nt-ink: #f0e3c8;
+      --nt-ink-soft: #c8b394;
+      --nt-ink-faint: #927c62;
+      --nt-cinnabar: #d97757;
+      --nt-cinnabar-soft: rgba(217, 119, 87, 0.18);
+      --nt-gold: #b8966b;
+      --nt-border: rgba(190, 155, 110, 0.32);
+      --nt-border-strong: rgba(190, 155, 110, 0.56);
+      --nt-shadow: 0 2px 9px rgba(0, 0, 0, 0.42);
+      --nt-watermark-opacity: 0.05;
+      --nt-fiber: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.1%200%200%200%20-0.045'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+      --nt-mottle: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.09%200%200%200%20-0.04'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+      --newtab-overlay-color: rgba(30, 25, 19, 0.92) !important;
+      --newtab-element-hover-color: rgba(200, 165, 120, 0.14) !important;
+      --newtab-element-active-color: rgba(217, 119, 87, 0.20) !important;
+    }
+  }
+
+  /* ---- Aged paper page & book frame ---- */
+  html,
+  body {
+    margin: 0 !important;
+    background-color: var(--nt-paper) !important;
+    background-image:
+      radial-gradient(110% 80% at 10% 0%, rgba(199, 154, 94, 0.22), transparent 56%),
+      radial-gradient(90% 75% at 92% 100%, rgba(110, 72, 38, 0.20), transparent 62%),
+      linear-gradient(90deg, rgba(85, 55, 25, 0.08), transparent 5%, transparent 95%, rgba(85, 55, 25, 0.08)),
+      var(--nt-fiber),
+      var(--nt-mottle) !important;
+    background-size: auto, auto, auto, 320px 320px, 600px 600px !important;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat !important;
+    background-attachment: fixed !important;
+    background-position: center !important;
+    color: var(--nt-ink) !important;
+    font-family: "Literata", "LXGW WenKai", "LXGW WenKai Screen", serif !important;
+  }
+
+  .outer-wrapper,
+  .nova-outer-wrapper,
+  .base-content,
+  main.newtab-main,
+  #root {
+    background: transparent !important;
+    color: var(--nt-ink) !important;
+  }
+
+  .outer-wrapper {
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  /* Double hairline + corner brackets, like a mounted book leaf. */
+  body::before {
+    content: "" !important;
+    position: fixed !important;
+    inset: 14px !important;
+    border: 1px solid var(--nt-border-strong) !important;
+    box-shadow:
+      inset 0 0 0 2px var(--nt-paper),
+      inset 0 0 0 3px var(--nt-border) !important;
+    background:
+      linear-gradient(var(--nt-gold), var(--nt-gold)) left top / 28px 1px no-repeat,
+      linear-gradient(var(--nt-gold), var(--nt-gold)) left top / 1px 28px no-repeat,
+      linear-gradient(var(--nt-gold), var(--nt-gold)) right top / 28px 1px no-repeat,
+      linear-gradient(var(--nt-gold), var(--nt-gold)) right top / 1px 28px no-repeat,
+      linear-gradient(var(--nt-gold), var(--nt-gold)) left bottom / 28px 1px no-repeat,
+      linear-gradient(var(--nt-gold), var(--nt-gold)) left bottom / 1px 28px no-repeat,
+      linear-gradient(var(--nt-gold), var(--nt-gold)) right bottom / 28px 1px no-repeat,
+      linear-gradient(var(--nt-gold), var(--nt-gold)) right bottom / 1px 28px no-repeat !important;
+    pointer-events: none !important;
+    z-index: 2147483000 !important;
+  }
+
+  /* Giant faint ink character as a watermark behind the page. */
+  body::after {
+    content: "書" !important;
+    position: fixed !important;
+    right: 3.5vw !important;
+    bottom: -7vh !important;
+    font-family: "LXGW WenKai", "Literata", serif !important;
+    font-size: clamp(240px, 36vw, 500px) !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    color: var(--nt-ink-faint) !important;
+    opacity: var(--nt-watermark-opacity) !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    transform: rotate(-4deg) !important;
+  }
+
+  /* ---- Classical title & vertical couplet ---- */
+  .outer-wrapper::before {
+    content: "藏 書 閣" !important;
+    position: absolute !important;
+    top: 34px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    font-family: "LXGW WenKai", "Literata", serif !important;
+    font-size: 30px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.42em !important;
+    padding-left: 0.42em !important;
+    color: var(--nt-ink) !important;
+    opacity: 0.84 !important;
+    white-space: nowrap !important;
+    pointer-events: none !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+    z-index: 5 !important;
+  }
+
+  .outer-wrapper::after {
+    content: "紙 壽 千 年 · 墨 香 如 故" !important;
+    position: fixed !important;
+    right: 28px !important;
+    top: 22vh !important;
+    writing-mode: vertical-rl !important;
+    font-family: "LXGW WenKai", serif !important;
+    font-size: 14px !important;
+    letter-spacing: 0.22em !important;
+    color: var(--nt-ink-faint) !important;
+    opacity: 0.62 !important;
+    pointer-events: none !important;
+    z-index: 2 !important;
+  }
+
+  /* ---- Search bar: a mounted paper title-slip with a cinnabar seal ---- */
+  .logo-and-wordmark,
+  .logo-and-wordmark-wrapper {
+    display: none !important;
+  }
+
+  .search-wrapper {
+    position: relative !important;
+    margin-top: 18px !important;
+    padding-top: 26px !important;
+  }
+
+  .search-wrapper::before {
+    content: "一 隅 書 齋 · 萬 卷 自 在" !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: -4px !important;
+    transform: translateX(-50%) !important;
+    font-family: "LXGW WenKai", serif !important;
+    font-size: 12px !important;
+    letter-spacing: 0.34em !important;
+    color: var(--nt-ink-faint) !important;
+    opacity: 0.82 !important;
+    white-space: nowrap !important;
+    pointer-events: none !important;
+  }
+
+  .search-wrapper .search-inner-wrapper {
+    width: min(760px, 76vw) !important;
+    height: 60px !important;
+    margin-inline: auto !important;
+    position: relative !important;
+  }
+
+  .search-wrapper .search-inner-wrapper content-search-handoff-ui,
+  .search-wrapper .search-inner-wrapper moz-urlbar {
+    --urlbar-height: 60px !important;
+    --content-search-handoff-ui-background-color: var(--nt-paper-light) !important;
+    --content-search-handoff-ui-color: var(--nt-ink) !important;
+    --content-search-handoff-ui-fill: var(--nt-ink-soft) !important;
+    --content-search-handoff-ui-caret-color: var(--nt-cinnabar) !important;
+    --content-search-handoff-ui-border-width: 1px !important;
+    --content-search-handoff-ui-border-radius: 3px !important;
+    --content-search-handoff-ui-unfocused-border-color: var(--nt-border-strong) !important;
+    --content-search-handoff-ui-fakefocus-border-color: var(--nt-cinnabar) !important;
+    --content-search-handoff-ui-fakefocus-box-shadow-inner: var(--nt-cinnabar-soft) !important;
+    --content-search-handoff-ui-fakefocus-box-shadow-outer: rgba(166, 58, 37, 0.08) !important;
+    font-family: "Literata", "LXGW WenKai", serif !important;
+  }
+
+  .search-wrapper .search-inner-wrapper content-search-handoff-ui {
+    border-radius: 3px !important;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.45),
+      0 3px 10px rgba(65, 43, 22, 0.18) !important;
+  }
+
+  .search-wrapper .search-inner-wrapper::before {
+    content: "閱" !important;
+    position: absolute !important;
+    left: -64px !important;
+    top: 50% !important;
+    transform: translateY(-50%) rotate(-3deg) !important;
+    width: 46px !important;
+    height: 46px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--nt-cinnabar) !important;
+    color: #fff4df !important;
+    font-family: "LXGW WenKai", serif !important;
+    font-size: 27px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    border-radius: 3px !important;
+    box-shadow:
+      inset 0 0 0 2px rgba(255, 244, 223, 0.45),
+      0 2px 6px rgba(70, 25, 10, 0.28) !important;
+    z-index: 3 !important;
+    pointer-events: none !important;
+  }
+
+  /* ---- Top sites as tilted paper book-slips ---- */
+  .top-sites-list {
+    gap: 12px 18px !important;
+    justify-content: center !important;
+  }
+
+  .top-site-outer .tile {
+    background-color: var(--nt-paper-light) !important;
+    background-image:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.26), transparent 50%),
+      var(--nt-fiber) !important;
+    background-size: auto, 320px 320px !important;
+    background-position: center !important;
+    border: 1px solid var(--nt-border-strong) !important;
+    border-radius: 4px !important;
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--nt-paper) 78%, transparent),
+      var(--nt-shadow) !important;
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease !important;
+  }
+
+  .top-site-outer:nth-child(odd) .tile {
+    transform: rotate(-0.7deg) !important;
+  }
+
+  .top-site-outer:nth-child(even) .tile {
+    transform: rotate(0.6deg) !important;
+  }
+
+  .top-site-outer:hover .tile,
+  .top-site-outer.active .tile {
+    transform: translateY(-3px) rotate(0deg) !important;
+    border-color: var(--nt-cinnabar) !important;
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--nt-paper) 78%, transparent),
+      0 6px 14px rgba(65, 43, 22, 0.25) !important;
+  }
+
+  .top-site-outer .tile .icon-wrapper {
+    border-radius: 2px !important;
+  }
+
+  .top-site-outer .title {
+    font-family: "Literata", "LXGW WenKai", serif !important;
+    color: var(--nt-ink) !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  .top-site-outer .title .title-label {
+    color: var(--nt-ink) !important;
+    font-weight: 500 !important;
+  }
+
+  .top-site-outer .title .sponsored-label {
+    color: var(--nt-cinnabar) !important;
+    font-size: 10px !important;
+    letter-spacing: 0.12em !important;
+  }
+
+  /* Keep the shelf curated: sponsored shortcuts are hidden. */
+  .top-site-outer:has(.sponsored-label) {
+    display: none !important;
+  }
+
+  .top-sites-list .add-button-tile .tile,
+  .top-site-outer.placeholder .tile {
+    background-color: color-mix(in srgb, var(--nt-paper-light) 55%, transparent) !important;
+    border-style: dashed !important;
+    box-shadow: none !important;
+  }
+
+  /* ---- Widgets as folded paper / book slips ---- */
+  .widgets-section,
+  .widgets-section-container,
+  .widgets-wrapper,
+  .custom-widgets-section {
+    color: var(--nt-ink) !important;
+  }
+
+  .widgets-title-heading,
+  .widgets-title-container-text,
+  .section-title,
+  .section-heading,
+  .widget-title {
+    font-family: "LXGW WenKai", "Literata", serif !important;
+    color: var(--nt-ink) !important;
+    letter-spacing: 0.09em !important;
+    font-weight: 700 !important;
+  }
+
+  .widgets-title-heading::before {
+    content: "❖" !important;
+    color: var(--nt-cinnabar) !important;
+    margin-inline-end: 8px !important;
+    font-size: 0.78em !important;
+    vertical-align: 1px !important;
+  }
+
+  .widgets-title-container,
+  .section-title-container,
+  .section-top-bar {
+    border-bottom: 1px solid var(--nt-border) !important;
+    padding-bottom: 6px !important;
+  }
+
+  .widget-wrapper,
+  .custom-widgets-section .widget-wrapper,
+  .ds-card {
+    background-color: color-mix(in srgb, var(--nt-paper-light) 88%, transparent) !important;
+    background-image:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.22), transparent 48%),
+      var(--nt-mottle) !important;
+    background-size: auto, 600px 600px !important;
+    border: 1px solid var(--nt-border-strong) !important;
+    border-radius: 4px !important;
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--nt-paper) 70%, transparent),
+      var(--nt-shadow) !important;
+    color: var(--nt-ink) !important;
+  }
+
+  .widget-wrapper button,
+  .widget-wrapper .button,
+  .widgets-section button,
+  .widgets-section .button {
+    background-color: var(--nt-cinnabar-soft) !important;
+    border: 1px solid var(--nt-border-strong) !important;
+    border-radius: 3px !important;
+    color: var(--nt-ink) !important;
+  }
+
+  .widget-wrapper button:hover,
+  .widgets-section button:hover {
+    background-color: var(--nt-cinnabar) !important;
+    color: #fff4df !important;
+  }
+
+  .privacy-count-number,
+  .privacy-title-wrapper {
+    font-family: "Literata", "LXGW WenKai", serif !important;
+    color: var(--nt-ink) !important;
+  }
+
+  .privacy-count-number {
+    font-weight: 700 !important;
+  }
+
+  .privacy-cta {
+    background-color: var(--nt-cinnabar) !important;
+    color: #fff4df !important;
+    border-radius: 3px !important;
+  }
+
+  .privacy-cta:hover {
+    background-color: #8d2f1c !important;
+  }
+
+  .card-title,
+  .story-title,
+  .ds-card .card-title {
+    font-family: "LXGW WenKai", "Literata", serif !important;
+    color: var(--nt-ink) !important;
+  }
+
+  /* ---- Hide wallpaper credit, restyle edit button as a seal ---- */
+  .wallpaper-attribution {
+    display: none !important;
+  }
+
+  .personalizeButtonWrapper {
+    right: 26px !important;
+    bottom: 24px !important;
+  }
+
+  .personalize-button {
+    width: 46px !important;
+    height: 46px !important;
+    min-height: unset !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--nt-cinnabar) !important;
+    border: 1px solid rgba(68, 22, 12, 0.55) !important;
+    border-radius: 4px !important;
+    box-shadow:
+      inset 0 0 0 2px rgba(255, 244, 223, 0.38),
+      var(--nt-shadow) !important;
+    transform: rotate(-3deg) !important;
+  }
+
+  .personalize-button > div,
+  .personalize-button > label {
+    display: none !important;
+  }
+
+  .personalize-button::before {
+    content: "校" !important;
+    font-family: "LXGW WenKai", serif !important;
+    font-size: 25px !important;
+    font-weight: 700 !important;
+    color: #fff4df !important;
+    line-height: 1 !important;
+  }
+
+  /* ---- Panels / context menus / customize drawers ---- */
+  .context-menu,
+  .customize-menu,
+  .customize-menu-content,
+  .sections-mgmt-panel,
+  .widgets-mgmt-panel,
+  .topsite-form,
+  .edit-topsites-wrapper {
+    background-color: var(--nt-paper-light) !important;
+    color: var(--nt-ink) !important;
+    border-color: var(--nt-border-strong) !important;
+    box-shadow: var(--nt-shadow) !important;
+  }
+
+  .context-menu a,
+  .context-menu button,
+  .customize-menu a,
+  .customize-menu button,
+  .customize-menu label {
+    color: var(--nt-ink) !important;
+    font-family: "Literata", "LXGW WenKai", serif !important;
+  }
+
+  .context-menu a:hover,
+  .context-menu button:hover {
+    background-color: var(--nt-cinnabar-soft) !important;
+  }
+
+  @media (max-width: 900px) {
+    .outer-wrapper::after {
+      display: none !important;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .outer-wrapper::before {
+      top: 22px !important;
+      font-size: 24px !important;
+    }
+
+    .search-wrapper .search-inner-wrapper {
+      width: 86vw !important;
+    }
+
+    .search-wrapper .search-inner-wrapper::before {
+      display: none !important;
+    }
+  }
+
+  @media (max-height: 620px) {
+    .outer-wrapper::before,
+    .outer-wrapper::after {
+      display: none !important;
+    }
+
+    .search-wrapper {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+
+    .search-wrapper::before {
+      top: -16px !important;
+    }
+  }
+}
