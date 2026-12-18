@@ -5,7 +5,7 @@ Firefox chrome + Reader View theme matching the Obsidian / T3 Code Claude paper 
 ## Files
 
 - `userChrome.css` — browser UI (tabs, toolbars, address bar, sidebar, menus, popups, page texture).
-- `userContent.css` — Reader View (`about:reader`) paper styling (fibres, mottling, vignette and grain, light + dark) and a classical “藏書閣” redesign for the built-in New Tab (`about:newtab` / `about:home`): aged-paper frame, cinnabar seal, tilted book-slip top sites, paper widget cards and ink watermark. Regular websites are untouched.
+- `userContent.css` — Reader View (`about:reader`) paper styling (fibres, mottling, vignette and grain, light + dark) and a bold “藏書閣 · 墨韻星河” redesign for Firefox Home (`about:newtab` / `about:home`): aged paper with an ink-wash mountain landscape and cinnabar sun, mounted scroll search bar with wooden rollers and seals, numbered tilted book-slip top sites, paper archive widgets and a cinnabar seal edit button. Regular websites are untouched.
 
 No `font-family` / `font-size` rules are included — typography follows Firefox.
 
