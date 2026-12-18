@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Claude · 暖纸 — Bilibili
 @namespace      claude-paper
-@version        1.0.0
+@version        1.0.1
 @description    B 站桌面网页的暖纸主题：覆盖灰阶/品牌色板与语义变量，适配首页顶栏、搜索框与基础组件。
 @author         akagisan
 @preprocessor   default
@@ -401,15 +401,49 @@
   }
 
   .bili-header .bili-header__bar,
-  .bili-header .bili-header__channel,
-  .bili-header .header-channel,
   .bili-header .fixed-header__bar,
   .nav-mask {
+    background: var(--claude-bg) !important;
+  }
+
+  .bili-header .bili-header__channel,
+  .bili-header .header-channel {
     background-color: var(--claude-bg) !important;
   }
 
   .bili-header .bili-header__banner {
     background-color: var(--claude-surface-alt) !important;
+  }
+
+  /* The bar is paper now, so its default banner-overlay white text/icons
+     must switch to ink; keep the pink upload button on --claude-on-accent. */
+  .bili-header .bili-header__bar,
+  .bili-header .left-entry,
+  .bili-header .left-entry a,
+  .bili-header .left-entry .trigger-text,
+  .bili-header .left-entry .trigger-icon,
+  .bili-header .right-entry,
+  .bili-header .right-entry a:not(.upload-entry__trigger),
+  .bili-header .right-entry .right-entry__item .right-entry__item-trigger,
+  .bili-header .right-entry .right-entry__item .right-entry__item-trigger .trigger-icon,
+  .bili-header .right-entry .right-entry__item .right-entry__item-trigger svg {
+    color: var(--claude-text) !important;
+  }
+
+  .bili-header .left-entry a:hover,
+  .bili-header .left-entry .left-entry__item-trigger:hover,
+  .bili-header .left-entry .left-entry__item-trigger:hover .trigger-text,
+  .bili-header .left-entry .left-entry__item-trigger:hover .trigger-icon,
+  .bili-header .right-entry a:not(.upload-entry__trigger):hover,
+  .bili-header .right-entry__item-trigger:hover,
+  .bili-header .right-entry__item-trigger:hover .trigger-icon,
+  .bili-header .right-entry__item-trigger:hover svg {
+    color: var(--claude-accent) !important;
+  }
+
+  .bili-header .upload-entry .upload-entry__trigger,
+  .bili-header .upload-entry .upload-entry__trigger .trigger-icon {
+    color: var(--claude-on-accent) !important;
   }
 
   .bili-header .center-search-container .center-search__bar #nav-searchform,
@@ -423,7 +457,10 @@
     box-shadow: 0 0 0 3px var(--claude-accent-soft) !important;
   }
 
-  .nav-search-input,
+  .nav-search-input {
+    color: var(--claude-text) !important;
+  }
+
   .nav-search-input::placeholder {
     color: var(--claude-muted) !important;
   }
