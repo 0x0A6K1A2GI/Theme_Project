@@ -10,7 +10,7 @@ Claude / Anthropic 暖纸风格主题的统一仓库（Obsidian / T3 Code / Fire
 | `t3code/` | T3 Code 主题 JSON（`claude.json` 为 Claude · 暖纸；`ink-jade.json` 为墨玉）。暖纸的自定义 CSS 源码在 `src/claude.css`，用 `./build.py` 原地写回 JSON | `~/.t3/userdata/themes/*.json` 与仓库文件为**硬链接**（T3 扫描目录不识别符号链接） |
 | `firefox/` | Firefox 主题（`userChrome.css`、`userContent.css`） | 当前 Firefox profile 的 `chrome/` 下两个符号链接 |
 | `antigravity/` | Google Antigravity 桌面端主题（`theme.css` + `install.sh` / `patch_app.py` 注入补丁） | `~/.config/antigravity-claude/theme.css`（由 `install.sh` 同步）；`~/.local/bin/antigravity` 启动器执行 `~/.local/opt/antigravity-claude/Antigravity` 修补副本 |
-| `stylus/` | Stylus 网页主题（全局 + Wikipedia / GitHub / Bilibili / Google；`build.py` 从 `firefox/userContent.css` 注入色板与纸纹，并生成备份 JSON） | 在 Stylus「管理 → 备份 → 导入」选择 `stylus/claude-paper.stylus-backup.json`（无自动安装） |
+| `stylus/` | Stylus 网页主题（全局 + Wikipedia / GitHub / Bilibili / Google；`build.py` 生成样式与备份 JSON，`install.py` 自动写入 Stylus） | `python3 stylus/install.py`（需退出 Firefox）；手动后备：在 Stylus「管理 → 备份 → 导入」选择 `stylus/claude-paper.stylus-backup.json` |
 
 ## 共享设计语言
 
@@ -43,4 +43,4 @@ Claude / Anthropic 暖纸风格主题的统一仓库（Obsidian / T3 Code / Fire
 - T3 Code 暖纸主题的 CSS 请改 `t3code/src/claude.css`，再执行 `t3code/build.py`（原地写入，保留硬链接）。
 - T3 Code 如果通过 `t3_theme_set` 重新发布主题，可能会把主题文件替换成普通文件从而断开硬链接（`git merge` / `checkout` 改写文件时同理）；重新执行 `ln -f Project/Original/Theme_Project/t3code/<name>.json ~/.t3/userdata/themes/<name>.json` 即可恢复。
 - Firefox 的 `user.js` 里已启用 `toolkit.legacyUserProfileCustomizations.stylesheets`，改完需完全退出并重启 Firefox。
-- Stylus 主题的色板与纸纹由 `stylus/build.py` 从 `firefox/userContent.css` 提取并生成，改动 Firefox 色板或站点规则后执行 `python3 stylus/build.py`；安装与边界说明见 `stylus/README.md`。
+- Stylus 主题的色板与纸纹由 `stylus/build.py` 从 `firefox/userContent.css` 提取并生成，改动 Firefox 色板或站点规则后执行 `python3 stylus/build.py`；自动同步进 Stylus 用 `python3 stylus/install.py`（需退出 Firefox）；安装与边界说明见 `stylus/README.md`。

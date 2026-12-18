@@ -12,6 +12,7 @@
 | `claude-paper-bilibili.user.css` | `bilibili.com` 及子域 | 覆盖灰阶/品牌/状态色板与语义变量，适配首页顶栏、搜索框与基础表面 |
 | `claude-paper-google.user.css` | 裸域/`www.google.*` 搜索页 | 覆盖 Google 搜索色板与 Material 3 变量，适配搜索框、结果链接/摘要、标签栏、页脚与弹窗 |
 | `claude-paper.stylus-backup.json` | — | Stylus 备份格式，包含上面 5 份样式，可一键导入/覆盖同名样式 |
+| `install.py` | — | 自动更新脚本：直接写入 Firefox 的 Stylus IndexedDB，更新/新增同名主题样式并保留其他样式 |
 
 `src/*.css` 是**不可直接安装的分发模板**（里面的 `/* @@TOKENS@@ */` 占位符需要由 `build.py` 替换）。`build.py` 把 `firefox/userContent.css` 里的 `--claude-*` 变量注入模板并生成上面的 `.user.css` 与备份 JSON。**不要直接改生成的 `.user.css`**，也不要复制 `src/` 里的模板去安装；改 `src/` 或 `../firefox/userContent.css` 后重新生成：
 
@@ -20,9 +21,35 @@ python3 stylus/build.py
 python3 stylus/build.py --check   # 只检查是否过期
 ```
 
-## 安装到 Stylus
+## 自动安装 / 更新（推荐）
 
-### 方式一：导入备份 JSON（推荐）
+需要**完全退出 Firefox**（脚本通过 profile 的 `lock` 检测，运行中会拒绝写入；`--wait 60` 可等它退出）。在仓库根目录运行：
+
+```bash
+python3 stylus/install.py
+```
+
+脚本会：
+
+1. 自动运行 `build.py` 重新生成 5 份 `.user.css` 和备份 JSON；
+2. 自动找到当前 Firefox profile 里的 Stylus `stylish` IndexedDB 数据库；
+3. 用临时 headless Firefox 把样式对象序列化成 Firefox 原生 IndexedDB 记录，再写入真实数据库；
+4. 按样式名替换原有的 `Claude · 暖纸 — *`，新增缺失的（例如首次安装 Google 样式），**保留你在 Stylus 里的其他样式**；
+5. 修改前自动备份数据库到 `~/.cache/claude-paper-stylus/backup-<时间>/`，写后做存在性校验。
+
+常用参数：
+
+- `--wait 60`：如果 Firefox 还开着，最多等 60 秒直到退出
+- `--profile PATH`：有多个 profile / 自动识别不对时手动指定
+- `--firefox PATH`：指定 firefox 可执行文件
+- `--dry-run`：只打印将要更新的样式，不改数据库
+- `--no-build`：跳过自动运行 `build.py`
+
+更新完成后重新打开 Firefox（或在已打开的情况下直接刷新页面；Stylus 在下次启动时读取新数据库）。
+
+## 手动安装到 Stylus（后备）
+
+### 方式一：导入备份 JSON
 
 1. 打开 Stylus「管理样式」页面。
 2. 点左侧/顶部的「备份」区域里的「导入」，选择 `claude-paper.stylus-backup.json`。

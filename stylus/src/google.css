@@ -7,7 +7,7 @@
 @preprocessor   default
 ==/UserStyle== */
 
-@-moz-document regexp("^https?://(www[.])?google(([.][a-z]{2,3}){1,2})([/:]|$)") {
+@-moz-document regexp("^https?://(www[.])?google(([.][a-z]{2,3}){1,2})([/:]|$).*$") {
 /* @@TOKENS@@ */
 
   /* ---- Google Search color tokens ---- */

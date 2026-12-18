@@ -10,7 +10,7 @@
         "urlPrefixes": [],
         "domains": [],
         "regexps": [
-          "^(?!https?://([^/]+[.])?(wikipedia[.]org|github[.]com|bilibili[.]com)(/|$))(?!https?://(www[.])?google(([.][a-z]{2,3}){1,2})([/:]|$))https?://"
+          "^(?!https?://([^/]+[.])?(wikipedia[.]org|github[.]com|bilibili[.]com)(/|$))(?!https?://(www[.])?google(([.][a-z]{2,3}){1,2})([/:]|$))https?://.*$"
         ]
       }
     ]
@@ -74,7 +74,7 @@
         "urlPrefixes": [],
         "domains": [],
         "regexps": [
-          "^https?://(www[.])?google(([.][a-z]{2,3}){1,2})([/:]|$)"
+          "^https?://(www[.])?google(([.][a-z]{2,3}){1,2})([/:]|$).*$"
         ]
       }
     ]

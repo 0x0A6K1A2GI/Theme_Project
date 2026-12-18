@@ -7,7 +7,7 @@
 @preprocessor   default
 ==/UserStyle== */
 
-@-moz-document regexp("^(?!https?://([^/]+[.])?(wikipedia[.]org|github[.]com|bilibili[.]com)(/|$))(?!https?://(www[.])?google(([.][a-z]{2,3}){1,2})([/:]|$))https?://") {
+@-moz-document regexp("^(?!https?://([^/]+[.])?(wikipedia[.]org|github[.]com|bilibili[.]com)(/|$))(?!https?://(www[.])?google(([.][a-z]{2,3}){1,2})([/:]|$))https?://.*$") {
 /* @@TOKENS@@ */
 
   html,
