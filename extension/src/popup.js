@@ -8,6 +8,8 @@
     themeList: document.getElementById("themeList"),
     reset: document.getElementById("reset"),
     version: document.getElementById("version"),
+    styleDesc: document.getElementById("newtabStyleDesc"),
+    styleSwitch: document.getElementById("styleSwitch"),
   };
 
   let settings = CP.defaultSettings();
@@ -21,8 +23,17 @@
     return isWebUrl(currentUrl) ? CP.hostFromUrl(currentUrl) : "";
   }
 
+  function mirrorNewtabTheme() {
+    try {
+      localStorage.setItem("lumen.newtabTheme", settings.newtabTheme);
+    } catch {
+      // Ignore storage errors.
+    }
+  }
+
   function save() {
     settings = CP.normalizeSettings(settings);
+    mirrorNewtabTheme();
     browser.storage.local.set({ settings });
   }
 
@@ -35,6 +46,15 @@
     if (host) {
       els.siteHost.textContent = host;
       els.siteEnabled.checked = !settings.disabledSites[host];
+    }
+
+    const styleLabels = {
+      lumen: "Lumen · 夜空星图",
+      folio: "Folio · 暖纸编辑",
+    };
+    els.styleDesc.textContent = styleLabels[settings.newtabTheme] || styleLabels.lumen;
+    for (const button of els.styleSwitch.querySelectorAll(".style-option")) {
+      button.setAttribute("aria-pressed", button.dataset.style === settings.newtabTheme ? "true" : "false");
     }
 
     const fragments = document.createDocumentFragment();
@@ -126,6 +146,16 @@
       save();
     });
 
+    els.styleSwitch.addEventListener("click", (event) => {
+      const button = event.target instanceof Element ? event.target.closest(".style-option") : null;
+      if (!button) {
+        return;
+      }
+      settings.newtabTheme = button.dataset.style === "folio" ? "folio" : "lumen";
+      save();
+      render();
+    });
+
     els.reset.addEventListener("click", () => {
       settings = CP.defaultSettings();
       save();
@@ -137,12 +167,14 @@
         return;
       }
       settings = CP.normalizeSettings(changes.settings.newValue);
+      mirrorNewtabTheme();
       render();
     });
   }
 
   async function init() {
     settings = await CP.loadSettings();
+    mirrorNewtabTheme();
     try {
       const tabs = await browser.tabs.query({ active: true, currentWindow: true });
       currentUrl = (tabs && tabs[0] && tabs[0].url) || "";

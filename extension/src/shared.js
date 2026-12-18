@@ -43,6 +43,7 @@
       enabled: true,
       themes,
       disabledSites: {},
+      newtabTheme: "lumen",
     };
   }
 
@@ -66,6 +67,7 @@
       enabled: source.enabled !== false,
       themes,
       disabledSites: { ...rawSites },
+      newtabTheme: source.newtabTheme === "folio" ? "folio" : "lumen",
     };
   }
 

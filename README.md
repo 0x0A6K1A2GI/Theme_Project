@@ -10,7 +10,7 @@ Claude / Anthropic 暖纸风格主题的统一仓库（Obsidian / T3 Code / Fire
 | `t3code/` | T3 Code 主题 JSON（`claude.json` 为 Claude · 暖纸；`ink-jade.json` 为墨玉）。暖纸的自定义 CSS 源码在 `src/claude.css`，用 `./build.py` 原地写回 JSON | `~/.t3/userdata/themes/*.json` 与仓库文件为**硬链接**（T3 扫描目录不识别符号链接） |
 | `firefox/` | Firefox 主题（`userChrome.css` 浏览器界面；`userContent.css` 阅读模式） | 当前 Firefox profile 的 `chrome/` 下两个符号链接 |
 | `antigravity/` | Google Antigravity 桌面端主题（`theme.css` + `install.sh` / `patch_app.py` 注入补丁） | `~/.config/antigravity-claude/theme.css`（由 `install.sh` 同步）；`~/.local/bin/antigravity` 启动器执行 `~/.local/opt/antigravity-claude/Antigravity` 修补副本 |
-| `extension/` | **网页主题 + Lumen 新标签页/主页 WebExtension（主项目）**：`themes/` 为唯一 CSS 源，`themes.json` 为主题注册表，`src/newtab.*` 为自定义新标签页/主页，`build.py` 生成 `dist/` 与 XPI | `python3 extension/build.py`；在 `about:debugging` 临时载入 `extension/dist/manifest.json`（正式长期安装需签名） |
+| `extension/` | **网页主题 + Lumen/Folio 新标签页与主页 WebExtension（主项目）**：`themes/` 为唯一 CSS 源，`src/newtab-*` 为两套自定义新标签页/主页（弹窗切换），`build.py` 生成 `dist/` 与 XPI | `python3 extension/build.py`；在 `about:debugging` 临时载入 `extension/dist/manifest.json`（正式长期安装需签名） |
 | `stylus/` | Stylus 兼容导出（legacy）：从 `extension/themes/` 生成 `.user.css` 与备份 JSON，`install.py` 可自动写入 Stylus | `python3 stylus/install.py`（需退出 Firefox）；手动后备：在 Stylus「管理 → 备份 → 导入」选择 `stylus/claude-paper.stylus-backup.json` |
 
 ## 共享设计语言

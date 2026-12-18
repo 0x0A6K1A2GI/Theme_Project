@@ -13,7 +13,9 @@ Claude · 暖纸网页主题的 Firefox WebExtension 版本：把原先分散在
 | `src/content.js` | `document_start` 注入匹配主题的 `<style>`，监听设置变化实时启用/停用 |
 | `src/background.js` | 安装/启动时初始化设置 |
 | `src/popup.{html,css,js}` | 工具栏弹窗：总开关、各主题开关、当前站点暂停、恢复默认 |
-| `src/newtab.{html,css,js}` | **Lumen** 自定义新标签页 / Firefox 主页：动态星野、天球仪视觉、Literata 大时钟、玻璃搜索框、常用站点、引语与明暗切换 |
+| `src/newtab.html` + `src/newtab-router.js` | 新标签页/主页路由：读取 `lumen.newtabTheme`，分发到 Lumen 或 Folio |
+| `src/newtab-lumen.{html,css,js}` | **Lumen** 样式：Nocturne / Gallery 明暗切换、动态星野 Canvas、天体仪轨道盘、Literata 大时钟、玻璃搜索框、常用站点与引语 |
+| `src/newtab-folio.{html,css,js}` | **Folio** 样式：暖纸编辑/植物标本版画风格，Day / Lamp 暖光明暗，日历印章、活版硬阴影卡片、植物标本卡与引语 |
 | `src/icons/` | 扩展与工具栏图标 |
 | `build.py` | 生成 `dist/`（含 `generated/themes.js`、主题 CSS、manifest、XPI 包） |
 | `dist/` | 构建产物（已 gitignore；运行构建后生成） |
@@ -39,7 +41,7 @@ python3 extension/build.py --check   # 校验 dist 是否与源码同步
 ## 功能与设置
 
 - 6 个主题：全局暖纸、Wikipedia、GitHub、Bilibili、Google、全网字体（Literata + LXGW WenKai Medium + Maple Mono NF CN）。
-- 新标签页与主页：`chrome_url_overrides.newtab` 接管新标签页，`chrome_settings_overrides.homepage` 将 Firefox 主页设为同一个 Lumen 页面；支持明暗主题、时钟/日期、常用站点（可加 favicon/字母回退）、多搜索引擎切换、`/` 或 `Ctrl/Cmd+K` 聚焦搜索、引语轮换与动态星野。
+- 新标签页与主页：`chrome_url_overrides.newtab` 接管新标签页，`chrome_settings_overrides.homepage` 将 Firefox 主页设为同一入口；可在弹窗「新标签页 / 主页」里选择 **Lumen（夜空星图）** 或 **Folio（暖纸编辑）**，选择结果同步到 `settings.newtabTheme` 与 localStorage，路由页自动分发。两个页面都支持明暗主题、时钟/日期、常用站点（favicon + 字母回退）、多搜索引擎切换、`/` 或 `Ctrl/Cmd+K` 聚焦搜索与引语轮换。
 - 弹窗左侧显示各主题类型（颜色/字体）；当前页面匹配的主题带「本页」标记。
 - 开关即时生效（内容脚本监听 `storage.onChanged`，无需刷新页面）；当前站点可单独暂停全部主题；「恢复默认」重置设置。
 - 设置存储：`browser.storage.local` 的 `settings` 对象：
