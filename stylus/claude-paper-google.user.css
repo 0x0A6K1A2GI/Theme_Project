@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Claude · 暖纸 — Google
 @namespace      claude-paper
-@version        1.0.1
+@version        1.0.2
 @description    Google 搜索的暖纸主题：覆盖搜索页色板与 Material 3 变量，适配搜索框、结果、标签栏、页脚与纸纹。
 @author         akagisan
 @preprocessor   default
@@ -348,9 +348,14 @@
 
   .PnNbc,
   .PnNbc[data-lhsx] {
-    background: var(--claude-surface-alt) !important;
-    background-image: none !important;
-    border-inline-end: 1px solid var(--claude-border) !important;
+    background-color: color-mix(in srgb, var(--claude-accent) 8%, var(--claude-bg)) !important;
+    background-image:
+      var(--claude-fiber-image),
+      var(--claude-mottle-image),
+      var(--claude-vignette) !important;
+    background-size: 320px 320px, 600px 600px, cover !important;
+    background-repeat: repeat, repeat, no-repeat !important;
+    border-inline-end: 1px solid var(--claude-accent-line) !important;
     color: var(--claude-text) !important;
   }
 
