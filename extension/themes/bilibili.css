@@ -1,13 +1,3 @@
-/* ==UserStyle==
-@name           Claude · 暖纸 — Bilibili
-@namespace      claude-paper
-@version        1.0.1
-@description    B 站桌面网页的暖纸主题：覆盖灰阶/品牌色板与语义变量，适配首页顶栏、搜索框与基础组件。
-@author         akagisan
-@preprocessor   default
-==/UserStyle== */
-
-@-moz-document domain("bilibili.com") {
 /* @@TOKENS@@ */
 
   /* ---- Palette ---- */
@@ -363,4 +353,3 @@
       background-image: none !important;
     }
   }
-}

@@ -1,13 +1,3 @@
-/* ==UserStyle==
-@name           Claude · 暖纸 — Wikipedia
-@namespace      claude-paper
-@version        1.0.0
-@description    MediaWiki/Vector 2022 的暖纸主题：覆盖 Codex 色板变量、页面表面与正文部件，支持明暗模式。
-@author         akagisan
-@preprocessor   default
-==/UserStyle== */
-
-@-moz-document domain("wikipedia.org") {
 /* @@TOKENS@@ */
 
   /* ---- Codex / MediaWiki design tokens ---- */
@@ -395,4 +385,3 @@
       background-image: none !important;
     }
   }
-}

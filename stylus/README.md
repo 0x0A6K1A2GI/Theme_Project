@@ -1,6 +1,6 @@
-# Claude · 暖纸 — Stylus 网页主题
+# Claude · 暖纸 — Stylus 兼容导出（legacy）
 
-把 `Theme_Project` 的暖纸配色与纸纹搬到 Stylus，用于普通网页。色板与 SVG 纸纹直接从 `../firefox/userContent.css` 提取，保证和 Obsidian / T3 Code / Firefox 阅读模式一致。
+> 网页主题的**主项目**已迁到 [`../extension/`](../extension/README.md) 的 Firefox WebExtension；本目录仅保留从同一份主题源导出 Stylus `.user.css` / 备份 JSON 的兼容构建，以及可选的 Stylus 自动写入脚本。
 
 ## 文件
 
@@ -15,7 +15,7 @@
 | `claude-paper.stylus-backup.json` | — | Stylus 备份格式，包含上面 6 份样式，可一键导入/覆盖同名样式 |
 | `install.py` | — | 自动更新脚本：直接写入 Firefox 的 Stylus IndexedDB，更新/新增同名主题样式并保留其他样式 |
 
-`src/*.css` 是**不可直接安装的分发模板**（里面的 `/* @@TOKENS@@ */` 占位符需要由 `build.py` 替换）。`build.py` 把 `firefox/userContent.css` 里的 `--claude-*` 变量注入模板并生成上面的 `.user.css` 与备份 JSON。**不要直接改生成的 `.user.css`**，也不要复制 `src/` 里的模板去安装；改 `src/` 或 `../firefox/userContent.css` 后重新生成：
+主题 CSS 的唯一源码在 `../extension/themes/*.css` 与 `../extension/themes.json`；`build.py` 复用 `../extension/build.py` 提取 `firefox/userContent.css` 的 `--claude-*` 变量并生成上面的 `.user.css` 与备份 JSON。**不要直接改生成的 `.user.css`**；改 `../extension/themes/` 或 `../firefox/userContent.css` 后重新生成：
 
 ```bash
 python3 stylus/build.py
@@ -60,10 +60,10 @@ python3 stylus/install.py
 
 1. 确认 Firefox 已安装 Stylus 扩展。
 2. 在 Stylus 扩展菜单里打开「管理样式」→「写新样式」。
-3. 打开 `stylus/` 根目录下的 `claude-paper-*.user.css`（**不是 `src/` 里的文件**），全选复制，粘贴替换编辑器全部内容。
+3. 打开 `stylus/` 根目录下的 `claude-paper-*.user.css`，全选复制，粘贴替换编辑器全部内容。
 4. 保存并在 Stylus 弹窗中启用。建议全部启用：全局样式已用 `regexp` 排除 Wikipedia / GitHub / Bilibili / Google，不会和站点样式叠加纸纹。
 
-如果不小心装了 `src/` 里的模板，页面会因为 `--claude-*` 变量全部未定义而背景透明、颜色错乱；用上面的备份 JSON 重新导入即可覆盖修正。
+如果不小心把未注入令牌的模板粘贴进了 Stylus，页面会因为 `--claude-*` 变量未定义而背景透明、颜色错乱；用上面的备份 JSON 重新导入即可覆盖修正。
 
 ## 明暗模式
 

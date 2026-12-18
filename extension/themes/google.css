@@ -1,13 +1,3 @@
-/* ==UserStyle==
-@name           Claude · 暖纸 — Google
-@namespace      claude-paper
-@version        1.0.2
-@description    Google 搜索的暖纸主题：覆盖搜索页色板与 Material 3 变量，适配搜索框、结果、标签栏、页脚与纸纹。
-@author         akagisan
-@preprocessor   default
-==/UserStyle== */
-
-@-moz-document regexp("^https?://(www[.])?google(([.][a-z]{2,3}){1,2})([/:]|$).*$") {
 /* @@TOKENS@@ */
 
   /* ---- Google Search color tokens ---- */
@@ -434,4 +424,3 @@
       background-image: none !important;
     }
   }
-}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>暖纸网页主题</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">閱</div>
+      <div>
+        <h1>暖纸网页主题</h1>
+        <p id="tagline">Claude · 暖纸</p>
+      </div>
+    </div>
+    <label class="switch" title="总开关">
+      <input id="master" type="checkbox">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section id="sitePanel" class="site-panel" hidden>
+    <div class="site-text">
+      <span class="eyebrow">当前站点</span>
+      <strong id="siteHost"></strong>
+    </div>
+    <label class="switch small" title="在当前站点启用主题">
+      <input id="siteEnabled" type="checkbox">
+      <span class="slider"></span>
+    </label>
+  </section>
+
+  <main id="themeList" class="themes" aria-live="polite"></main>
+
+  <footer class="footer">
+    <button id="reset" type="button">恢复默认</button>
+    <span id="version"></span>
+  </footer>
+
+  <script src="../generated/themes.js"></script>
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

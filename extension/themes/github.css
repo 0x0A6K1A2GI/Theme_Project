@@ -1,13 +1,3 @@
-/* ==UserStyle==
-@name           Claude · 暖纸 — GitHub
-@namespace      claude-paper
-@version        1.0.0
-@description    GitHub 的暖纸主题：覆盖 Primer 明暗色板、按钮/控件、代码与 Markdown、贡献图配色。
-@author         akagisan
-@preprocessor   default
-==/UserStyle== */
-
-@-moz-document domain("github.com") {
 /* @@TOKENS@@ */
 
   /* ---- Primer tokens ---- */
@@ -331,4 +321,3 @@
       background-image: none !important;
     }
   }
-}

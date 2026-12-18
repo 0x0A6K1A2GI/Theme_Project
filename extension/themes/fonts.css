@@ -1,13 +1,3 @@
-/* ==UserStyle==
-@name           Claude · 暖纸 — 全网字体
-@namespace      claude-paper
-@version        1.0.1
-@description    所有网页统一字体：拉丁/英文用 Literata，中文用 LXGW WenKai，代码与等宽区域用 Maple Mono NF CN。
-@author         akagisan
-@preprocessor   default
-==/UserStyle== */
-
-@-moz-document regexp("^(?!https?://([^/]+[.])*(fonts[.]google[.][a-z.]+|fonts[.]googleapis[.]com|fonts[.]gstatic[.]com|fonts[.]adobe[.]com|myfonts[.]com|fontsquirrel[.]com|fontsinuse[.]com|dafont[.]com|fontspace[.]com|1001fonts[.]com|1001freefonts[.]com|fontke[.]com|fonts[.]net|fontfabric[.]com|fontlibrary[.]org|fontmeme[.]com|fontjoy[.]com|fontpair[.]co|typescale[.]com|fontdrop[.]info|fontgauntlet[.]com|wakamaifondue[.]com|everythingfonts[.]com|onlinefontconverter[.]com|font-converter[.]com|befonts[.]com|fontesk[.]com|fontsarena[.]com|fontsaddict[.]com|fontshub[.]pro|fontsgeek[.]com|freefontsdownload[.]net|font[.]download)([/:]|$))(https?|file)://.*$") {
   /* 字体展示 / 下载站不套用强制字体（Google Fonts / Adobe Fonts 等）。 */
   /* LXGW WenKai 本机只装了 Light/Regular/Medium，最高字重是 Medium(500)。
      用一个只声明 500 的本地字体族，让中文在普通正文也固定命中 Medium；
@@ -107,4 +97,3 @@
   html body .monaco-editor *:not(#claude-font-never) {
     font-family: var(--claude-font-mono) !important;
   }
-}
