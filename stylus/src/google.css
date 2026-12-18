@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Claude · 暖纸 — Google
 @namespace      claude-paper
-@version        1.0.0
+@version        1.0.1
 @description    Google 搜索的暖纸主题：覆盖搜索页色板与 Material 3 变量，适配搜索框、结果、标签栏、页脚与纸纹。
 @author         akagisan
 @preprocessor   default
@@ -219,6 +219,68 @@
     background-color: var(--claude-surface) !important;
     border-color: var(--claude-border) !important;
     color: var(--claude-text) !important;
+  }
+
+  /* ---- AI mode left rail / side panels ---- */
+  .X1pLC,
+  .iZKbPe {
+    --DEeStf: var(--claude-surface) !important;
+    --TSWZIb: var(--claude-surface-alt) !important;
+    --BRLwE: var(--claude-accent-soft) !important;
+    --xhUGwc: var(--claude-bg) !important;
+    --XKMDxc: var(--claude-surface-alt) !important;
+    --aYn2S: var(--claude-surface-alt) !important;
+    --Lm570b: var(--claude-border) !important;
+    --CwQ7J: var(--claude-surface) !important;
+    --jINu6c: var(--claude-text) !important;
+    --uLz37c: var(--claude-muted) !important;
+    --YLNNHc: var(--claude-text) !important;
+    --IXoxUe: var(--claude-muted) !important;
+    --bbQxAb: var(--claude-text-2) !important;
+    --TMYS9: var(--claude-accent) !important;
+    --mXZkqc: var(--claude-border) !important;
+    --gS5jXb: var(--claude-border-strong) !important;
+    --amnPwe: var(--claude-muted) !important;
+    --Nsm0ce: var(--claude-accent) !important;
+    --EpFNW: var(--claude-on-accent) !important;
+    --jwFC2e: var(--claude-accent-soft) !important;
+    --XPCkhb: var(--claude-ok) !important;
+    --baJkQc: var(--claude-danger) !important;
+    --Yi4Nb: var(--claude-border) !important;
+    --Pa8Wlb: var(--claude-accent) !important;
+    --ngPXTb: var(--claude-accent) !important;
+    --Ijc2tf: var(--claude-accent-soft) !important;
+    --VeLyLc: var(--claude-text) !important;
+    --bcxd3b: var(--claude-text) !important;
+    --Zia6nf: var(--claude-accent-soft) !important;
+    --MoaHse: var(--claude-accent) !important;
+  }
+
+  .PnNbc,
+  .PnNbc[data-lhsx] {
+    background: var(--claude-surface-alt) !important;
+    background-image: none !important;
+    border-inline-end: 1px solid var(--claude-border) !important;
+    color: var(--claude-text) !important;
+  }
+
+  .X1pLC .Y7RjWd,
+  .iZKbPe .Y7RjWd {
+    border-inline-end-color: var(--claude-border) !important;
+  }
+
+  .X1pLC .iXiiDe,
+  .iZKbPe .iXiiDe {
+    background-color: transparent !important;
+    color: var(--claude-text) !important;
+  }
+
+  .X1pLC .iXiiDe:hover,
+  .X1pLC .iXiiDe:focus-visible,
+  .iZKbPe .iXiiDe:hover,
+  .iZKbPe .iXiiDe:focus-visible {
+    background-color: var(--claude-accent-soft) !important;
+    color: var(--claude-accent) !important;
   }
 
   /* ---- Filters, results & snippets ---- */
