@@ -6,11 +6,12 @@
 
 | 文件 | 作用域 | 说明 |
 | --- | --- | --- |
-| `claude-paper-global.user.css` | 所有 `http(s)` 站点（排除下面三个域名） | 暖纸底色、墨色文字、纸纹、选区、原生链接 / 滚动条 / 焦点环；轻量、不破坏复杂组件 |
+| `claude-paper-global.user.css` | 所有 `http(s)` 站点（排除下面四个站点） | 暖纸底色、墨色文字、纸纹、选区、原生链接 / 滚动条 / 焦点环；轻量、不破坏复杂组件 |
 | `claude-paper-wikipedia.user.css` | `wikipedia.org` 及子域 | 覆盖 MediaWiki Codex 色板变量、页面表面、链接、代码、表格、弹窗 |
 | `claude-paper-github.user.css` | `github.com` 及子域 | 覆盖 Primer 明暗色板、按钮/控件、Markdown、代码、贡献图 |
 | `claude-paper-bilibili.user.css` | `bilibili.com` 及子域 | 覆盖灰阶/品牌/状态色板与语义变量，适配首页顶栏、搜索框与基础表面 |
-| `claude-paper.stylus-backup.json` | — | Stylus 备份格式，包含上面 4 份样式，可一键导入/覆盖同名样式 |
+| `claude-paper-google.user.css` | 裸域/`www.google.*` 搜索页 | 覆盖 Google 搜索色板与 Material 3 变量，适配搜索框、结果链接/摘要、标签栏、页脚与弹窗 |
+| `claude-paper.stylus-backup.json` | — | Stylus 备份格式，包含上面 5 份样式，可一键导入/覆盖同名样式 |
 
 `src/*.css` 是**不可直接安装的分发模板**（里面的 `/* @@TOKENS@@ */` 占位符需要由 `build.py` 替换）。`build.py` 把 `firefox/userContent.css` 里的 `--claude-*` 变量注入模板并生成上面的 `.user.css` 与备份 JSON。**不要直接改生成的 `.user.css`**，也不要复制 `src/` 里的模板去安装；改 `src/` 或 `../firefox/userContent.css` 后重新生成：
 
@@ -25,20 +26,21 @@ python3 stylus/build.py --check   # 只检查是否过期
 
 1. 打开 Stylus「管理样式」页面。
 2. 点左侧/顶部的「备份」区域里的「导入」，选择 `claude-paper.stylus-backup.json`。
-3. 导入报告里会列出 4 份新增/更新；如果之前装过同名样式，会直接覆盖修正。
+3. 导入报告里会列出 5 份新增/更新；如果之前装过同名样式，会直接覆盖修正。
 
 ### 方式二：逐份粘贴生成的 `.user.css`
 
 1. 确认 Firefox 已安装 Stylus 扩展。
 2. 在 Stylus 扩展菜单里打开「管理样式」→「写新样式」。
 3. 打开 `stylus/` 根目录下的 `claude-paper-*.user.css`（**不是 `src/` 里的文件**），全选复制，粘贴替换编辑器全部内容。
-4. 保存并在 Stylus 弹窗中启用。建议四份都启用：全局样式已用 `regexp` 排除 Wikipedia / GitHub / Bilibili，不会和站点样式叠加纸纹。
+4. 保存并在 Stylus 弹窗中启用。建议全部启用：全局样式已用 `regexp` 排除 Wikipedia / GitHub / Bilibili / Google，不会和站点样式叠加纸纹。
 
 如果不小心装了 `src/` 里的模板，页面会因为 `--claude-*` 变量全部未定义而背景透明、颜色错乱；用上面的备份 JSON 重新导入即可覆盖修正。
 
 ## 明暗模式
 
 - 全局样式、站点样式默认跟随系统 `prefers-color-scheme`。
+- Google 搜索样式按 `www.google.*` / `google.*` 裸域匹配，不接管 Gmail、Drive、Docs 等子域；若你常用 `mail.google.com` 之类的子域，不会被它影响；明暗跟随系统。
 - Wikipedia 同时识别站内主题类：`skin-theme-clientpref-day` / `night` / `os`（手动切换「外观」也能生效）。
 - GitHub 识别 `data-color-mode="light|dark|auto"`；Bilibili 识别 `html.bili_light` / `html.bili_dark`，没有类时跟随系统。
 - 纸纹强度由 `--claude-grain-opacity` 控制；不想要纸纹时删掉对应样式里的 `html::before` / `html::after` 两块即可。

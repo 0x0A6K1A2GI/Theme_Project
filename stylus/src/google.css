@@ -1,0 +1,370 @@
+/* ==UserStyle==
+@name           Claude · 暖纸 — Google
+@namespace      claude-paper
+@version        1.0.0
+@description    Google 搜索的暖纸主题：覆盖搜索页色板与 Material 3 变量，适配搜索框、结果、标签栏、页脚与纸纹。
+@author         akagisan
+@preprocessor   default
+==/UserStyle== */
+
+@-moz-document regexp("^https?://(www[.])?google(([.][a-z]{2,3}){1,2})([/:]|$)") {
+/* @@TOKENS@@ */
+
+  /* ---- Google Search color tokens ---- */
+  html {
+    --COEmY: var(--claude-text) !important;
+    --xhUGwc: var(--claude-bg) !important;
+    --EpFNW: var(--claude-on-accent) !important;
+    --Xqboce: var(--claude-text) !important;
+    --IXoxUe: var(--claude-muted) !important;
+    --bbQxAb: var(--claude-text-2) !important;
+    --YLNNHc: var(--claude-text) !important;
+    --TMYS9: var(--claude-accent) !important;
+    --JKqx2: var(--claude-link) !important;
+    --rrJJUc: var(--claude-accent) !important;
+    --Nsm0ce: var(--claude-accent) !important;
+
+    --vZe0jb: color-mix(in srgb, var(--claude-accent) 35%, var(--claude-bg)) !important;
+    --nwXobb: var(--claude-accent) !important;
+    --ZEpPmd: color-mix(in srgb, var(--claude-accent) 35%, var(--claude-bg)) !important;
+    --QWaaaf: color-mix(in srgb, var(--claude-accent) 35%, var(--claude-bg)) !important;
+    --VuZXBd: var(--claude-text) !important;
+    --xPpiM: var(--claude-text) !important;
+    --uLz37c: var(--claude-muted) !important;
+    --jINu6c: var(--claude-text) !important;
+    --TyVYld: var(--claude-accent) !important;
+    --DEeStf: var(--claude-surface) !important;
+    --TSWZIb: var(--claude-surface-alt) !important;
+    --BRLwE: var(--claude-accent-soft) !important;
+    --KIZPne: color-mix(in srgb, var(--claude-accent) 35%, var(--claude-bg)) !important;
+    --gS5jXb: var(--claude-border-strong) !important;
+    --Aqn7xd: var(--claude-border) !important;
+    --ONhrGd: var(--claude-border) !important;
+    --mXZkqc: var(--claude-border) !important;
+    --JclFj: var(--claude-border) !important;
+    --Lm570b: var(--claude-border) !important;
+    --gVUKcd: color-mix(in srgb, var(--claude-text) 60%, transparent) !important;
+    --qdHZF: color-mix(in srgb, var(--claude-text) 60%, transparent) !important;
+    --yTtsEf: var(--claude-ok) !important;
+    --vdwxpe: color-mix(in srgb, var(--claude-accent) 55%, var(--claude-bg)) !important;
+    --ywz01c: var(--claude-warn) !important;
+    --XKMDxc: var(--claude-surface-alt) !important;
+    --aYn2S: var(--claude-surface-alt) !important;
+    --EoKObe: var(--claude-surface) !important;
+    --ZXiaGf: var(--claude-surface) !important;
+    --cIehld: var(--claude-surface) !important;
+    --V9ysqf: var(--claude-surface) !important;
+    --amnPwe: var(--claude-muted) !important;
+    --pEa0Bc: var(--claude-text-2) !important;
+    --Pa8Wlb: var(--claude-accent) !important;
+    --YaIeMb: var(--claude-surface-alt) !important;
+    --Yi4Nb: var(--claude-border) !important;
+    --ngPXTb: var(--claude-accent) !important;
+    --hwEqod: var(--claude-text) !important;
+    --kloG3: var(--claude-border) !important;
+    --lv6yU: var(--claude-accent) !important;
+    --Wmwad: var(--claude-accent) !important;
+    --vWq1if: var(--claude-text) !important;
+    --Ijc2tf: var(--claude-accent-soft) !important;
+    --VeLyLc: var(--claude-text) !important;
+    --fuvksc: var(--claude-accent) !important;
+    --gJjJk: var(--claude-accent) !important;
+    --LMFHUd: var(--claude-text) !important;
+    --Zia6nf: var(--claude-accent-soft) !important;
+    --y01ou: var(--claude-text) !important;
+    --p9J9c: var(--claude-accent) !important;
+    --MoaHse: var(--claude-accent) !important;
+    --CRMNZd: var(--claude-text) !important;
+    --izGsqb: var(--claude-accent) !important;
+    --d5F9Lb: var(--claude-on-accent) !important;
+    --todMNc: var(--claude-on-accent) !important;
+    --NoaQW: var(--claude-text) !important;
+    --PBxOKe: var(--claude-text) !important;
+    --MV2sG: var(--claude-surface-alt) !important;
+    --bcxd3b: var(--claude-text) !important;
+    --D9aNi: var(--claude-hover) !important;
+  }
+
+  /* Material 3 tokens used by Google widgets and buttons. */
+  html {
+    --gm3-sys-color-primary: var(--claude-accent) !important;
+    --gm3-sys-color-on-primary: var(--claude-on-accent) !important;
+    --gm3-sys-color-primary-container: color-mix(in srgb, var(--claude-accent) 16%, var(--claude-bg)) !important;
+    --gm3-sys-color-on-primary-container: var(--claude-text) !important;
+    --gm3-sys-color-secondary: var(--claude-visited) !important;
+    --gm3-sys-color-on-secondary: var(--claude-on-accent) !important;
+    --gm3-sys-color-secondary-container: color-mix(in srgb, var(--claude-visited) 18%, var(--claude-bg)) !important;
+    --gm3-sys-color-on-secondary-container: var(--claude-text) !important;
+    --gm3-sys-color-surface: var(--claude-bg) !important;
+    --gm3-sys-color-on-surface: var(--claude-text) !important;
+    --gm3-sys-color-surface-variant: var(--claude-surface-alt) !important;
+    --gm3-sys-color-on-surface-variant: var(--claude-muted) !important;
+    --gm3-sys-color-outline: var(--claude-border-strong) !important;
+    --gm3-sys-color-outline-variant: var(--claude-border) !important;
+    --gm3-sys-color-background: var(--claude-bg) !important;
+    --gm3-sys-color-on-background: var(--claude-text) !important;
+    --gm3-sys-color-surface-container-lowest: var(--claude-surface) !important;
+    --gm3-sys-color-surface-container-low: var(--claude-surface) !important;
+    --gm3-sys-color-surface-container: var(--claude-surface) !important;
+    --gm3-sys-color-surface-container-high: var(--claude-surface-alt) !important;
+    --gm3-sys-color-surface-container-highest: var(--claude-surface-alt) !important;
+    --gm3-sys-color-inverse-surface: var(--claude-text) !important;
+    --gm3-sys-color-inverse-on-surface: var(--claude-bg) !important;
+    --gm3-sys-color-error: var(--claude-danger) !important;
+    --gm3-sys-color-on-error: var(--claude-on-accent) !important;
+    --gm3-sys-color-error-container: var(--claude-danger-soft) !important;
+    --gm3-sys-color-on-error-container: var(--claude-danger) !important;
+    --gm3-sys-color-tertiary: var(--claude-visited) !important;
+    --gm3-sys-color-on-tertiary: var(--claude-on-accent) !important;
+    --gm3-sys-color-shadow: rgba(0, 0, 0, 0.28) !important;
+    --gm3-sys-color-scrim: rgba(0, 0, 0, 0.5) !important;
+  }
+
+  /* ---- Paper surface & texture ---- */
+  html,
+  body {
+    background-color: var(--claude-bg) !important;
+    color: var(--claude-text) !important;
+  }
+
+  body {
+    background-image: var(--claude-paper-glow) !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+  }
+
+  html::before,
+  html::after {
+    content: "" !important;
+    position: fixed !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    contain: strict !important;
+  }
+
+  html::before {
+    z-index: 2147483646 !important;
+    background-image:
+      var(--claude-fiber-image),
+      var(--claude-mottle-image),
+      var(--claude-vignette) !important;
+    background-size: 320px 320px, 600px 600px, cover !important;
+    background-repeat: repeat, repeat, no-repeat !important;
+  }
+
+  html::after {
+    z-index: 2147483647 !important;
+    background-image: var(--claude-grain-image) !important;
+    background-size: 220px 220px !important;
+    opacity: var(--claude-grain-opacity) !important;
+  }
+
+  /* ---- Header & search box ---- */
+  #searchform {
+    background-color: var(--claude-bg) !important;
+    color: var(--claude-text) !important;
+  }
+
+  body.I4P0zd .CTOaxb.T9vfm > #searchform::before {
+    background: var(--claude-bg) !important;
+  }
+
+  #gb,
+  #rcnt,
+  #center_col,
+  #search,
+  #rso,
+  #botstuff {
+    background-color: transparent !important;
+    color: var(--claude-text) !important;
+  }
+
+  #gb .gb_H,
+  #gb .gb_I,
+  #gb .gb_J {
+    color: var(--claude-muted) !important;
+  }
+
+  .RNNXgb,
+  .sbfc .RNNXgb,
+  .emcav .RNNXgb,
+  .BgPPrc .RNNXgb,
+  .sbfc.emcav .RNNXgb {
+    background-color: var(--claude-surface) !important;
+    border-color: var(--claude-border-strong) !important;
+    box-shadow: var(--claude-shadow-s) !important;
+  }
+
+  .RNNXgb:focus-within,
+  .emcav .RNNXgb,
+  .BgPPrc .RNNXgb,
+  .sbfc.emcav .RNNXgb {
+    background-color: var(--claude-surface) !important;
+    border-color: var(--claude-accent) !important;
+    box-shadow: 0 0 0 3px var(--claude-accent-soft), var(--claude-shadow-m) !important;
+  }
+
+  .gLFyf {
+    color: var(--claude-text) !important;
+    caret-color: var(--claude-accent) !important;
+  }
+
+  .gLFyf::placeholder {
+    color: var(--claude-muted) !important;
+  }
+
+  .aajZCb,
+  .UUbT9,
+  .RjPuVb {
+    background-color: var(--claude-surface) !important;
+    border-color: var(--claude-border) !important;
+    color: var(--claude-text) !important;
+  }
+
+  /* ---- Filters, results & snippets ---- */
+  #hdtb,
+  .GLcBOb {
+    background-color: transparent !important;
+    border-color: var(--claude-border) !important;
+    color: var(--claude-muted) !important;
+  }
+
+  #hdtb a {
+    color: var(--claude-text) !important;
+  }
+
+  #hdtb a:hover,
+  #hdtb a[aria-current="page"],
+  #hdtb a[aria-selected="true"],
+  .hdtb-mitem.hdtb-msel,
+  .hdtb-msel {
+    color: var(--claude-accent) !important;
+  }
+
+  #center_col cite,
+  #rso cite,
+  .qLRx3b,
+  .byrV5b cite {
+    color: var(--claude-muted) !important;
+  }
+
+  .yuRUbf a,
+  .yuRUbf a h3,
+  a.zReHs,
+  a.zReHs h3 {
+    color: var(--claude-link) !important;
+    text-decoration-color: var(--claude-link-underline) !important;
+    text-underline-offset: 2px !important;
+  }
+
+  .yuRUbf a:visited,
+  .yuRUbf a:visited h3,
+  a.zReHs:visited,
+  a.zReHs:visited h3 {
+    color: var(--claude-visited) !important;
+  }
+
+  .yuRUbf a:hover,
+  .yuRUbf a:hover h3,
+  a.zReHs:hover,
+  a.zReHs:hover h3 {
+    color: var(--claude-accent) !important;
+    text-decoration-color: currentColor !important;
+  }
+
+  .VwiC3b,
+  .yXK7lf,
+  .p4wth,
+  .Hdw6tb {
+    color: var(--claude-text-2) !important;
+  }
+
+  .VwiC3b em,
+  .yXK7lf em,
+  .p4wth em,
+  .yXK7lf a em,
+  .p4wth a em {
+    color: var(--claude-accent) !important;
+  }
+
+  .yXK7lf b,
+  .p4wth b,
+  .VwiC3b b {
+    color: var(--claude-text) !important;
+  }
+
+  .VuuXrf {
+    color: var(--claude-text) !important;
+  }
+
+  /* ---- Pager, footer & popups ---- */
+  #botstuff a.fl,
+  #botstuff a.KLlkp {
+    color: var(--claude-link) !important;
+  }
+
+  #botstuff a.fl:hover,
+  #botstuff a.KLlkp:hover {
+    color: var(--claude-accent) !important;
+  }
+
+  .fbar {
+    background-color: var(--claude-surface-alt) !important;
+    border-color: var(--claude-border) !important;
+    color: var(--claude-muted) !important;
+  }
+
+  .fbar a,
+  .fbar .EyBRub {
+    color: var(--claude-muted) !important;
+  }
+
+  .fbar a:hover {
+    color: var(--claude-accent) !important;
+  }
+
+  .fbar p {
+    color: var(--claude-muted) !important;
+  }
+
+  .qk7LXc,
+  .Er9Hse,
+  .modal-dialog,
+  .goog-modalpopup,
+  .b0PKyc.modal-dialog,
+  .SKPBDe {
+    background-color: var(--claude-surface) !important;
+    border-color: var(--claude-border) !important;
+    color: var(--claude-text) !important;
+    box-shadow: var(--claude-edge-light), var(--claude-shadow-m) !important;
+  }
+
+  .PWpptd {
+    background-color: transparent !important;
+    color: var(--claude-text) !important;
+  }
+
+  ::selection {
+    background-color: var(--claude-selection) !important;
+    color: inherit !important;
+  }
+
+  html {
+    scrollbar-color: var(--claude-muted) var(--claude-bg);
+  }
+
+  :focus-visible {
+    outline-color: var(--claude-accent) !important;
+  }
+
+  @media print {
+    html::before,
+    html::after {
+      display: none !important;
+    }
+
+    body {
+      background-image: none !important;
+    }
+  }
+}

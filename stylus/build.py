@@ -53,6 +53,7 @@ OUTPUTS = {
     "wikipedia.css": "claude-paper-wikipedia.user.css",
     "github.css": "claude-paper-github.user.css",
     "bilibili.css": "claude-paper-bilibili.user.css",
+    "google.css": "claude-paper-google.user.css",
 }
 BACKUP_NAME = "claude-paper.stylus-backup.json"
 
@@ -177,6 +178,8 @@ def build() -> dict[Path, str]:
             tokens = github_tokens(2)
         elif src_name == "bilibili.css":
             tokens = bilibili_tokens(2)
+        elif src_name == "google.css":
+            tokens = indent(global_tokens(), 2)
         else:
             raise RuntimeError(f"No token builder configured for {src_name}")
 

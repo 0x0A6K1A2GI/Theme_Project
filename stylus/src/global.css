@@ -2,12 +2,12 @@
 @name           Claude · 暖纸 — 全局
 @namespace      claude-paper
 @version        1.0.0
-@description    全站暖纸底色、墨色文字、纸纹、选区与滚动条；Wikipedia / GitHub / Bilibili 由各自的专用样式接管。
+@description    全站暖纸底色、墨色文字、纸纹、选区与滚动条；Wikipedia / GitHub / Bilibili / Google 由各自的专用样式接管。
 @author         akagisan
 @preprocessor   default
 ==/UserStyle== */
 
-@-moz-document regexp("^(?!https?://([^/]+[.])?(wikipedia[.]org|github[.]com|bilibili[.]com)(/|$))https?://") {
+@-moz-document regexp("^(?!https?://([^/]+[.])?(wikipedia[.]org|github[.]com|bilibili[.]com)(/|$))(?!https?://(www[.])?google(([.][a-z]{2,3}){1,2})([/:]|$))https?://") {
 /* @@TOKENS@@ */
 
   html,
