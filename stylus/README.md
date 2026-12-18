@@ -69,7 +69,7 @@ python3 stylus/install.py
 
 - 全局样式、站点样式默认跟随系统 `prefers-color-scheme`。
 - Google 搜索样式按 `www.google.*` / `google.*` 裸域匹配，不接管 Gmail、Drive、Docs 等子域；若你常用 `mail.google.com` 之类的子域，不会被它影响；明暗跟随系统。
-- 全网字体的匹配顺序是 `Literata → LXGW WenKai → emoji → sans-serif`（拉丁字形由 Literata 提供，中文回退到 LXGW WenKai）；代码/等宽块为 `Maple Mono NF CN`。为不破坏图标，带 `icon` / `fa-` / `material-icons` 等类名的元素以及 KaTeX/MathJax 和代码编辑器不参与强制替换；如需单独关闭或测试，只启用/停用 `claude-paper-fonts.user.css` 即可。
+- 全网字体的匹配顺序是 `Literata → Claude LXGW（LXGW WenKai Medium）→ LXGW WenKai → emoji → sans-serif`（拉丁字形由 Literata 提供，中文固定命中本机最高字重 LXGW WenKai Medium 500；标题等 600+ 字重会由浏览器在 Medium 上再加粗）；代码/等宽块为 `Maple Mono NF CN`。为不破坏图标，带 `icon` / `fa-` / `material-icons` 等类名的元素以及 KaTeX/MathJax 和代码编辑器不参与强制替换；如需单独关闭或测试，只启用/停用 `claude-paper-fonts.user.css` 即可。
 - Wikipedia 同时识别站内主题类：`skin-theme-clientpref-day` / `night` / `os`（手动切换「外观」也能生效）。
 - GitHub 识别 `data-color-mode="light|dark|auto"`；Bilibili 识别 `html.bili_light` / `html.bili_dark`，没有类时跟随系统。
 - 纸纹强度由 `--claude-grain-opacity` 控制；不想要纸纹时删掉对应样式里的 `html::before` / `html::after` 两块即可。

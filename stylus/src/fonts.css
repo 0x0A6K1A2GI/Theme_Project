@@ -1,15 +1,25 @@
 /* ==UserStyle==
 @name           Claude · 暖纸 — 全网字体
 @namespace      claude-paper
-@version        1.0.0
+@version        1.0.1
 @description    所有网页统一字体：拉丁/英文用 Literata，中文用 LXGW WenKai，代码与等宽区域用 Maple Mono NF CN。
 @author         akagisan
 @preprocessor   default
 ==/UserStyle== */
 
 @-moz-document regexp("^(https?|file)://.*$") {
+  /* LXGW WenKai 本机只装了 Light/Regular/Medium，最高字重是 Medium(500)。
+     用一个只声明 500 的本地字体族，让中文在普通正文也固定命中 Medium；
+     标题等请求 600+ 时浏览器会自动再加粗。 */
+  @font-face {
+    font-family: "Claude LXGW";
+    src: local("LXGW WenKai Medium"), local("LXGWWenKai-Medium"), local("LXGW WenKai");
+    font-weight: 500;
+    font-style: normal;
+  }
+
   :root {
-    --claude-font-read: "Literata", "LXGW WenKai", "LXGW WenKai Screen", "Noto Color Emoji", sans-serif;
+    --claude-font-read: "Literata", "Claude LXGW", "LXGW WenKai", "LXGW WenKai Screen", "Noto Color Emoji", sans-serif;
     --claude-font-mono: "Maple Mono NF CN", "Noto Color Emoji", monospace;
   }
 
