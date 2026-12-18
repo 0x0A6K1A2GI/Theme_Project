@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build legacy Stylus userstyles from the canonical extension themes.
+"""Build legacy Stylus userstyles from the standalone WebExtension repo.
 
-The canonical web theme sources now live in ../extension/themes + themes.json.
+The canonical web theme sources live in the sibling repository
+`../claude-paper-webthemes` (override with CLAUDE_PAPER_EXTENSION_REPO).
 This script only exports them as Stylus `.user.css` files and the backup JSON
 for compatibility with existing Stylus installs. Run:
 
@@ -12,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import os
 import json
 import re
 import sys
@@ -20,7 +22,9 @@ from pathlib import Path
 
 STYLUS_DIR = Path(__file__).resolve().parent
 ROOT = STYLUS_DIR.parent
-EXTENSION_DIR = ROOT / "extension"
+EXTENSION_DIR = Path(
+    os.environ.get("CLAUDE_PAPER_EXTENSION_REPO", ROOT.parent / "claude-paper-webthemes")
+).expanduser().resolve()
 BACKUP_NAME = "claude-paper.stylus-backup.json"
 
 

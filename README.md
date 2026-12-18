@@ -1,6 +1,6 @@
 # Theme_Project
 
-Claude / Anthropic 暖纸风格主题的统一仓库（Obsidian / T3 Code / Firefox / Antigravity / WebExtension / Stylus legacy）。
+Claude / Anthropic 暖纸风格主题的统一仓库（Obsidian / T3 Code / Firefox / Antigravity / Stylus legacy）。
 
 ## 目录结构
 
@@ -10,8 +10,7 @@ Claude / Anthropic 暖纸风格主题的统一仓库（Obsidian / T3 Code / Fire
 | `t3code/` | T3 Code 主题 JSON（`claude.json` 为 Claude · 暖纸；`ink-jade.json` 为墨玉）。暖纸的自定义 CSS 源码在 `src/claude.css`，用 `./build.py` 原地写回 JSON | `~/.t3/userdata/themes/*.json` 与仓库文件为**硬链接**（T3 扫描目录不识别符号链接） |
 | `firefox/` | Firefox 主题（`userChrome.css` 浏览器界面；`userContent.css` 阅读模式） | 当前 Firefox profile 的 `chrome/` 下两个符号链接 |
 | `antigravity/` | Google Antigravity 桌面端主题（`theme.css` + `install.sh` / `patch_app.py` 注入补丁） | `~/.config/antigravity-claude/theme.css`（由 `install.sh` 同步）；`~/.local/bin/antigravity` 启动器执行 `~/.local/opt/antigravity-claude/Antigravity` 修补副本 |
-| `extension/` | **网页主题 + Lumen/Folio 新标签页与主页 WebExtension（主项目）**：`themes/` 为唯一 CSS 源，`src/newtab-*` 为两套自定义新标签页/主页（弹窗切换），`build.py` 生成 `dist/` 与 XPI | `python3 extension/build.py`；在 `about:debugging` 临时载入 `extension/dist/manifest.json`（正式长期安装需签名） |
-| `stylus/` | Stylus 兼容导出（legacy）：从 `extension/themes/` 生成 `.user.css` 与备份 JSON，`install.py` 可自动写入 Stylus | `python3 stylus/install.py`（需退出 Firefox）；手动后备：在 Stylus「管理 → 备份 → 导入」选择 `stylus/claude-paper.stylus-backup.json` |
+| `stylus/` | Stylus 兼容导出（legacy）：从独立仓库 `../claude-paper-webthemes` 的主题源生成 `.user.css` 与备份 JSON，`install.py` 可自动写入 Stylus | `python3 stylus/install.py`（需退出 Firefox）；手动后备：在 Stylus「管理 → 备份 → 导入」选择 `stylus/claude-paper.stylus-backup.json` |
 
 ## 共享设计语言
 
@@ -44,8 +43,8 @@ Claude / Anthropic 暖纸风格主题的统一仓库（Obsidian / T3 Code / Fire
 - T3 Code 暖纸主题的 CSS 请改 `t3code/src/claude.css`，再执行 `t3code/build.py`（原地写入，保留硬链接）。
 - T3 Code 如果通过 `t3_theme_set` 重新发布主题，可能会把主题文件替换成普通文件从而断开硬链接（`git merge` / `checkout` 改写文件时同理）；重新执行 `ln -f Project/Original/Theme_Project/t3code/<name>.json ~/.t3/userdata/themes/<name>.json` 即可恢复。
 - Firefox 的 `user.js` 里已启用 `toolkit.legacyUserProfileCustomizations.stylesheets`，改完需完全退出并重启 Firefox。
-- 网页主题的源码在 `extension/themes/`，色板与纸纹由 `extension/build.py` 从 `firefox/userContent.css` 提取注入；改动后执行 `python3 extension/build.py` 重新生成 `extension/dist/` 和 XPI。详见 `extension/README.md`。
-- `stylus/` 现在只是兼容导出：运行 `python3 stylus/build.py` 可从同一份 `extension/themes/` 生成 Stylus 文件；`python3 stylus/install.py` 仍可在退出 Firefox 后同步到旧 Stylus 安装。
+- 网页主题、全网字体与 Lumen / Folio 新标签页/主页已拆分到独立仓库：[claude-paper-webthemes](https://github.com/0x0A6K1A2GI/claude-paper-webthemes)（本地 `../claude-paper-webthemes`）。构建与 AMO 签名说明见该仓库 `README.md`。
+- `stylus/` 现在只是兼容导出：运行 `python3 stylus/build.py` 会从 `../claude-paper-webthemes`（可用 `CLAUDE_PAPER_EXTENSION_REPO` 覆盖路径）读取主题源生成 Stylus 文件；`python3 stylus/install.py` 仍可在退出 Firefox 后同步到旧 Stylus 安装。
 
 ## License
 

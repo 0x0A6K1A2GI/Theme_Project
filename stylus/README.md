@@ -1,6 +1,6 @@
 # Claude · 暖纸 — Stylus 兼容导出（legacy）
 
-> 网页主题的**主项目**已迁到 [`../extension/`](../extension/README.md) 的 Firefox WebExtension；本目录仅保留从同一份主题源导出 Stylus `.user.css` / 备份 JSON 的兼容构建，以及可选的 Stylus 自动写入脚本。
+> 网页主题的**主项目**已迁到独立仓库 [`claude-paper-webthemes`](https://github.com/0x0A6K1A2GI/claude-paper-webthemes)（本地 `../claude-paper-webthemes`）的 Firefox WebExtension；本目录仅保留从同一份主题源导出 Stylus `.user.css` / 备份 JSON 的兼容构建，以及可选的 Stylus 自动写入脚本。
 
 ## 文件
 
@@ -15,7 +15,7 @@
 | `claude-paper.stylus-backup.json` | — | Stylus 备份格式，包含上面 6 份样式，可一键导入/覆盖同名样式 |
 | `install.py` | — | 自动更新脚本：直接写入 Firefox 的 Stylus IndexedDB，更新/新增同名主题样式并保留其他样式 |
 
-主题 CSS 的唯一源码在 `../extension/themes/*.css` 与 `../extension/themes.json`；`build.py` 复用 `../extension/build.py` 提取 `firefox/userContent.css` 的 `--claude-*` 变量并生成上面的 `.user.css` 与备份 JSON。**不要直接改生成的 `.user.css`**；改 `../extension/themes/` 或 `../firefox/userContent.css` 后重新生成：
+主题 CSS 的唯一源码在独立仓库 `../claude-paper-webthemes/themes/*.css` 与 `themes.json`；`build.py` 复用该仓库的 `build.py` + `palette.css` 提取 `--claude-*` 变量并生成上面的 `.user.css` 与备份 JSON（仓库路径可用 `CLAUDE_PAPER_EXTENSION_REPO` 覆盖）。**不要直接改生成的 `.user.css`**；改独立仓库的主题源后重新生成：
 
 ```bash
 python3 stylus/build.py
