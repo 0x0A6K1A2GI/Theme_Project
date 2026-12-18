@@ -35,8 +35,32 @@ python3 extension/build.py --check   # 校验 dist 是否与源码同步
 ## 加载与安装
 
 - **开发/临时使用**：Firefox 打开 `about:debugging#/runtime/this-firefox` →「临时载入附加组件」→ 选择 `extension/dist/manifest.json` 或 XPI。重启 Firefox 后临时扩展会消失，需重新载入；临时扩展消失期间新标签页和主页会回退/失效，重新载入后恢复。
-- **长期使用**：正式版 Firefox 强制扩展签名，未签名 XPI 不能持久安装（`xpinstall.signatures.required=false` 只在 ESR / Developer Edition / Nightly 生效）。需要通过 AMO 作为 unlisted 扩展签名，或使用可关闭签名校验的 Firefox 版本。`stylus/install.py` 也只能写入 Stylus 存储，不能安装未签名扩展。
+- **长期使用**：正式版 Firefox 强制扩展签名，未签名 XPI 不能持久安装（`xpinstall.signatures.required=false` 只在 ESR / Developer Edition / Nightly 生效）。需要走 AMO unlisted（自分发）签名，或换用可关闭签名校验的 Firefox 版本。`stylus/install.py` 也只能写入 Stylus 存储，不能安装未签名扩展。
 - 若同时保留 Stylus 里的旧样式，请在 Stylus 中停用同名的 `Claude · 暖纸 — *` 样式，避免双份叠加。
+
+### 永久安装：AMO unlisted 签名（推荐）
+
+`dist/claude-paper-webthemes-<version>.xpi` 本身已经是一个可直接提交的扩展包（manifest 在根目录）。两种方式任选：
+
+1. **网页上传，无需 API 凭证**：
+   - 登录 Mozilla 账号后打开 <https://addons.mozilla.org/developers/>；
+   - 选择「Submit a New Add-on」→ 分发方式选 **On your own / Self-distributed（unlisted）**；
+   - 上传 `extension/dist/claude-paper-webthemes-<version>.xpi`，按提示完成验证提交；
+   - 在开发者中心的版本页面下载 AMO 返回的 **signed XPI**；
+   - Firefox `about:addons` → 右上角齿轮 →「Install Add-on From File…」选择已签名 XPI。之后重启仍保留。
+2. **命令行 `web-ext sign`**：
+   - 在 <https://addons.mozilla.org/developers/addon/api/key/> 点击生成并复制 **JWT issuer** 与 **JWT secret**（secret 只显示一次）；
+   - 运行（用环境变量传凭证，不要写进仓库）：
+     ```bash
+     AMO_JWT_ISSUER='user:...' AMO_JWT_SECRET='...' npx web-ext sign \
+       --source-dir extension/dist \
+       --artifacts-dir extension/signed \
+       --channel unlisted \
+       --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET"
+     ```
+   - 生成的 `extension/signed/*.xpi` 就是已签名包，用「Install Add-on From File…」永久安装。
+
+> 注意每次重新签名都要把 `themes.json` 里的 `extension.version` 递增（版本号不能重复使用）；提交前确保 `dist` 已用最新 `build.py` 生成。
 
 ## 功能与设置
 
