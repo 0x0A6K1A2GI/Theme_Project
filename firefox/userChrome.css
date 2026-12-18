@@ -342,6 +342,48 @@ toolbarseparator {
    Sidebar / panels / findbar / status
    -------------------------------------------------------------------------- */
 
+/* Firefox built-in vertical tabs navigation bar (Firefox 136+ / sidebar-main). */
+#sidebar-container {
+  background-color: var(--claude-bg-alt) !important;
+  background-image: var(--claude-fiber-image), var(--claude-mottle-image) !important;
+  background-repeat: repeat, repeat !important;
+  background-size: 320px 320px, 600px 600px !important;
+  background-attachment: fixed !important;
+  border-inline-end: 1px solid var(--claude-border) !important;
+  color: var(--claude-text) !important;
+  --button-background-color-ghost-hover: var(--claude-hover) !important;
+  --button-background-color-ghost-active: var(--claude-accent-soft) !important;
+}
+
+#sidebar-container #vertical-tabs {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab > .tab-stack > .tab-background {
+  border-radius: 8px !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab > .tab-stack > .tab-background[selected],
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[visuallyselected] > .tab-stack > .tab-background {
+  border-radius: 8px !important;
+  margin-bottom: 1px !important;
+  box-shadow:
+    inset 0 2px 0 0 var(--claude-accent),
+    0 1px 2px rgba(74, 52, 30, 0.07) !important;
+}
+
+#sidebar-container #vertical-tabs-newtab-button,
+#sidebar-container #tabs-newtab-button {
+  color: var(--claude-text-2) !important;
+}
+
+#sidebar-container #vertical-tabs-newtab-button:hover,
+#sidebar-container #tabs-newtab-button:hover {
+  background-color: var(--claude-hover) !important;
+  color: var(--claude-accent) !important;
+}
+
 #sidebar-box {
   background-color: var(--claude-bg-alt) !important;
   background-image: var(--claude-fiber-image), var(--claude-mottle-image) !important;
