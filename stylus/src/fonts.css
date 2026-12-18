@@ -1,0 +1,99 @@
+/* ==UserStyle==
+@name           Claude · 暖纸 — 全网字体
+@namespace      claude-paper
+@version        1.0.0
+@description    所有网页统一字体：拉丁/英文用 Literata，中文用 LXGW WenKai，代码与等宽区域用 Maple Mono NF CN。
+@author         akagisan
+@preprocessor   default
+==/UserStyle== */
+
+@-moz-document regexp("^(https?|file)://.*$") {
+  :root {
+    --claude-font-read: "Literata", "LXGW WenKai", "LXGW WenKai Screen", "Noto Color Emoji", sans-serif;
+    --claude-font-mono: "Maple Mono NF CN", "Noto Color Emoji", monospace;
+  }
+
+  /* 正文：Literata 先匹配拉丁字形；它没有 CJK 字形，中文会落到 LXGW WenKai。
+     :not(#claude-font-never) 只用于提高优先级，压过站点自带的 font-family !important；
+     :where(...) 里的图标、数学公式与代码编辑器排除不参与这次强制替换。 */
+  html body,
+  html body *:not(#claude-font-never):where(:not(
+    [class*="icon" i],
+    [class*="fa-"],
+    [class*=" fa "],
+    [class^="fa "],
+    [class*="glyphicon"],
+    [class*="material-icons"],
+    [class*="material-symbols"],
+    [class*="codicon"],
+    [class*="octicon"],
+    [class*="anticon"],
+    [class*="bi-"],
+    [class*="mdi-"],
+    [class*="el-icon"],
+    .katex,
+    .katex *,
+    .MathJax,
+    .MathJax *,
+    mjx-container,
+    mjx-container *,
+    .CodeMirror,
+    .CodeMirror *,
+    .cm-editor,
+    .cm-editor *,
+    .ace_editor,
+    .ace_editor *,
+    .monaco-editor,
+    .monaco-editor *
+  )) {
+    font-family: var(--claude-font-read) !important;
+  }
+
+  /* 代码、等宽块与代码编辑器统一使用 Maple Mono NF CN。 */
+  html body pre:not(#claude-font-never),
+  html body code:not(#claude-font-never),
+  html body kbd:not(#claude-font-never),
+  html body samp:not(#claude-font-never),
+  html body tt:not(#claude-font-never),
+  html body pre *:not(#claude-font-never),
+  html body code *:not(#claude-font-never),
+  html body kbd *:not(#claude-font-never),
+  html body samp *:not(#claude-font-never),
+  html body tt *:not(#claude-font-never),
+  html body [class~="highlight"]:not(#claude-font-never),
+  html body [class~="highlight"] *:not(#claude-font-never),
+  html body [class~="hljs"]:not(#claude-font-never),
+  html body [class~="hljs"] *:not(#claude-font-never),
+  html body [class~="code"]:not(#claude-font-never),
+  html body [class~="code"] *:not(#claude-font-never),
+  html body [class~="mono"]:not(#claude-font-never),
+  html body [class~="mono"] *:not(#claude-font-never),
+  html body [class~="monospace"]:not(#claude-font-never),
+  html body [class~="monospace"] *:not(#claude-font-never),
+  html body [class~="font-mono"]:not(#claude-font-never),
+  html body [class~="font-mono"] *:not(#claude-font-never),
+  html body [class*="language-"]:not(#claude-font-never),
+  html body [class*="language-"] *:not(#claude-font-never),
+  html body [style*="monospace" i]:not(#claude-font-never),
+  html body [style*="monospace" i] *:not(#claude-font-never),
+  html body [style*="Consolas" i]:not(#claude-font-never),
+  html body [style*="Consolas" i] *:not(#claude-font-never),
+  html body [style*="Menlo" i]:not(#claude-font-never),
+  html body [style*="Menlo" i] *:not(#claude-font-never),
+  html body [style*="Monaco" i]:not(#claude-font-never),
+  html body [style*="Monaco" i] *:not(#claude-font-never),
+  html body [style*="Courier" i]:not(#claude-font-never),
+  html body [style*="Courier" i] *:not(#claude-font-never),
+  html body [style*="Fira Code" i]:not(#claude-font-never),
+  html body [style*="Fira Code" i] *:not(#claude-font-never),
+  html body .CodeMirror:not(#claude-font-never),
+  html body .CodeMirror *:not(#claude-font-never),
+  html body .cm-editor:not(#claude-font-never),
+  html body .cm-editor *:not(#claude-font-never),
+  html body .ace_editor:not(#claude-font-never),
+  html body .ace_editor *:not(#claude-font-never),
+  html body .monaco-editor:not(#claude-font-never),
+  html body .monaco-editor *:not(#claude-font-never) {
+    font-family: var(--claude-font-mono) !important;
+  }
+}

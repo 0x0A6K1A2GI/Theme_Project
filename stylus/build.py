@@ -54,7 +54,9 @@ OUTPUTS = {
     "github.css": "claude-paper-github.user.css",
     "bilibili.css": "claude-paper-bilibili.user.css",
     "google.css": "claude-paper-google.user.css",
+    "fonts.css": "claude-paper-fonts.user.css",
 }
+TOKENLESS = {"fonts.css"}
 BACKUP_NAME = "claude-paper.stylus-backup.json"
 
 
@@ -167,23 +169,28 @@ def build() -> dict[Path, str]:
         src_path = SRC_DIR / src_name
         template = src_path.read_text(encoding="utf-8")
         marker = "/* @@TOKENS@@ */"
-        if template.count(marker) != 1:
-            raise RuntimeError(f"{src_path} must contain exactly one {marker}")
-
-        if src_name == "global.css":
-            tokens = global_tokens()
-        elif src_name == "wikipedia.css":
-            tokens = wikipedia_tokens(2)
-        elif src_name == "github.css":
-            tokens = github_tokens(2)
-        elif src_name == "bilibili.css":
-            tokens = bilibili_tokens(2)
-        elif src_name == "google.css":
-            tokens = indent(global_tokens(), 2)
+        if src_name in TOKENLESS:
+            if marker in template:
+                raise RuntimeError(f"{src_path} should not contain {marker}")
+            rendered = template
         else:
-            raise RuntimeError(f"No token builder configured for {src_name}")
+            if template.count(marker) != 1:
+                raise RuntimeError(f"{src_path} must contain exactly one {marker}")
 
-        rendered = template.replace(marker, tokens.rstrip("\n"))
+            if src_name == "global.css":
+                tokens = global_tokens()
+            elif src_name == "wikipedia.css":
+                tokens = wikipedia_tokens(2)
+            elif src_name == "github.css":
+                tokens = github_tokens(2)
+            elif src_name == "bilibili.css":
+                tokens = bilibili_tokens(2)
+            elif src_name == "google.css":
+                tokens = indent(global_tokens(), 2)
+            else:
+                raise RuntimeError(f"No token builder configured for {src_name}")
+
+            rendered = template.replace(marker, tokens.rstrip("\n"))
         outputs[STYLUS_DIR / out_name] = rendered
 
     outputs[STYLUS_DIR / BACKUP_NAME] = build_backup(

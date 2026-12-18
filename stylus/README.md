@@ -11,7 +11,8 @@
 | `claude-paper-github.user.css` | `github.com` 及子域 | 覆盖 Primer 明暗色板、按钮/控件、Markdown、代码、贡献图 |
 | `claude-paper-bilibili.user.css` | `bilibili.com` 及子域 | 覆盖灰阶/品牌/状态色板与语义变量，适配首页顶栏、搜索框与基础表面 |
 | `claude-paper-google.user.css` | 裸域/`www.google.*` 搜索页 | 覆盖 Google 搜索色板与 Material 3 变量，适配搜索框、结果链接/摘要、标签栏、页脚与弹窗 |
-| `claude-paper.stylus-backup.json` | — | Stylus 备份格式，包含上面 5 份样式，可一键导入/覆盖同名样式 |
+| `claude-paper-fonts.user.css` | 所有 `http(s)` / `file` 页面 | 统一全网字体：英文/拉丁用 Literata，中文用 LXGW WenKai，代码与等宽区域用 Maple Mono NF CN |
+| `claude-paper.stylus-backup.json` | — | Stylus 备份格式，包含上面 6 份样式，可一键导入/覆盖同名样式 |
 | `install.py` | — | 自动更新脚本：直接写入 Firefox 的 Stylus IndexedDB，更新/新增同名主题样式并保留其他样式 |
 
 `src/*.css` 是**不可直接安装的分发模板**（里面的 `/* @@TOKENS@@ */` 占位符需要由 `build.py` 替换）。`build.py` 把 `firefox/userContent.css` 里的 `--claude-*` 变量注入模板并生成上面的 `.user.css` 与备份 JSON。**不要直接改生成的 `.user.css`**，也不要复制 `src/` 里的模板去安装；改 `src/` 或 `../firefox/userContent.css` 后重新生成：
@@ -31,7 +32,7 @@ python3 stylus/install.py
 
 脚本会：
 
-1. 自动运行 `build.py` 重新生成 5 份 `.user.css` 和备份 JSON；
+1. 自动运行 `build.py` 重新生成 6 份 `.user.css` 和备份 JSON；
 2. 自动找到当前 Firefox profile 里的 Stylus `stylish` IndexedDB 数据库；
 3. 用临时 headless Firefox 把样式对象序列化成 Firefox 原生 IndexedDB 记录，再写入真实数据库；
 4. 按样式名替换原有的 `Claude · 暖纸 — *`，新增缺失的（例如首次安装 Google 样式），**保留你在 Stylus 里的其他样式**；
@@ -53,7 +54,7 @@ python3 stylus/install.py
 
 1. 打开 Stylus「管理样式」页面。
 2. 点左侧/顶部的「备份」区域里的「导入」，选择 `claude-paper.stylus-backup.json`。
-3. 导入报告里会列出 5 份新增/更新；如果之前装过同名样式，会直接覆盖修正。
+3. 导入报告里会列出 6 份新增/更新；如果之前装过同名样式，会直接覆盖修正。
 
 ### 方式二：逐份粘贴生成的 `.user.css`
 
@@ -68,6 +69,7 @@ python3 stylus/install.py
 
 - 全局样式、站点样式默认跟随系统 `prefers-color-scheme`。
 - Google 搜索样式按 `www.google.*` / `google.*` 裸域匹配，不接管 Gmail、Drive、Docs 等子域；若你常用 `mail.google.com` 之类的子域，不会被它影响；明暗跟随系统。
+- 全网字体的匹配顺序是 `Literata → LXGW WenKai → emoji → sans-serif`（拉丁字形由 Literata 提供，中文回退到 LXGW WenKai）；代码/等宽块为 `Maple Mono NF CN`。为不破坏图标，带 `icon` / `fa-` / `material-icons` 等类名的元素以及 KaTeX/MathJax 和代码编辑器不参与强制替换；如需单独关闭或测试，只启用/停用 `claude-paper-fonts.user.css` 即可。
 - Wikipedia 同时识别站内主题类：`skin-theme-clientpref-day` / `night` / `os`（手动切换「外观」也能生效）。
 - GitHub 识别 `data-color-mode="light|dark|auto"`；Bilibili 识别 `html.bili_light` / `html.bili_dark`，没有类时跟随系统。
 - 纸纹强度由 `--claude-grain-opacity` 控制；不想要纸纹时删掉对应样式里的 `html::before` / `html::after` 两块即可。
