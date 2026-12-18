@@ -886,6 +886,27 @@ body::after {
   margin-block: 0.2em 0.8em;
 }
 
+/* Live Preview: source spaces render very narrow, so give nested list levels a fixed indent step */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-2 > .cm-hmd-list-indent {
+  min-width: var(--list-indent-editing);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-3 > .cm-hmd-list-indent {
+  min-width: calc(var(--list-indent-editing) * 2);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-4 > .cm-hmd-list-indent {
+  min-width: calc(var(--list-indent-editing) * 3);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-5 > .cm-hmd-list-indent {
+  min-width: calc(var(--list-indent-editing) * 4);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-6 > .cm-hmd-list-indent {
+  min-width: calc(var(--list-indent-editing) * 5);
+}
+
 .markdown-rendered li {
   margin-block: 0.12em;
 }
