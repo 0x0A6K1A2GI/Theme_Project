@@ -46,6 +46,8 @@ body {
   --line-height-normal: 1.7;
   --p-spacing: 0.85rem;
   --list-spacing: 0.2em;
+  --list-indent: 2.6em;
+  --list-indent-editing: 1.5em;
   --heading-spacing: 1.45em;
 
   --accent-h: 15;
