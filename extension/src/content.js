@@ -1,6 +1,10 @@
 /* Injects matching theme CSS into the page at document_start and reacts to
    settings changes (master/per-theme/site toggles from the popup). */
 (() => {
+  // Never theme extension pages themselves (popup, new tab override, etc.).
+  if (location.protocol === "moz-extension:") {
+    return;
+  }
   const CP = globalThis.ClaudePaper;
   let settings = null;
 

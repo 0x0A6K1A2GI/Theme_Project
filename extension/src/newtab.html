@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen · New Tab</title>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="ambient" aria-hidden="true">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <div class="glow glow-c"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">LUMEN</span>
+      <span class="brand-sub">NEW TAB / 01</span>
+    </div>
+    <div class="top-actions">
+      <span class="date-chip" id="dateChip">FRI · 18 DEC</span>
+      <button class="icon-button" id="themeToggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero">
+      <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span><span id="greeting">GOOD EVENING</span><span class="eyebrow-sep">/</span><span id="sessionLabel">NOCTURNE</span></p>
+
+      <div class="clock-block">
+        <h1 class="clock" aria-label="当前时间">
+          <span id="clockHM">20:08</span><span class="clock-sec" id="clockSec">42</span>
+        </h1>
+        <p class="dateline" id="dateline">FRIDAY · 18 DECEMBER 2026</p>
+      </div>
+
+      <form class="search" id="searchForm" role="search" autocomplete="off">
+        <button class="engine-button" id="engineButton" type="button" title="切换搜索引擎（点击）">
+          <span id="engineMark">G</span>
+        </button>
+        <input id="searchInput" name="q" type="text" placeholder="搜索，或输入网址…" aria-label="搜索或输入网址" spellcheck="false" autocapitalize="off" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <button class="go-button" type="submit" aria-label="开始搜索" title="开始搜索">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+
+      <nav class="links" id="quickLinks" aria-label="常用站点"></nav>
+    </section>
+
+    <aside class="instrument" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="ticks"></div>
+      <div class="orbit orbit-a"><span class="satellite"></span></div>
+      <div class="orbit orbit-b"></div>
+      <div class="disc">
+        <div class="disc-rim"></div>
+        <div class="disc-core"></div>
+        <div class="disc-sheen"></div>
+      </div>
+      <div class="crosshair crosshair-x"></div>
+      <div class="crosshair crosshair-y"></div>
+      <span class="instrument-label label-a" id="labelAz">AZ 274.6°</span>
+      <span class="instrument-label label-b">LUMEN / I</span>
+      <span class="instrument-label label-c" id="labelDec">DEC +23.4°</span>
+      <span class="instrument-label label-d">ORBIT · 72</span>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="quote">
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <span class="quote-body">
+        <span class="quote-text" id="quoteText"></span>
+        <span class="quote-author" id="quoteAuthor"></span>
+      </span>
+    </div>
+    <div class="hints">
+      <span><kbd>/</kbd> 搜索</span>
+      <span><kbd>Esc</kbd> 退出</span>
+      <span class="hint-accent">LUMEN STUDIO</span>
+    </div>
+  </footer>
+
+  <script src="newtab.js"></script>
+</body>
+</html>

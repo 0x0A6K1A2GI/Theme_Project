@@ -13,6 +13,7 @@ Claude · 暖纸网页主题的 Firefox WebExtension 版本：把原先分散在
 | `src/content.js` | `document_start` 注入匹配主题的 `<style>`，监听设置变化实时启用/停用 |
 | `src/background.js` | 安装/启动时初始化设置 |
 | `src/popup.{html,css,js}` | 工具栏弹窗：总开关、各主题开关、当前站点暂停、恢复默认 |
+| `src/newtab.{html,css,js}` | **Lumen** 自定义新标签页 / Firefox 主页：动态星野、天球仪视觉、Literata 大时钟、玻璃搜索框、常用站点、引语与明暗切换 |
 | `src/icons/` | 扩展与工具栏图标 |
 | `build.py` | 生成 `dist/`（含 `generated/themes.js`、主题 CSS、manifest、XPI 包） |
 | `dist/` | 构建产物（已 gitignore；运行构建后生成） |
@@ -31,13 +32,14 @@ python3 extension/build.py --check   # 校验 dist 是否与源码同步
 
 ## 加载与安装
 
-- **开发/临时使用**：Firefox 打开 `about:debugging#/runtime/this-firefox` →「临时载入附加组件」→ 选择 `extension/dist/manifest.json` 或 XPI。重启 Firefox 后临时扩展会消失，需重新载入。
+- **开发/临时使用**：Firefox 打开 `about:debugging#/runtime/this-firefox` →「临时载入附加组件」→ 选择 `extension/dist/manifest.json` 或 XPI。重启 Firefox 后临时扩展会消失，需重新载入；临时扩展消失期间新标签页和主页会回退/失效，重新载入后恢复。
 - **长期使用**：正式版 Firefox 强制扩展签名，未签名 XPI 不能持久安装（`xpinstall.signatures.required=false` 只在 ESR / Developer Edition / Nightly 生效）。需要通过 AMO 作为 unlisted 扩展签名，或使用可关闭签名校验的 Firefox 版本。`stylus/install.py` 也只能写入 Stylus 存储，不能安装未签名扩展。
 - 若同时保留 Stylus 里的旧样式，请在 Stylus 中停用同名的 `Claude · 暖纸 — *` 样式，避免双份叠加。
 
 ## 功能与设置
 
 - 6 个主题：全局暖纸、Wikipedia、GitHub、Bilibili、Google、全网字体（Literata + LXGW WenKai Medium + Maple Mono NF CN）。
+- 新标签页与主页：`chrome_url_overrides.newtab` 接管新标签页，`chrome_settings_overrides.homepage` 将 Firefox 主页设为同一个 Lumen 页面；支持明暗主题、时钟/日期、常用站点（可加 favicon/字母回退）、多搜索引擎切换、`/` 或 `Ctrl/Cmd+K` 聚焦搜索、引语轮换与动态星野。
 - 弹窗左侧显示各主题类型（颜色/字体）；当前页面匹配的主题带「本页」标记。
 - 开关即时生效（内容脚本监听 `storage.onChanged`，无需刷新页面）；当前站点可单独暂停全部主题；「恢复默认」重置设置。
 - 设置存储：`browser.storage.local` 的 `settings` 对象：
