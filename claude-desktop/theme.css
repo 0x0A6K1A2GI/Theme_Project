@@ -764,12 +764,12 @@ html.cds-root ::-webkit-scrollbar-thumb:hover {
   --claude-quote-bg: rgba(184, 85, 52, 0.08);
   --claude-code-border: rgba(184, 85, 52, 0.16);
   --claude-code-ink: #8E3F24;
-  --claude-table-head: rgba(184, 85, 52, 0.10);
-  --claude-table-head-line: rgba(184, 85, 52, 0.36);
-  --claude-table-border: rgba(184, 85, 52, 0.20);
-  --claude-table-stripe: rgba(184, 85, 52, 0.045);
-  --claude-table-hover: rgba(184, 85, 52, 0.085);
-  --claude-table-frame: rgba(120, 95, 60, 0.22);
+  --claude-table-head-rule: 2px solid rgba(184, 85, 52, 0.55);
+  --claude-table-border: rgba(120, 95, 60, 0.10);
+  --claude-table-hover: rgba(184, 85, 52, 0.055);
+  --claude-table-top-rule: 0px solid transparent;
+  --claude-table-bottom-rule: 0px solid transparent;
+  --claude-table-shadow: 0 1px 2px rgba(74, 52, 30, 0.06), 0 6px 14px -8px rgba(74, 52, 30, 0.22), inset 0 -1px 0 rgba(120, 95, 60, 0.18);
   --claude-rule: linear-gradient(90deg, transparent, rgba(184, 85, 52, 0.38) 18%, rgba(184, 85, 52, 0.38) 82%, transparent);
 }
 
@@ -801,12 +801,12 @@ html.cds-root ::-webkit-scrollbar-thumb:hover {
   --claude-quote-bg: rgba(217, 119, 87, 0.11);
   --claude-code-border: rgba(217, 119, 87, 0.20);
   --claude-code-ink: #E6A48B;
-  --claude-table-head: rgba(217, 119, 87, 0.14);
-  --claude-table-head-line: rgba(217, 119, 87, 0.40);
-  --claude-table-border: rgba(217, 119, 87, 0.24);
-  --claude-table-stripe: rgba(217, 119, 87, 0.05);
-  --claude-table-hover: rgba(217, 119, 87, 0.095);
-  --claude-table-frame: rgba(244, 239, 230, 0.14);
+  --claude-table-head-rule: 2px solid rgba(217, 119, 87, 0.55);
+  --claude-table-border: rgba(244, 239, 230, 0.085);
+  --claude-table-hover: rgba(217, 119, 87, 0.075);
+  --claude-table-top-rule: 1.5px solid rgba(244, 239, 230, 0.26);
+  --claude-table-bottom-rule: 1px solid rgba(244, 239, 230, 0.18);
+  --claude-table-shadow: 0 1px 1px rgba(0, 0, 0, 0.30), 0 3px 9px -4px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
   --claude-rule: linear-gradient(90deg, transparent, rgba(217, 119, 87, 0.40) 18%, rgba(217, 119, 87, 0.40) 82%, transparent);
 }
 
@@ -839,12 +839,12 @@ html.cds-root ::-webkit-scrollbar-thumb:hover {
     --claude-quote-bg: rgba(184, 85, 52, 0.08);
     --claude-code-border: rgba(184, 85, 52, 0.16);
     --claude-code-ink: #8E3F24;
-    --claude-table-head: rgba(184, 85, 52, 0.10);
-    --claude-table-head-line: rgba(184, 85, 52, 0.36);
-    --claude-table-border: rgba(184, 85, 52, 0.20);
-    --claude-table-stripe: rgba(184, 85, 52, 0.045);
-    --claude-table-hover: rgba(184, 85, 52, 0.085);
-    --claude-table-frame: rgba(120, 95, 60, 0.22);
+    --claude-table-head-rule: 2px solid rgba(184, 85, 52, 0.55);
+    --claude-table-border: rgba(120, 95, 60, 0.10);
+    --claude-table-hover: rgba(184, 85, 52, 0.055);
+    --claude-table-top-rule: 0px solid transparent;
+    --claude-table-bottom-rule: 0px solid transparent;
+    --claude-table-shadow: 0 1px 2px rgba(74, 52, 30, 0.06), 0 6px 14px -8px rgba(74, 52, 30, 0.22), inset 0 -1px 0 rgba(120, 95, 60, 0.18);
     --claude-rule: linear-gradient(90deg, transparent, rgba(184, 85, 52, 0.38) 18%, rgba(184, 85, 52, 0.38) 82%, transparent);
   }
 }
@@ -878,12 +878,12 @@ html.cds-root ::-webkit-scrollbar-thumb:hover {
     --claude-quote-bg: rgba(217, 119, 87, 0.11);
     --claude-code-border: rgba(217, 119, 87, 0.20);
     --claude-code-ink: #E6A48B;
-    --claude-table-head: rgba(217, 119, 87, 0.14);
-    --claude-table-head-line: rgba(217, 119, 87, 0.40);
-    --claude-table-border: rgba(217, 119, 87, 0.24);
-    --claude-table-stripe: rgba(217, 119, 87, 0.05);
-    --claude-table-hover: rgba(217, 119, 87, 0.095);
-    --claude-table-frame: rgba(244, 239, 230, 0.14);
+    --claude-table-head-rule: 2px solid rgba(217, 119, 87, 0.55);
+    --claude-table-border: rgba(244, 239, 230, 0.085);
+    --claude-table-hover: rgba(217, 119, 87, 0.075);
+    --claude-table-top-rule: 1.5px solid rgba(244, 239, 230, 0.26);
+    --claude-table-bottom-rule: 1px solid rgba(244, 239, 230, 0.18);
+    --claude-table-shadow: 0 1px 1px rgba(0, 0, 0, 0.30), 0 3px 9px -4px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
     --claude-rule: linear-gradient(90deg, transparent, rgba(217, 119, 87, 0.40) 18%, rgba(217, 119, 87, 0.40) 82%, transparent);
   }
 }
@@ -958,15 +958,17 @@ html.cds-root [data-cds="UserMessage"] .cds-message-bubble {
   box-shadow: inset 2px 0 0 0 var(--claude-accent), var(--claude-edge-light), var(--claude-shadow-s) !important;
 }
 
-/* Assistant markdown tables: warm paper card, tinted header band and hover rows */
+/* Assistant markdown tables: light uses a pure paper slip, dark keeps ledger rules */
 html.cds-root .prose table {
   border-collapse: separate !important;
   border-spacing: 0 !important;
-  border: 1px solid var(--claude-table-frame) !important;
+  border: 0 !important;
+  border-top: var(--claude-table-top-rule) !important;
+  border-bottom: var(--claude-table-bottom-rule) !important;
   border-radius: 10px !important;
   background-color: var(--claude-card) !important;
-  box-shadow: var(--claude-shadow-s) !important;
-  overflow: hidden;
+  box-shadow: var(--claude-table-shadow) !important;
+  overflow: hidden !important;
 }
 
 html.cds-root .prose,
@@ -974,18 +976,14 @@ html.cds-root .prose .prose-scroll {
   --_prose-table-corner: 10px !important;
   --_prose-cell-line: var(--claude-table-border) !important;
   --_prose-row-line: var(--claude-table-border) !important;
-  --_prose-cell-block: 0.55em !important;
-  --_prose-cell-inline: 0.85em !important;
+  --_prose-cell-block: 0.62em !important;
+  --_prose-cell-inline: 0.9em !important;
 }
 
 html.cds-root .prose thead th {
-  background-color: var(--claude-table-head) !important;
+  background-color: transparent !important;
   color: var(--cds-text-secondary) !important;
-  border-block-end: 1px solid var(--claude-table-head-line) !important;
-}
-
-html.cds-root .prose tbody tr:nth-child(even) td {
-  background-color: var(--claude-table-stripe) !important;
+  border-block-end: var(--claude-table-head-rule) !important;
 }
 
 html.cds-root .prose tbody tr:hover td {
