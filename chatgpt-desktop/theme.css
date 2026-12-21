@@ -1,0 +1,622 @@
+/* ==========================================================================
+   Claude · 暖纸 for ChatGPT Desktop (Linux Electron app / Codex shell)
+   Warm paper palette by Claude / Anthropic — Antigravity paper craft.
+
+   Scope: colors, surfaces, paper texture, borders, shadows, accent details and
+   the Literata / LXGW WenKai / Maple Mono font-family stack ONLY. No font-size,
+   font-weight, font-style or letter-spacing declarations.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. Palette helpers & paper assets
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* Shared warm-paper palette (same values as the other Theme_Project themes) */
+  --claude-paper: light-dark(#FAF7F0, #1E1B18);
+  --claude-paper-2: light-dark(#F2EEE4, #181512);
+  --claude-card: light-dark(#FFFCF5, #26221E);
+  --claude-card-2: light-dark(#F6F1E7, #2E2924);
+  --claude-ink: light-dark(#171512, #F4EFE6);
+  --claude-ink-2: light-dark(#45413A, #D7D0C4);
+  --claude-ink-3: light-dark(#69645A, #A69E92);
+  --claude-ink-4: light-dark(#8A8478, #8A8276);
+  --claude-line: light-dark(#E4DED1, #38322B);
+  --claude-line-strong: light-dark(#D3CCBC, #4D453B);
+  --claude-accent: light-dark(#B85534, #D97757);
+  --claude-accent-hover: light-dark(#A64B2A, #E28B6D);
+  --claude-accent-active: light-dark(#8E3F24, #E89B7F);
+  --claude-accent-ink: light-dark(#A64B2A, #E8A184);
+  --claude-accent-ink-hover: light-dark(#B85534, #F2B59C);
+  --claude-on-accent: light-dark(#FFFBF5, #1E1B18);
+  --claude-accent-soft: light-dark(rgba(184, 85, 52, 0.10), rgba(217, 119, 87, 0.14));
+  --claude-accent-softer: light-dark(rgba(184, 85, 52, 0.06), rgba(217, 119, 87, 0.09));
+  --claude-accent-line: light-dark(rgba(184, 85, 52, 0.30), rgba(217, 119, 87, 0.38));
+  --claude-accent-line-strong: light-dark(rgba(184, 85, 52, 0.55), rgba(217, 119, 87, 0.62));
+  --claude-ghost: light-dark(rgba(23, 21, 18, 0.055), rgba(244, 239, 230, 0.08));
+  --claude-ghost-strong: light-dark(rgba(23, 21, 18, 0.11), rgba(244, 239, 230, 0.14));
+  --claude-ghost-accent: light-dark(rgba(184, 85, 52, 0.075), rgba(217, 119, 87, 0.11));
+  --claude-ghost-accent-hover: light-dark(rgba(184, 85, 52, 0.13), rgba(217, 119, 87, 0.18));
+  --claude-selection: light-dark(rgba(184, 85, 52, 0.20), rgba(217, 119, 87, 0.27));
+  --claude-code-bg: light-dark(#F2EEE4, #181512);
+  --claude-code-border: light-dark(rgba(120, 95, 60, 0.14), rgba(244, 239, 230, 0.08));
+  --claude-code-ink: light-dark(#9A4E33, #E6A48B);
+  --claude-quote-bg: light-dark(rgba(184, 85, 52, 0.055), rgba(217, 119, 87, 0.07));
+  --claude-mark: light-dark(rgba(232, 183, 94, 0.40), rgba(217, 184, 108, 0.28));
+  --claude-mark-ink: light-dark(#2A1A08, #F7EBD9);
+  --claude-table-head: light-dark(#F3EFE5, #2F2A25);
+  --claude-table-border: light-dark(#E4DED1, #38322B);
+  --claude-table-stripe: light-dark(rgba(23, 21, 18, 0.022), rgba(244, 239, 230, 0.025));
+  --claude-table-hover: light-dark(rgba(23, 21, 18, 0.042), rgba(244, 239, 230, 0.055));
+  --claude-scroll-thumb: light-dark(rgba(120, 95, 60, 0.24), rgba(244, 239, 230, 0.16));
+  --claude-scroll-thumb-hover: light-dark(rgba(184, 85, 52, 0.72), rgba(217, 119, 87, 0.72));
+  --claude-shadow-tint: light-dark(rgba(74, 52, 30, 0.08), rgba(0, 0, 0, 0.28));
+  --claude-edge-light: light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.05));
+  --claude-bubble-frame-start: light-dark(rgba(184, 85, 52, 0.55), rgba(217, 119, 87, 0.62));
+  --claude-bubble-frame-end: light-dark(rgba(184, 85, 52, 0.20), rgba(217, 119, 87, 0.24));
+  --claude-rule: linear-gradient(90deg, transparent, color-mix(in srgb, var(--claude-accent) 40%, transparent) 18%, color-mix(in srgb, var(--claude-accent) 40%, transparent) 82%, transparent);
+
+  --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 251, 238, 0.55), transparent 62%);
+  --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(120, 90, 50, 0.06) 100%);
+  --claude-grain-opacity: 0.14;
+  --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-1.3%200%200%200%200.72'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
+  --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.26%200%200%200%200.14'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+  --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.24%200%200%200%200.13'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] {
+  --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 235, 205, 0.035), transparent 62%);
+  --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
+  --claude-grain-opacity: 0.14;
+  --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.55%200%200%200%20-0.25'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
+  --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.1%200%200%200%20-0.045'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+  --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.09%200%200%200%20-0.04'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 235, 205, 0.035), transparent 62%);
+    --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
+    --claude-grain-opacity: 0.14;
+    --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.55%200%200%200%20-0.25'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
+    --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.1%200%200%200%20-0.045'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+    --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.09%200%200%200%20-0.04'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+  }
+}
+
+/* --------------------------------------------------------------------------
+   0.5 Typography — Literata (Latin) + LXGW WenKai GB (中文) + Maple Mono (code)
+   -------------------------------------------------------------------------- */
+
+:root,
+body {
+  --font-ui-family: "Literata", "LXGW WenKai GB Screen", "LXGW WenKai Screen", "Sarasa Gothic SC", sans-serif !important;
+  --font-sans-default: "Literata", "LXGW WenKai GB Screen", "LXGW WenKai Screen", "Sarasa Gothic SC", sans-serif !important;
+  --font-sans: "Literata", "LXGW WenKai GB Screen", "LXGW WenKai Screen", "Sarasa Gothic SC", sans-serif !important;
+  --default-font-family: "Literata", "LXGW WenKai GB Screen", "LXGW WenKai Screen", "Sarasa Gothic SC", sans-serif !important;
+  --font-serif: "Literata", "LXGW WenKai GB Screen", "LXGW WenKai Screen", Georgia, serif !important;
+  --font-openai-sans: "Literata", "LXGW WenKai GB Screen", "LXGW WenKai Screen", "Sarasa Gothic SC", sans-serif !important;
+  --font-content: "Literata", "LXGW WenKai GB Screen", "LXGW WenKai Screen", "Sarasa Gothic SC", sans-serif !important;
+  --diffs-header-font-family: "Literata", "LXGW WenKai GB Screen", "LXGW WenKai Screen", sans-serif !important;
+  --font-mono-default: "Maple Mono NF CN", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace !important;
+  --default-mono-font-family: "Maple Mono NF CN", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace !important;
+  --font-mono: "Maple Mono NF CN", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace !important;
+  --font-code-family: "Maple Mono NF CN", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace !important;
+  --diffs-font-family: "Maple Mono NF CN", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. Warm palette tokens
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* Warm neutral ramps */
+  --gray-0: light-dark(#FFFCF5, #12100D) !important;
+  --gray-25: light-dark(#FCF9F2, #14110F) !important;
+  --gray-50: light-dark(#F9F5EC, #181512) !important;
+  --gray-75: light-dark(#F6F1E7, #1B1815) !important;
+  --gray-100: light-dark(#F3EEE2, #1E1B18) !important;
+  --gray-150: light-dark(#EDE7DA, #221F1B) !important;
+  --gray-200: light-dark(#E7E0D1, #2C2824) !important;
+  --gray-250: light-dark(#DCD4C4, #2E2924) !important;
+  --gray-300: light-dark(#C2B8A4, #3D3A34) !important;
+  --gray-350: light-dark(#B3A893, #464037) !important;
+  --gray-400: light-dark(#A49883, #524C40) !important;
+  --gray-450: light-dark(#958974, #5F584A) !important;
+  --gray-500: light-dark(#877C68, #6C6454) !important;
+  --gray-550: light-dark(#7A705E, #7A705E) !important;
+  --gray-600: light-dark(#6C6454, #958974) !important;
+  --gray-650: light-dark(#5F584A, #A49883) !important;
+  --gray-700: light-dark(#524C40, #B3A893) !important;
+  --gray-750: light-dark(#464037, #C2B8A4) !important;
+  --gray-800: light-dark(#3D3A34, #D3CCBC) !important;
+  --gray-850: light-dark(#2C2824, #E4DED1) !important;
+  --gray-900: light-dark(#221F1B, #F2EEE4) !important;
+  --gray-925: light-dark(#1E1B18, #F6F1E7) !important;
+  --gray-950: light-dark(#181512, #FAF7F0) !important;
+  --gray-975: light-dark(#14110F, #FCF9F2) !important;
+  --gray-1000: light-dark(#12100D, #FFFCF5) !important;
+
+  --gray-fixed-0: #FFFCF5 !important;
+  --gray-fixed-25: #FCF9F2 !important;
+  --gray-fixed-50: #F9F5EC !important;
+  --gray-fixed-75: #F6F1E7 !important;
+  --gray-fixed-100: #F3EEE2 !important;
+  --gray-fixed-150: #EDE7DA !important;
+  --gray-fixed-200: #E7E0D1 !important;
+  --gray-fixed-250: #DCD4C4 !important;
+  --gray-fixed-300: #C2B8A4 !important;
+  --gray-fixed-350: #B3A893 !important;
+  --gray-fixed-400: #A49883 !important;
+  --gray-fixed-450: #958974 !important;
+  --gray-fixed-500: #877C68 !important;
+  --gray-fixed-550: #7A705E !important;
+  --gray-fixed-600: #6C6454 !important;
+  --gray-fixed-650: #5F584A !important;
+  --gray-fixed-700: #524C40 !important;
+  --gray-fixed-750: #464037 !important;
+  --gray-fixed-800: #3D3A34 !important;
+  --gray-fixed-850: #2C2824 !important;
+  --gray-fixed-900: #221F1B !important;
+  --gray-fixed-925: #1E1B18 !important;
+  --gray-fixed-950: #181512 !important;
+  --gray-fixed-975: #14110F !important;
+  --gray-fixed-1000: #12100D !important;
+
+  --alpha-base: light-dark(#171512, #F4EFE6) !important;
+
+  /* App shell layer */
+  --app-color-background-surface: var(--claude-paper) !important;
+  --app-color-background-surface-under: var(--claude-paper-2) !important;
+  --app-color-background-application-menu: var(--claude-paper-2) !important;
+  --app-color-foreground-application-menu: var(--claude-ink) !important;
+  --app-color-background-shell: var(--claude-paper-2) !important;
+  --app-color-background-recovery: var(--claude-paper) !important;
+  --app-color-background-editor-opaque: var(--claude-card) !important;
+  --app-color-background-control: var(--claude-card) !important;
+  --app-color-background-elevated-primary: light-dark(rgba(255, 252, 245, 0.97), rgba(38, 34, 30, 0.97)) !important;
+  --app-color-background-elevated-primary-opaque: var(--claude-card) !important;
+  --app-color-background-elevated-secondary: light-dark(rgba(255, 252, 245, 0.97), rgba(38, 34, 30, 0.97)) !important;
+  --app-color-background-elevated-secondary-opaque: var(--claude-card) !important;
+  --app-color-background-elevated-tertiary-opaque: var(--claude-card-2) !important;
+  --app-color-background-button-primary: var(--claude-accent) !important;
+  --app-color-background-button-primary-hover: var(--claude-accent-hover) !important;
+  --app-color-background-button-primary-active: var(--claude-accent-active) !important;
+  --app-color-background-button-primary-inactive: color-mix(in oklab, var(--claude-accent) 45%, transparent) !important;
+  --app-color-text-button-primary: var(--claude-on-accent) !important;
+  --app-color-text-button-secondary: var(--claude-ink) !important;
+  --app-color-text-button-tertiary: var(--claude-ink-3) !important;
+  --app-color-background-button-secondary: var(--claude-ghost-accent) !important;
+  --app-color-background-button-secondary-hover: var(--claude-ghost-accent-hover) !important;
+  --app-color-background-button-secondary-active: color-mix(in srgb, var(--claude-accent) 18%, transparent) !important;
+  --app-color-background-button-secondary-inactive: color-mix(in srgb, var(--claude-accent) 4%, transparent) !important;
+  --app-color-background-button-tertiary: transparent !important;
+  --app-color-background-button-tertiary-hover: var(--claude-ghost-accent) !important;
+  --app-color-background-button-tertiary-active: var(--claude-ghost-accent-hover) !important;
+  --app-color-text-foreground: var(--claude-ink) !important;
+  --app-color-text-foreground-secondary: var(--claude-ink-2) !important;
+  --app-color-text-foreground-tertiary: var(--claude-ink-3) !important;
+  --app-color-icon-primary: var(--claude-ink) !important;
+  --app-color-icon-secondary: var(--claude-ink-2) !important;
+  --app-color-icon-tertiary: var(--claude-ink-3) !important;
+  --app-color-icon-accent: var(--claude-accent) !important;
+  --app-color-text-accent: var(--claude-accent-ink) !important;
+  --app-color-border: var(--claude-line) !important;
+  --app-color-border-light: color-mix(in srgb, var(--claude-line) 65%, transparent) !important;
+  --app-color-border-heavy: var(--claude-line-strong) !important;
+  --app-color-border-focus: var(--claude-accent) !important;
+  --app-color-border-application-menu-separator: var(--claude-line) !important;
+  --app-color-background-accent: var(--claude-accent-soft) !important;
+  --app-color-background-accent-hover: color-mix(in srgb, var(--claude-accent) 14%, transparent) !important;
+  --app-color-background-accent-active: color-mix(in srgb, var(--claude-accent) 17%, transparent) !important;
+  --app-color-text-on-accent: var(--claude-on-accent) !important;
+  --app-color-accent-orange: var(--claude-accent) !important;
+
+  /* Surfaces */
+  --color-surface: var(--claude-paper) !important;
+  --color-surface-secondary: var(--claude-paper-2) !important;
+  --color-surface-tertiary: var(--claude-card-2) !important;
+  --color-surface-card: var(--claude-card) !important;
+  --color-surface-elevated: light-dark(rgba(255, 252, 245, 0.97), rgba(38, 34, 30, 0.97)) !important;
+  --color-surface-elevated-secondary: var(--claude-card) !important;
+  --color-surface-recovery: var(--claude-paper) !important;
+  --color-surface-canvas: var(--claude-paper) !important;
+  --color-background-panel: var(--claude-paper-2) !important;
+  --color-background-composer-surface: var(--claude-card) !important;
+  --color-background-composer-action-bar: var(--claude-card-2) !important;
+  --color-background-composer-primary: var(--claude-accent) !important;
+  --color-text-composer-primary: var(--claude-on-accent) !important;
+  --color-background-mode-toggle-track: var(--claude-paper-2) !important;
+  --color-background-mode-toggle-selected: var(--claude-accent-soft) !important;
+  --color-background-segmented-form-selected: var(--claude-card) !important;
+  --color-background-segmented-form-track: var(--claude-paper-2) !important;
+  --color-background-segmented-selected: var(--claude-accent-soft) !important;
+  --color-background-segmented-selected-hover: var(--claude-ghost-accent-hover) !important;
+
+  /* Text */
+  --color-text: var(--claude-ink) !important;
+  --color-text-primary: var(--claude-ink) !important;
+  --color-text-emphasis: var(--claude-ink) !important;
+  --color-text-prose: var(--claude-ink) !important;
+  --color-text-secondary: var(--claude-ink-2) !important;
+  --color-text-tertiary: var(--claude-ink-3) !important;
+  --color-text-disabled: var(--claude-ink-4) !important;
+  --color-text-placeholder: var(--claude-ink-4) !important;
+  --color-text-user-message: var(--claude-ink) !important;
+  --color-text-toolbar-action: var(--claude-ink-3) !important;
+  --color-text-button-outline: var(--claude-ink) !important;
+  --color-text-inverse: var(--claude-card) !important;
+  --color-text-mode-toggle-primary: var(--claude-ink) !important;
+  --color-text-mode-toggle-inactive: var(--claude-ink-2) !important;
+  --color-text-mode-toggle-accent: var(--claude-accent-ink) !important;
+  --color-text-neutral-solid: var(--claude-card) !important;
+  --color-text-primary-solid: var(--claude-card) !important;
+
+  /* Accent family */
+  --color-accent: var(--claude-accent) !important;
+  --color-text-accent: var(--claude-accent-ink) !important;
+  --color-text-accent-hover: var(--claude-accent-ink-hover) !important;
+  --color-text-accent-ghost: var(--claude-accent-ink) !important;
+  --color-text-accent-ghost-hover: var(--claude-accent-ink-hover) !important;
+  --color-text-accent-outline: var(--claude-accent-ink) !important;
+  --color-text-accent-outline-hover: var(--claude-accent-ink-hover) !important;
+  --color-text-accent-soft: var(--claude-accent-ink) !important;
+  --color-text-accent-soft-alt: var(--claude-accent-ink) !important;
+  --color-text-accent-solid: var(--claude-on-accent) !important;
+  --color-text-accent-action: var(--claude-ink) !important;
+  --color-text-on-accent: var(--claude-on-accent) !important;
+  --color-background-accent-solid: var(--claude-accent) !important;
+  --color-background-accent-solid-hover: var(--claude-accent-hover) !important;
+  --color-background-accent-solid-active: var(--claude-accent-active) !important;
+  --color-background-accent-soft-alt: var(--claude-accent-soft) !important;
+  --color-background-accent-soft-alpha: light-dark(rgba(184, 85, 52, 0.10), rgba(217, 119, 87, 0.14)) !important;
+  --color-background-accent-soft-alpha-hover: light-dark(rgba(184, 85, 52, 0.17), rgba(217, 119, 87, 0.20)) !important;
+  --color-background-accent-soft-alpha-active: light-dark(rgba(184, 85, 52, 0.25), rgba(217, 119, 87, 0.27)) !important;
+  --color-background-accent-ghost-hover: light-dark(rgba(184, 85, 52, 0.17), rgba(217, 119, 87, 0.20)) !important;
+  --color-background-accent-ghost-active: light-dark(rgba(184, 85, 52, 0.25), rgba(217, 119, 87, 0.27)) !important;
+  --color-ring-accent: var(--claude-accent) !important;
+  --color-border-accent-outline: var(--claude-accent-line-strong) !important;
+  --color-border-accent-outline-hover: var(--claude-accent) !important;
+  --color-border-accent-soft-alt: var(--claude-accent-line) !important;
+  --color-border-primary-soft-alt: var(--claude-accent-line-strong) !important;
+  --link-primary-text-color: var(--claude-accent-ink) !important;
+  --link-primary-text-color-hover: var(--claude-accent) !important;
+
+  /* Borders */
+  --color-border: var(--claude-line) !important;
+  --color-border-subtle: light-dark(rgba(120, 95, 60, 0.14), rgba(244, 239, 230, 0.07)) !important;
+  --color-border-strong: var(--claude-line-strong) !important;
+  --color-border-primary-outline: var(--claude-line-strong) !important;
+  --color-border-primary-outline-hover: var(--claude-accent-line-strong) !important;
+  --color-border-secondary-outline: var(--claude-line) !important;
+  --color-border-secondary-outline-hover: var(--claude-accent-line-strong) !important;
+  --color-border-button-outline: var(--claude-line) !important;
+  --color-border-overlay: var(--claude-line) !important;
+  --color-border-mode-toggle-selected: var(--claude-line) !important;
+  --color-border-disabled: color-mix(in srgb, var(--claude-ink) 12%, transparent) !important;
+  --color-border-primary-surface: var(--claude-line-strong) !important;
+  --color-border-tooltip: var(--claude-line) !important;
+  --color-border-tooltip-classic: var(--claude-line) !important;
+
+  /* Fills, hovers & selected states */
+  --color-background-primary-solid: var(--claude-accent) !important;
+  --color-background-primary-solid-hover: var(--claude-accent-hover) !important;
+  --color-background-primary-solid-active: var(--claude-accent-active) !important;
+  --color-background-primary-soft: var(--claude-card) !important;
+  --color-background-primary-soft-hover: var(--claude-ghost-accent) !important;
+  --color-background-primary-soft-active: color-mix(in srgb, var(--claude-accent) 14%, transparent) !important;
+  --color-background-primary-soft-alpha: var(--claude-card) !important;
+  --color-background-primary-soft-alpha-hover: var(--claude-ghost-accent) !important;
+  --color-background-primary-soft-alpha-active: color-mix(in srgb, var(--claude-accent) 14%, transparent) !important;
+  --color-background-primary-ghost-hover: var(--claude-ghost-accent) !important;
+  --color-background-primary-ghost-active: var(--claude-ghost-accent-hover) !important;
+  --color-background-primary-outline-hover: var(--claude-ghost-accent) !important;
+  --color-background-primary-outline-active: color-mix(in srgb, var(--claude-accent) 14%, transparent) !important;
+  --color-background-primary-surface: light-dark(rgba(184, 85, 52, 0.05), rgba(217, 119, 87, 0.08)) !important;
+  --color-background-secondary-ghost-hover: var(--claude-ghost-accent) !important;
+  --color-background-secondary-ghost-active: var(--claude-ghost-accent-hover) !important;
+  --color-background-secondary-soft: var(--claude-ghost) !important;
+  --color-background-secondary-soft-hover: var(--claude-ghost-accent) !important;
+  --color-background-secondary-soft-alpha: var(--claude-ghost) !important;
+  --color-background-secondary-soft-alpha-hover: var(--claude-ghost-accent) !important;
+  --color-background-secondary-soft-alpha-active: var(--claude-ghost-accent-hover) !important;
+  --color-background-secondary-solid: var(--claude-ghost) !important;
+  --color-background-secondary-solid-hover: light-dark(rgba(23, 21, 18, 0.10), rgba(244, 239, 230, 0.13)) !important;
+  --color-background-secondary-outline-hover: var(--claude-ghost-accent) !important;
+  --color-background-button-outline-hover: var(--claude-ghost-accent) !important;
+  --color-background-neutral-solid: var(--claude-ink) !important;
+  --color-background-neutral-solid-hover: var(--claude-ink-2) !important;
+  --color-background-neutral-soft-alpha: var(--claude-card) !important;
+  --color-background-user-message: var(--claude-card) !important;
+  --color-background-user-message-compact: var(--claude-card-2) !important;
+  --color-background-other-user-message: var(--claude-accent-soft) !important;
+  --color-background-dot-message: var(--claude-ghost-accent) !important;
+  --color-background-text-selection: var(--claude-selection) !important;
+  --color-background-reaction: light-dark(#F3EEE2, #2C2824) !important;
+  --user-message-background-color: var(--claude-card) !important;
+  --user-message-text-color: var(--claude-ink) !important;
+
+  /* Legacy token aliases */
+  --color-token-foreground: var(--claude-ink) !important;
+  --color-token-text-primary: var(--claude-ink) !important;
+  --color-token-text-secondary: var(--claude-ink-2) !important;
+  --color-token-text-tertiary: var(--claude-ink-3) !important;
+  --color-token-description-foreground: var(--claude-ink-3) !important;
+  --color-token-main-surface-primary: var(--claude-paper) !important;
+  --color-token-side-bar-background: var(--claude-paper-2) !important;
+  --color-token-bg-primary: var(--claude-paper-2) !important;
+  --color-token-bg-secondary: color-mix(in srgb, var(--claude-paper-2) 92%, transparent) !important;
+  --color-token-bg-tertiary: color-mix(in srgb, var(--claude-paper-2) 85%, transparent) !important;
+  --color-token-bg-fog: color-mix(in oklab, var(--claude-ink) 2.5%, transparent) !important;
+  --color-token-border: var(--claude-line) !important;
+  --color-token-border-default: var(--claude-line) !important;
+  --color-token-border-heavy: var(--claude-line-strong) !important;
+  --color-token-border-light: color-mix(in srgb, var(--claude-line) 70%, transparent) !important;
+  --color-token-dropdown-background: var(--claude-card) !important;
+  --color-token-dropdown-foreground: var(--claude-ink) !important;
+  --color-token-scrollbar-slider-background: var(--claude-scroll-thumb) !important;
+  --color-token-scrollbar-slider-hover-background: color-mix(in srgb, var(--claude-accent) 55%, transparent) !important;
+  --color-token-scrollbar-slider-active-background: color-mix(in srgb, var(--claude-accent) 75%, transparent) !important;
+  --scrollbar-color: var(--claude-scroll-thumb) !important;
+  --color-token-list-hover-background: var(--claude-ghost-accent) !important;
+  --color-token-interactive-bg-secondary-hover: var(--claude-ghost-accent) !important;
+  --color-token-interactive-bg-secondary-selected: var(--claude-accent-soft) !important;
+  --color-token-focus-border: var(--claude-accent) !important;
+  --color-token-input-border: var(--claude-line-strong) !important;
+  --color-token-text-link-foreground: var(--claude-accent-ink) !important;
+  --color-token-editor-find-match-background: var(--claude-accent-soft) !important;
+  --color-token-diff-surface: color-mix(in srgb, var(--claude-paper) 94%, var(--claude-ink)) !important;
+  --color-token-on-accent: var(--claude-on-accent) !important;
+  --color-token-text-code-block-background: var(--claude-code-bg) !important;
+
+  /* App shell, codex palette & floating layers */
+  --app-shell-sidebar-divider: var(--claude-line) !important;
+  --app-shell-sidebar-docked-background: color-mix(in srgb, var(--claude-paper-2) 88%, transparent) !important;
+  --app-shell-sidebar-popover-background: var(--claude-card) !important;
+  --app-shell-sidebar-popover-border: var(--claude-line) !important;
+  --codex-base-accent: var(--claude-accent) !important;
+  --codex-base-ink: var(--claude-ink) !important;
+  --codex-base-surface: var(--claude-paper) !important;
+  --codex-theme-accent-color: var(--claude-accent) !important;
+  --codex-theme-accent-icon: var(--claude-accent) !important;
+  --codex-theme-accent-text: var(--claude-accent-ink) !important;
+  --codex-theme-accent-background-subtle: var(--claude-accent-soft) !important;
+  --codex-theme-accent-background-hover: var(--claude-ghost-accent-hover) !important;
+  --codex-theme-accent-background-pressed: color-mix(in srgb, var(--claude-accent) 20%, transparent) !important;
+  --color-codex-application-menu: var(--claude-paper-2) !important;
+  --color-codex-application-menu-selection: var(--claude-card) !important;
+  --color-codex-description: var(--claude-ink-3) !important;
+  --color-codex-icon: var(--claude-ink) !important;
+  --color-codex-icon-active: var(--claude-accent-ink) !important;
+  --color-codex-drop-overlay: var(--claude-accent-soft) !important;
+  --color-codex-drop-prompt: var(--claude-accent-soft) !important;
+  --color-codex-editor-cursor: var(--claude-accent) !important;
+  --color-codex-editor-line-highlight: light-dark(rgba(184, 85, 52, 0.05), rgba(217, 119, 87, 0.08)) !important;
+  --color-codex-editor-inline-code-background: var(--claude-code-bg) !important;
+  --color-codex-editor-inline-code-foreground: var(--claude-code-ink) !important;
+  --color-codex-terminal-background: var(--claude-code-bg) !important;
+  --color-codex-terminal-foreground: var(--claude-ink) !important;
+  --color-codex-radio-inactive: var(--claude-line-strong) !important;
+  --chat-background-color: var(--claude-paper) !important;
+  --composer-background-color: light-dark(rgba(255, 252, 245, 0.96), rgba(38, 34, 30, 0.96)) !important;
+  --menu-background-color: light-dark(rgba(255, 252, 245, 0.97), rgba(38, 34, 30, 0.97)) !important;
+  --menu-item-background-color: var(--claude-ghost-accent) !important;
+  --menu-separator-background-color: var(--claude-line) !important;
+  --tooltip-background-color: light-dark(#2D2419, #F4EFE6) !important;
+  --tooltip-text-color: light-dark(#FFFBF5, #1E1B18) !important;
+  --color-text-tooltip: light-dark(#FFFBF5, #1E1B18) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Window shell & paper texture layers
+   -------------------------------------------------------------------------- */
+
+[data-app-shell-frame] {
+  background-color: var(--claude-paper-2) !important;
+  background-image: var(--claude-paper-glow) !important;
+  background-repeat: no-repeat !important;
+}
+
+main {
+  background-image: var(--claude-paper-glow) !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Pure-alpha paper overlays (no mix-blend-mode → zero backdrop compositor shift) */
+body::before {
+  content: '' !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99998 !important;
+  pointer-events: none !important;
+  contain: strict !important;
+  background-image: var(--claude-fiber-image), var(--claude-mottle-image), var(--claude-vignette) !important;
+  background-size: 320px 320px, 600px 600px, cover !important;
+  background-repeat: repeat, repeat, no-repeat !important;
+}
+
+body::after {
+  content: '' !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  pointer-events: none !important;
+  contain: strict !important;
+  background-image: var(--claude-grain-image) !important;
+  background-size: 220px 220px !important;
+  opacity: var(--claude-grain-opacity, 0.14) !important;
+}
+
+::selection {
+  background: var(--claude-selection) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Sidebar — warm paper list with terracotta active row
+   -------------------------------------------------------------------------- */
+
+[data-sidebar-archive-thread-id][data-app-action-sidebar-thread-active="true"] {
+  background-color: var(--claude-card) !important;
+  box-shadow: inset 2px 0 0 0 var(--claude-accent), inset 0 0 0 1px var(--claude-accent-line), 0 1px 2px var(--claude-shadow-tint) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Messages & assistant markdown
+   -------------------------------------------------------------------------- */
+
+[data-user-message-bubble] {
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(var(--claude-card), var(--claude-card)) padding-box,
+    linear-gradient(90deg, var(--claude-bubble-frame-start), var(--claude-bubble-frame-end)) border-box !important;
+  box-shadow: inset 2px 0 0 0 var(--claude-accent), inset 0 1px 0 var(--claude-edge-light), 0 1px 2px var(--claude-shadow-tint) !important;
+}
+
+:is([data-markdown-text-style], [data-markdown-text-tone]) a {
+  color: var(--claude-accent-ink) !important;
+  text-decoration-color: var(--claude-accent-line-strong) !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 2px !important;
+}
+
+:is([data-markdown-text-style], [data-markdown-text-tone]) a:hover {
+  color: var(--claude-accent) !important;
+  text-decoration-color: currentColor !important;
+}
+
+:is([data-markdown-text-style], [data-markdown-text-tone]) h1,
+:is([data-markdown-text-style], [data-markdown-text-tone]) h2 {
+  border-bottom: 1px solid var(--claude-accent-line) !important;
+  padding-bottom: 0.22em;
+}
+
+:is([data-markdown-text-style], [data-markdown-text-tone]) strong,
+:is([data-markdown-text-style], [data-markdown-text-tone]) b {
+  color: var(--claude-ink);
+}
+
+:is([data-markdown-text-style], [data-markdown-text-tone]) blockquote {
+  border-left: 3px solid var(--claude-accent) !important;
+  background: var(--claude-quote-bg) !important;
+  color: var(--claude-ink-2) !important;
+  padding: 0.55em 0.95em !important;
+  border-radius: 0 8px 8px 0 !important;
+  margin-inline: 0 !important;
+}
+
+:is([data-markdown-text-style], [data-markdown-text-tone]) li::marker {
+  color: var(--claude-accent) !important;
+}
+
+:is([data-markdown-text-style], [data-markdown-text-tone]) hr {
+  border: none !important;
+  height: 1px !important;
+  background: var(--claude-rule) !important;
+}
+
+:is([data-markdown-text-style], [data-markdown-text-tone]) kbd {
+  background-color: var(--claude-card) !important;
+  color: var(--claude-ink-2) !important;
+  border: 1px solid var(--claude-line-strong) !important;
+  border-radius: 5px !important;
+  padding: 0.06em 0.42em 0.1em !important;
+  box-shadow: inset 0 -1px 0 var(--claude-line-strong), inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 1px var(--claude-shadow-tint) !important;
+}
+
+/* Inline code: Antigravity paper chip with terracotta ink */
+[data-markdown-copy="inline-code"] {
+  background-color: var(--claude-code-bg) !important;
+  color: var(--claude-code-ink) !important;
+  border-radius: 5px !important;
+  box-shadow: inset 0 0 0 1px var(--claude-code-border) !important;
+}
+
+/* Fenced code blocks */
+:is([data-markdown-text-style], [data-markdown-text-tone]) pre {
+  background-color: var(--claude-code-bg) !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 0 0 1px var(--claude-code-border), 0 1px 2px var(--claude-shadow-tint) !important;
+}
+
+/* Tables */
+:is([data-markdown-text-style], [data-markdown-text-tone]) table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 1px solid var(--claude-line) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  box-shadow: 0 1px 2px var(--claude-shadow-tint) !important;
+}
+
+:is([data-markdown-text-style], [data-markdown-text-tone]) th {
+  background-color: var(--claude-table-head) !important;
+  color: var(--claude-ink-2) !important;
+  border-bottom-color: var(--claude-accent-line) !important;
+}
+
+:is([data-markdown-text-style], [data-markdown-text-tone]) th,
+:is([data-markdown-text-style], [data-markdown-text-tone]) td {
+  border-color: var(--claude-table-border) !important;
+}
+
+:is([data-markdown-text-style], [data-markdown-text-tone]) tbody tr:nth-child(even) td {
+  background-color: var(--claude-table-stripe) !important;
+}
+
+:is([data-markdown-text-style], [data-markdown-text-tone]) tbody tr:hover td {
+  background-color: var(--claude-table-hover) !important;
+}
+
+:is([data-markdown-text-style], [data-markdown-text-tone]) mark {
+  background: var(--claude-mark) !important;
+  color: var(--claude-mark-ink) !important;
+  border-radius: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Composer
+   -------------------------------------------------------------------------- */
+
+[class*="ComposerSurface-"] {
+  background-color: var(--claude-card) !important;
+  box-shadow: inset 0 0 0 1px var(--claude-line-strong), inset 0 1px 0 var(--claude-edge-light), 0 1px 2px var(--claude-shadow-tint), 0 18px 44px -22px var(--claude-shadow-tint) !important;
+}
+
+[class*="ComposerSurface-"]:focus-within {
+  box-shadow: inset 0 0 0 1px var(--claude-accent-line), 0 0 0 3px var(--claude-accent-softer), 0 18px 44px -22px var(--claude-shadow-tint) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Scrollbars — quiet umber thumb, terracotta when grabbed
+   -------------------------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--claude-scroll-thumb) !important;
+  border: 2px solid transparent !important;
+  background-clip: content-box !important;
+  border-radius: 999px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--claude-scroll-thumb-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Print
+   -------------------------------------------------------------------------- */
+
+@media print {
+  body::before,
+  body::after {
+    display: none !important;
+  }
+}
