@@ -1,6 +1,6 @@
 # Theme_Project
 
-Claude / Anthropic 暖纸风格主题的统一仓库（Obsidian / T3 Code / Firefox / Antigravity / Stylus legacy）。
+Claude / Anthropic 暖纸风格主题的统一仓库（Obsidian / T3 Code / Firefox / Antigravity / Claude Desktop / Stylus legacy）。
 
 ## 目录结构
 
@@ -10,6 +10,7 @@ Claude / Anthropic 暖纸风格主题的统一仓库（Obsidian / T3 Code / Fire
 | `t3code/` | T3 Code 主题 JSON（`claude.json` 为 Claude · 暖纸；`ink-jade.json` 为墨玉）。暖纸的自定义 CSS 源码在 `src/claude.css`，用 `./build.py` 原地写回 JSON | `~/.t3/userdata/themes/*.json` 与仓库文件为**硬链接**（T3 扫描目录不识别符号链接） |
 | `firefox/` | Firefox 主题（`userChrome.css` 浏览器界面；`userContent.css` 阅读模式） | 当前 Firefox profile 的 `chrome/` 下两个符号链接 |
 | `antigravity/` | Google Antigravity 桌面端主题（`theme.css` + `install.sh` / `patch_app.py` 注入补丁） | `~/.config/antigravity-claude/theme.css`（由 `install.sh` 同步）；`~/.local/bin/antigravity` 启动器执行 `~/.local/opt/antigravity-claude/Antigravity` 修补副本 |
+| `claude-desktop/` | Claude Desktop 桌面端主题（`theme.css` + `install.sh` / `patch_app.py` 注入补丁） | `~/.config/claude-desktop-claude/theme.css`；`~/.local/bin/claude-desktop` 启动器指向修补副本 `~/.local/opt/claude-desktop-claude/claude-desktop` |
 | `stylus/` | Stylus 兼容导出（legacy）：从独立仓库 `../claude-paper-webthemes` 的主题源生成 `.user.css` 与备份 JSON，`install.py` 可自动写入 Stylus | `python3 stylus/install.py`（需退出 Firefox）；手动后备：在 Stylus「管理 → 备份 → 导入」选择 `stylus/claude-paper.stylus-backup.json` |
 
 ## 共享设计语言
@@ -40,6 +41,7 @@ Claude / Anthropic 暖纸风格主题的统一仓库（Obsidian / T3 Code / Fire
 
 - 所有主题均不覆盖字体 / 字号；仅修改配色、纹理、边框与部件细节。
 - Antigravity 的修补副本在 `/opt` 之外：pacman 更新 Antigravity 后重新执行 `antigravity/install.sh` 即可重建；单独修改 `antigravity/theme.css` 后重跑脚本只同步 CSS。详见 `antigravity/README.md`。
+- Claude Desktop 同理：`claude-desktop/install.sh` 把系统包 `/usr/lib/claude-desktop` 复制到 `~/.local/opt/claude-desktop-claude/claude-desktop` 并修补其中 `app.asar`，系统包更新后重跑即可；单独修改 `claude-desktop/theme.css` 后重跑只同步 CSS。详见 `claude-desktop/README.md`。
 - T3 Code 暖纸主题的 CSS 请改 `t3code/src/claude.css`，再执行 `t3code/build.py`（原地写入，保留硬链接）。
 - T3 Code 如果通过 `t3_theme_set` 重新发布主题，可能会把主题文件替换成普通文件从而断开硬链接（`git merge` / `checkout` 改写文件时同理）；重新执行 `ln -f Project/Original/Theme_Project/t3code/<name>.json ~/.t3/userdata/themes/<name>.json` 即可恢复。
 - Firefox 的 `user.js` 里已启用 `toolkit.legacyUserProfileCustomizations.stylesheets`，改完需完全退出并重启 Firefox。
