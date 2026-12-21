@@ -113,10 +113,19 @@
   --cds-gray-890: #14110F !important;
   --cds-gray-900: #12100D !important;
 
+  /* Residual app tokens aligned with the shared Claude palette */
+  --cds-chat-composer-link: var(--claude-link) !important;
+  --cds-chat-composer-link-hover: var(--claude-link-hover) !important;
+  --cds-focus-halo-steps: 0 0 0 3px var(--claude-focus-halo) !important;
+  --cds-focus-halo-steps-danger: 0 0 0 3px var(--claude-focus-halo-danger) !important;
+  --cds-backdrop: var(--claude-backdrop) !important;
+  --cds-shadow-popover: var(--claude-popover-shadow) !important;
+  --cds-sheet-shadow: var(--claude-sheet-shadow) !important;
+
   /* Warm paper texture assets (pure-alpha, no mix-blend-mode) */
   --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-1.3%200%200%200%200.72'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
-  --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.26%200%200%200%200.14'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
-  --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.24%200%200%200%200.13'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+  --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.208%200%200%200%200.112'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+  --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.34%200%200%200%200%200.25%200%200%200%200%200.15%20-0.204%200%200%200%200.1105'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
 }
 
 /* --------------------------------------------------------------------------
@@ -217,6 +226,11 @@
   --claude-shadow-s: 0 1px 2px rgba(74, 52, 30, 0.06);
   --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 251, 238, 0.55), transparent 62%);
   --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(120, 90, 50, 0.06) 100%);
+  --claude-focus-halo: rgba(184, 85, 52, 0.16);
+  --claude-focus-halo-danger: rgba(176, 76, 52, 0.16);
+  --claude-backdrop: rgba(23, 21, 18, 0.42);
+  --claude-popover-shadow: 0 8px 24px rgba(74, 52, 30, 0.14), 0 2px 6px rgba(74, 52, 30, 0.08);
+  --claude-sheet-shadow: 0 12px 36px rgba(74, 52, 30, 0.16), 0 2px 8px rgba(74, 52, 30, 0.08);
   --claude-grain-opacity: 0.14;
 }
 
@@ -325,11 +339,16 @@
   --claude-shadow-s: 0 1px 2px rgba(0, 0, 0, 0.28);
   --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 235, 205, 0.035), transparent 62%);
   --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
+  --claude-focus-halo: rgba(217, 119, 87, 0.22);
+  --claude-focus-halo-danger: rgba(224, 135, 112, 0.22);
+  --claude-backdrop: rgba(0, 0, 0, 0.58);
+  --claude-popover-shadow: 0 8px 24px rgba(0, 0, 0, 0.50), 0 2px 6px rgba(0, 0, 0, 0.30);
+  --claude-sheet-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
   --claude-grain-opacity: 0.14;
 
   --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.55%200%200%200%20-0.25'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
-  --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.1%200%200%200%20-0.045'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
-  --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.09%200%200%200%20-0.04'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+  --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.08%200%200%200%20-0.036'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+  --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.0765%200%200%200%20-0.034'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
 }
 
 /* System mode follows Chromium's prefers-color-scheme */
@@ -424,6 +443,11 @@
     --claude-shadow-s: 0 1px 2px rgba(74, 52, 30, 0.06);
     --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 251, 238, 0.55), transparent 62%);
     --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(120, 90, 50, 0.06) 100%);
+    --claude-focus-halo: rgba(184, 85, 52, 0.16);
+    --claude-focus-halo-danger: rgba(176, 76, 52, 0.16);
+    --claude-backdrop: rgba(23, 21, 18, 0.42);
+    --claude-popover-shadow: 0 8px 24px rgba(74, 52, 30, 0.14), 0 2px 6px rgba(74, 52, 30, 0.08);
+    --claude-sheet-shadow: 0 12px 36px rgba(74, 52, 30, 0.16), 0 2px 8px rgba(74, 52, 30, 0.08);
     --claude-grain-opacity: 0.14;
   }
 }
@@ -525,10 +549,15 @@
     --claude-shadow-s: 0 1px 2px rgba(0, 0, 0, 0.28);
     --claude-paper-glow: radial-gradient(120% 90% at 18% 0%, rgba(255, 235, 205, 0.035), transparent 62%);
     --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
+    --claude-focus-halo: rgba(217, 119, 87, 0.22);
+    --claude-focus-halo-danger: rgba(224, 135, 112, 0.22);
+    --claude-backdrop: rgba(0, 0, 0, 0.58);
+    --claude-popover-shadow: 0 8px 24px rgba(0, 0, 0, 0.50), 0 2px 6px rgba(0, 0, 0, 0.30);
+    --claude-sheet-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
     --claude-grain-opacity: 0.14;
     --claude-grain-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.55%200%200%200%20-0.25'/%3E%3C/filter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23g)'/%3E%3C/svg%3E");
-    --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.1%200%200%200%20-0.045'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
-    --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.09%200%200%200%20-0.04'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
+    --claude-fiber-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'320'%20height%3D'320'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.014%200.6'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.08%200%200%200%20-0.036'/%3E%3C/filter%3E%3Crect%20width%3D'320'%20height%3D'320'%20filter%3D'url(%23f)'/%3E%3C/svg%3E");
+    --claude-mottle-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'm'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006'%20numOctaves%3D'4'%20seed%3D'19'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.96%200%200%200%200%200.92%200%200%200%200%200.84%200.0765%200%200%200%20-0.034'/%3E%3C/filter%3E%3Crect%20width%3D'600'%20height%3D'600'%20filter%3D'url(%23m)'/%3E%3C/svg%3E");
   }
 }
 
@@ -657,6 +686,12 @@ html.cds-root .cds-user-message-body pre {
   box-shadow: inset 0 0 0 1px var(--claude-code-border), var(--claude-shadow-s) !important;
 }
 
+html.cds-root .prose pre code,
+html.cds-root .cds-user-message-body pre code {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
 html.cds-root mark {
   background: var(--claude-mark) !important;
   color: var(--claude-mark-ink) !important;
@@ -706,23 +741,25 @@ html.cds-root ::-webkit-scrollbar-thumb:hover {
   --cds-composer-ring: rgba(184, 85, 52, 0.45) !important;
   --cds-fill-field-ring: rgba(184, 85, 52, 0.20) !important;
   --cds-fill-field-hover-ring: rgba(184, 85, 52, 0.30) !important;
-  --cds-segmented-control-track: rgba(184, 85, 52, 0.14) !important;
-  --cds-segmented-control-thumb: #B85534 !important;
+  --cds-segmented-control-track: rgba(184, 85, 52, 0.10) !important;
+  --cds-segmented-control-thumb: #FFFCF5 !important;
 
   --claude-accent-ink: #A64B2A;
   --claude-accent-soft: rgba(184, 85, 52, 0.10);
   --claude-accent-line: rgba(184, 85, 52, 0.30);
   --claude-card: #FFFCF5;
-  --claude-bubble-frame-start: rgba(184, 85, 52, 0.55);
-  --claude-bubble-frame-end: rgba(184, 85, 52, 0.20);
+  --claude-bubble-frame-start: rgba(184, 85, 52, 0.48);
+  --claude-bubble-frame-end: rgba(184, 85, 52, 0.16);
   --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.62);
   --claude-quote-bg: rgba(184, 85, 52, 0.08);
   --claude-code-border: rgba(184, 85, 52, 0.16);
   --claude-code-ink: #8E3F24;
-  --claude-table-head: rgba(184, 85, 52, 0.075);
+  --claude-table-head: rgba(184, 85, 52, 0.10);
+  --claude-table-head-line: rgba(184, 85, 52, 0.36);
   --claude-table-border: rgba(184, 85, 52, 0.20);
-  --claude-table-stripe: rgba(184, 85, 52, 0.028);
-  --claude-table-hover: rgba(184, 85, 52, 0.06);
+  --claude-table-stripe: rgba(184, 85, 52, 0.045);
+  --claude-table-hover: rgba(184, 85, 52, 0.085);
+  --claude-table-frame: rgba(120, 95, 60, 0.22);
   --claude-rule: linear-gradient(90deg, transparent, rgba(184, 85, 52, 0.38) 18%, rgba(184, 85, 52, 0.38) 82%, transparent);
 }
 
@@ -741,23 +778,25 @@ html.cds-root ::-webkit-scrollbar-thumb:hover {
   --cds-composer-ring: rgba(217, 119, 87, 0.55) !important;
   --cds-fill-field-ring: rgba(217, 119, 87, 0.26) !important;
   --cds-fill-field-hover-ring: rgba(217, 119, 87, 0.36) !important;
-  --cds-segmented-control-track: rgba(217, 119, 87, 0.20) !important;
-  --cds-segmented-control-thumb: #D97757 !important;
+  --cds-segmented-control-track: rgba(217, 119, 87, 0.14) !important;
+  --cds-segmented-control-thumb: #2E2924 !important;
 
   --claude-accent-ink: #E8A184;
   --claude-accent-soft: rgba(217, 119, 87, 0.14);
   --claude-accent-line: rgba(217, 119, 87, 0.38);
   --claude-card: #26221E;
-  --claude-bubble-frame-start: rgba(217, 119, 87, 0.62);
-  --claude-bubble-frame-end: rgba(217, 119, 87, 0.24);
+  --claude-bubble-frame-start: rgba(217, 119, 87, 0.55);
+  --claude-bubble-frame-end: rgba(217, 119, 87, 0.20);
   --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   --claude-quote-bg: rgba(217, 119, 87, 0.11);
   --claude-code-border: rgba(217, 119, 87, 0.20);
   --claude-code-ink: #E6A48B;
-  --claude-table-head: rgba(217, 119, 87, 0.10);
+  --claude-table-head: rgba(217, 119, 87, 0.14);
+  --claude-table-head-line: rgba(217, 119, 87, 0.40);
   --claude-table-border: rgba(217, 119, 87, 0.24);
-  --claude-table-stripe: rgba(217, 119, 87, 0.035);
-  --claude-table-hover: rgba(217, 119, 87, 0.075);
+  --claude-table-stripe: rgba(217, 119, 87, 0.05);
+  --claude-table-hover: rgba(217, 119, 87, 0.095);
+  --claude-table-frame: rgba(244, 239, 230, 0.14);
   --claude-rule: linear-gradient(90deg, transparent, rgba(217, 119, 87, 0.40) 18%, rgba(217, 119, 87, 0.40) 82%, transparent);
 }
 
@@ -777,23 +816,25 @@ html.cds-root ::-webkit-scrollbar-thumb:hover {
     --cds-composer-ring: rgba(184, 85, 52, 0.45) !important;
     --cds-fill-field-ring: rgba(184, 85, 52, 0.20) !important;
     --cds-fill-field-hover-ring: rgba(184, 85, 52, 0.30) !important;
-    --cds-segmented-control-track: rgba(184, 85, 52, 0.14) !important;
-    --cds-segmented-control-thumb: #B85534 !important;
+    --cds-segmented-control-track: rgba(184, 85, 52, 0.10) !important;
+    --cds-segmented-control-thumb: #FFFCF5 !important;
 
     --claude-accent-ink: #A64B2A;
     --claude-accent-soft: rgba(184, 85, 52, 0.10);
     --claude-accent-line: rgba(184, 85, 52, 0.30);
     --claude-card: #FFFCF5;
-    --claude-bubble-frame-start: rgba(184, 85, 52, 0.55);
-    --claude-bubble-frame-end: rgba(184, 85, 52, 0.20);
+    --claude-bubble-frame-start: rgba(184, 85, 52, 0.48);
+    --claude-bubble-frame-end: rgba(184, 85, 52, 0.16);
     --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.62);
     --claude-quote-bg: rgba(184, 85, 52, 0.08);
     --claude-code-border: rgba(184, 85, 52, 0.16);
     --claude-code-ink: #8E3F24;
-    --claude-table-head: rgba(184, 85, 52, 0.075);
+    --claude-table-head: rgba(184, 85, 52, 0.10);
+    --claude-table-head-line: rgba(184, 85, 52, 0.36);
     --claude-table-border: rgba(184, 85, 52, 0.20);
-    --claude-table-stripe: rgba(184, 85, 52, 0.028);
-    --claude-table-hover: rgba(184, 85, 52, 0.06);
+    --claude-table-stripe: rgba(184, 85, 52, 0.045);
+    --claude-table-hover: rgba(184, 85, 52, 0.085);
+    --claude-table-frame: rgba(120, 95, 60, 0.22);
     --claude-rule: linear-gradient(90deg, transparent, rgba(184, 85, 52, 0.38) 18%, rgba(184, 85, 52, 0.38) 82%, transparent);
   }
 }
@@ -814,39 +855,54 @@ html.cds-root ::-webkit-scrollbar-thumb:hover {
     --cds-composer-ring: rgba(217, 119, 87, 0.55) !important;
     --cds-fill-field-ring: rgba(217, 119, 87, 0.26) !important;
     --cds-fill-field-hover-ring: rgba(217, 119, 87, 0.36) !important;
-    --cds-segmented-control-track: rgba(217, 119, 87, 0.20) !important;
-    --cds-segmented-control-thumb: #D97757 !important;
+    --cds-segmented-control-track: rgba(217, 119, 87, 0.14) !important;
+    --cds-segmented-control-thumb: #2E2924 !important;
 
     --claude-accent-ink: #E8A184;
     --claude-accent-soft: rgba(217, 119, 87, 0.14);
     --claude-accent-line: rgba(217, 119, 87, 0.38);
     --claude-card: #26221E;
-    --claude-bubble-frame-start: rgba(217, 119, 87, 0.62);
-    --claude-bubble-frame-end: rgba(217, 119, 87, 0.24);
+    --claude-bubble-frame-start: rgba(217, 119, 87, 0.55);
+    --claude-bubble-frame-end: rgba(217, 119, 87, 0.20);
     --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     --claude-quote-bg: rgba(217, 119, 87, 0.11);
     --claude-code-border: rgba(217, 119, 87, 0.20);
     --claude-code-ink: #E6A48B;
-    --claude-table-head: rgba(217, 119, 87, 0.10);
+    --claude-table-head: rgba(217, 119, 87, 0.14);
+    --claude-table-head-line: rgba(217, 119, 87, 0.40);
     --claude-table-border: rgba(217, 119, 87, 0.24);
-    --claude-table-stripe: rgba(217, 119, 87, 0.035);
-    --claude-table-hover: rgba(217, 119, 87, 0.075);
+    --claude-table-stripe: rgba(217, 119, 87, 0.05);
+    --claude-table-hover: rgba(217, 119, 87, 0.095);
+    --claude-table-frame: rgba(244, 239, 230, 0.14);
     --claude-rule: linear-gradient(90deg, transparent, rgba(217, 119, 87, 0.40) 18%, rgba(217, 119, 87, 0.40) 82%, transparent);
   }
 }
 
-/* Sidebar: terracotta navigation icons, group labels and a railed selected row */
+/* Sidebar: muted navigation icons, terracotta New action and a paper seam */
+html.cds-root .dframe-sidebar {
+  box-shadow: inset -1px 0 0 var(--claude-line) !important;
+}
+
 html.cds-root .dframe-sidebar [data-row-nav] .df-leading-slot {
+  color: var(--cds-text-muted) !important;
+}
+
+html.cds-root .dframe-sidebar [data-row-nav]:hover .df-leading-slot,
+html.cds-root .dframe-sidebar .sb-row:hover [data-row-nav] .df-leading-slot,
+html.cds-root .dframe-sidebar [data-row-nav]:focus-visible .df-leading-slot {
   color: var(--claude-accent-ink) !important;
 }
 
+html.cds-root .dframe-sidebar [data-new-row] .df-leading-slot,
 html.cds-root .dframe-sidebar .sb-row:has([data-new-row]) .df-leading-slot,
-html.cds-root .dframe-sidebar .sb-row:has([data-new-row]) .cds-fade-words {
+html.cds-root .dframe-sidebar .sb-row:has([data-new-row]) .cds-fade-words,
+html.cds-root .dframe-sidebar .sb-row[data-new-row] .df-leading-slot,
+html.cds-root .dframe-sidebar .sb-row[data-new-row] .cds-fade-words {
   color: var(--claude-accent) !important;
 }
 
 html.cds-root .dframe-sidebar .sb-head {
-  color: var(--claude-accent-ink) !important;
+  color: var(--cds-text-muted) !important;
 }
 
 html.cds-root .dframe-sidebar li.sb-row[data-selected="focused"],
@@ -861,18 +917,19 @@ html.cds-root .df-user-menu-btn:hover .df-user-menu-caret {
 }
 
 html.cds-root .df-user-menu-btn [data-cds="Avatar"] {
-  background-color: var(--claude-accent) !important;
-  color: var(--cds-on-accent) !important;
+  background-color: var(--claude-accent-soft) !important;
+  color: var(--claude-accent-ink) !important;
+  box-shadow: inset 0 0 0 1px var(--claude-accent-line) !important;
 }
 
-/* Top mode switcher: terracotta thumb */
+/* Top mode switcher: raised paper thumb with terracotta ink */
 html.cds-root .cds-segmented .cds-segmented-thumb {
   background-color: var(--cds-segmented-control-thumb) !important;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 1px 2px rgba(74, 52, 30, 0.18) !important;
+  box-shadow: inset 0 0 0 1px var(--claude-accent-line), var(--claude-shadow-s) !important;
 }
 
 html.cds-root .cds-segmented [data-checked] {
-  color: var(--cds-on-accent) !important;
+  color: var(--claude-accent-ink) !important;
 }
 
 /* Window chrome and toolbar icon hover */
@@ -891,22 +948,30 @@ html.cds-root [data-cds="UserMessage"] .cds-message-bubble {
   box-shadow: inset 2px 0 0 0 var(--claude-accent), var(--claude-edge-light), var(--claude-shadow-s) !important;
 }
 
-/* Assistant markdown tables: terracotta hairlines, head, striping and hover */
+/* Assistant markdown tables: warm paper card, tinted header band and hover rows */
 html.cds-root .prose table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 1px solid var(--claude-table-frame) !important;
   border-radius: 10px !important;
+  background-color: var(--claude-card) !important;
+  box-shadow: var(--claude-shadow-s) !important;
   overflow: hidden;
 }
 
 html.cds-root .prose,
 html.cds-root .prose .prose-scroll {
+  --_prose-table-corner: 10px !important;
   --_prose-cell-line: var(--claude-table-border) !important;
   --_prose-row-line: var(--claude-table-border) !important;
+  --_prose-cell-block: 0.55em !important;
+  --_prose-cell-inline: 0.85em !important;
 }
 
 html.cds-root .prose thead th {
   background-color: var(--claude-table-head) !important;
   color: var(--cds-text-secondary) !important;
-  border-block-end-color: var(--claude-accent-line) !important;
+  border-block-end: 1px solid var(--claude-table-head-line) !important;
 }
 
 html.cds-root .prose tbody tr:nth-child(even) td {
@@ -928,6 +993,18 @@ html.cds-root [data-transcript-row] .cds-row-line:hover {
 
 html.cds-root [data-cds="MessageActions"] .cds-btn:hover {
   color: var(--claude-accent-ink) !important;
+}
+
+/* Composer: raised paper card with a terracotta focus ring */
+html.cds-root [data-cds-part="composer-card"] {
+  background-color: var(--claude-card) !important;
+  box-shadow: var(--claude-edge-light), var(--claude-shadow-s) !important;
+}
+
+html.cds-root [data-cds-part="composer-card"]:has([data-cds="ChatComposerEditor"]:focus-within) {
+  outline: 1px solid var(--claude-accent) !important;
+  outline-offset: -1px !important;
+  box-shadow: 0 0 0 3px var(--claude-focus-halo), var(--claude-edge-light) !important;
 }
 
 /* Composer metadata icons */
