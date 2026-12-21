@@ -576,8 +576,9 @@ html.cds-root body:not(#body)::after {
    4. Conversation: assistant markdown
    -------------------------------------------------------------------------- */
 
+html.cds-root .prose h1,
 html.cds-root .prose h2 {
-  border-bottom: 1px solid var(--claude-line) !important;
+  border-bottom: 1px solid var(--claude-accent-line) !important;
   padding-bottom: 0.22em;
 }
 
@@ -639,13 +640,14 @@ html.cds-root .cds-user-message-body kbd {
   box-shadow: var(--claude-kbd-shadow) !important;
 }
 
-/* Inline code: paper chip with hairline outline */
+/* Inline code: plain terracotta ink, no chip background or frame in Claude */
 html.cds-root .prose code:not(pre code),
-html.cds-root .cds-user-message-body code:not(pre code) {
-  background-color: var(--claude-code-bg) !important;
-  color: var(--cds-prose-code-color, var(--claude-code-ink)) !important;
-  border-radius: 5px !important;
-  box-shadow: inset 0 0 0 1px var(--claude-code-border) !important;
+html.cds-root .cds-user-message-body code:not(pre code),
+html.cds-root [data-epitaxy-inline-code]:not(pre code) {
+  background-color: transparent !important;
+  color: var(--claude-code-ink) !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
 html.cds-root .prose pre,
@@ -686,7 +688,261 @@ html.cds-root ::-webkit-scrollbar-thumb:hover {
 }
 
 /* --------------------------------------------------------------------------
-   6. Print
+   6. Accent expansion — terracotta across controls, rows, bubbles & tables
+   -------------------------------------------------------------------------- */
+
+.cds-root[data-mode="light"] {
+  --cds-fill-primary: #B85534 !important;
+  --cds-fill-primary-hover: #A64B2A !important;
+  --cds-on-primary: #FFFBF5 !important;
+  --cds-fill-secondary: rgba(184, 85, 52, 0.075) !important;
+  --cds-fill-secondary-hover: rgba(184, 85, 52, 0.12) !important;
+  --cds-fill-ghost-hover: rgba(184, 85, 52, 0.075) !important;
+  --cds-fill-ghost-hover--mix: rgba(184, 85, 52, 0.075) !important;
+  --cds-fill-button-ghost-hover: rgba(184, 85, 52, 0.085) !important;
+  --cds-fill-ghost-selected: rgba(184, 85, 52, 0.11) !important;
+  --cds-fill-ghost-selected--mix: rgba(184, 85, 52, 0.11) !important;
+  --cds-bg-user-message: #FFFCF5 !important;
+  --cds-composer-ring: rgba(184, 85, 52, 0.45) !important;
+  --cds-fill-field-ring: rgba(184, 85, 52, 0.20) !important;
+  --cds-fill-field-hover-ring: rgba(184, 85, 52, 0.30) !important;
+  --cds-segmented-control-track: rgba(184, 85, 52, 0.14) !important;
+  --cds-segmented-control-thumb: #B85534 !important;
+
+  --claude-accent-ink: #A64B2A;
+  --claude-accent-soft: rgba(184, 85, 52, 0.10);
+  --claude-accent-line: rgba(184, 85, 52, 0.30);
+  --claude-card: #FFFCF5;
+  --claude-bubble-frame-start: rgba(184, 85, 52, 0.55);
+  --claude-bubble-frame-end: rgba(184, 85, 52, 0.20);
+  --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  --claude-quote-bg: rgba(184, 85, 52, 0.08);
+  --claude-code-border: rgba(184, 85, 52, 0.16);
+  --claude-code-ink: #8E3F24;
+  --claude-table-head: rgba(184, 85, 52, 0.075);
+  --claude-table-border: rgba(184, 85, 52, 0.20);
+  --claude-table-stripe: rgba(184, 85, 52, 0.028);
+  --claude-table-hover: rgba(184, 85, 52, 0.06);
+  --claude-rule: linear-gradient(90deg, transparent, rgba(184, 85, 52, 0.38) 18%, rgba(184, 85, 52, 0.38) 82%, transparent);
+}
+
+.cds-root[data-mode="dark"] {
+  --cds-fill-primary: #D97757 !important;
+  --cds-fill-primary-hover: #E28B6D !important;
+  --cds-on-primary: #1E1B18 !important;
+  --cds-fill-secondary: rgba(217, 119, 87, 0.12) !important;
+  --cds-fill-secondary-hover: rgba(217, 119, 87, 0.18) !important;
+  --cds-fill-ghost-hover: rgba(217, 119, 87, 0.11) !important;
+  --cds-fill-ghost-hover--mix: rgba(217, 119, 87, 0.11) !important;
+  --cds-fill-button-ghost-hover: rgba(217, 119, 87, 0.13) !important;
+  --cds-fill-ghost-selected: rgba(217, 119, 87, 0.17) !important;
+  --cds-fill-ghost-selected--mix: rgba(217, 119, 87, 0.17) !important;
+  --cds-bg-user-message: #26221E !important;
+  --cds-composer-ring: rgba(217, 119, 87, 0.55) !important;
+  --cds-fill-field-ring: rgba(217, 119, 87, 0.26) !important;
+  --cds-fill-field-hover-ring: rgba(217, 119, 87, 0.36) !important;
+  --cds-segmented-control-track: rgba(217, 119, 87, 0.20) !important;
+  --cds-segmented-control-thumb: #D97757 !important;
+
+  --claude-accent-ink: #E8A184;
+  --claude-accent-soft: rgba(217, 119, 87, 0.14);
+  --claude-accent-line: rgba(217, 119, 87, 0.38);
+  --claude-card: #26221E;
+  --claude-bubble-frame-start: rgba(217, 119, 87, 0.62);
+  --claude-bubble-frame-end: rgba(217, 119, 87, 0.24);
+  --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --claude-quote-bg: rgba(217, 119, 87, 0.11);
+  --claude-code-border: rgba(217, 119, 87, 0.20);
+  --claude-code-ink: #E6A48B;
+  --claude-table-head: rgba(217, 119, 87, 0.10);
+  --claude-table-border: rgba(217, 119, 87, 0.24);
+  --claude-table-stripe: rgba(217, 119, 87, 0.035);
+  --claude-table-hover: rgba(217, 119, 87, 0.075);
+  --claude-rule: linear-gradient(90deg, transparent, rgba(217, 119, 87, 0.40) 18%, rgba(217, 119, 87, 0.40) 82%, transparent);
+}
+
+@media screen and (prefers-color-scheme: light) {
+  .cds-root[data-mode="system"] {
+    --cds-fill-primary: #B85534 !important;
+    --cds-fill-primary-hover: #A64B2A !important;
+    --cds-on-primary: #FFFBF5 !important;
+    --cds-fill-secondary: rgba(184, 85, 52, 0.075) !important;
+    --cds-fill-secondary-hover: rgba(184, 85, 52, 0.12) !important;
+    --cds-fill-ghost-hover: rgba(184, 85, 52, 0.075) !important;
+    --cds-fill-ghost-hover--mix: rgba(184, 85, 52, 0.075) !important;
+    --cds-fill-button-ghost-hover: rgba(184, 85, 52, 0.085) !important;
+    --cds-fill-ghost-selected: rgba(184, 85, 52, 0.11) !important;
+    --cds-fill-ghost-selected--mix: rgba(184, 85, 52, 0.11) !important;
+    --cds-bg-user-message: #FFFCF5 !important;
+    --cds-composer-ring: rgba(184, 85, 52, 0.45) !important;
+    --cds-fill-field-ring: rgba(184, 85, 52, 0.20) !important;
+    --cds-fill-field-hover-ring: rgba(184, 85, 52, 0.30) !important;
+    --cds-segmented-control-track: rgba(184, 85, 52, 0.14) !important;
+    --cds-segmented-control-thumb: #B85534 !important;
+
+    --claude-accent-ink: #A64B2A;
+    --claude-accent-soft: rgba(184, 85, 52, 0.10);
+    --claude-accent-line: rgba(184, 85, 52, 0.30);
+    --claude-card: #FFFCF5;
+    --claude-bubble-frame-start: rgba(184, 85, 52, 0.55);
+    --claude-bubble-frame-end: rgba(184, 85, 52, 0.20);
+    --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.62);
+    --claude-quote-bg: rgba(184, 85, 52, 0.08);
+    --claude-code-border: rgba(184, 85, 52, 0.16);
+    --claude-code-ink: #8E3F24;
+    --claude-table-head: rgba(184, 85, 52, 0.075);
+    --claude-table-border: rgba(184, 85, 52, 0.20);
+    --claude-table-stripe: rgba(184, 85, 52, 0.028);
+    --claude-table-hover: rgba(184, 85, 52, 0.06);
+    --claude-rule: linear-gradient(90deg, transparent, rgba(184, 85, 52, 0.38) 18%, rgba(184, 85, 52, 0.38) 82%, transparent);
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  .cds-root[data-mode="system"] {
+    --cds-fill-primary: #D97757 !important;
+    --cds-fill-primary-hover: #E28B6D !important;
+    --cds-on-primary: #1E1B18 !important;
+    --cds-fill-secondary: rgba(217, 119, 87, 0.12) !important;
+    --cds-fill-secondary-hover: rgba(217, 119, 87, 0.18) !important;
+    --cds-fill-ghost-hover: rgba(217, 119, 87, 0.11) !important;
+    --cds-fill-ghost-hover--mix: rgba(217, 119, 87, 0.11) !important;
+    --cds-fill-button-ghost-hover: rgba(217, 119, 87, 0.13) !important;
+    --cds-fill-ghost-selected: rgba(217, 119, 87, 0.17) !important;
+    --cds-fill-ghost-selected--mix: rgba(217, 119, 87, 0.17) !important;
+    --cds-bg-user-message: #26221E !important;
+    --cds-composer-ring: rgba(217, 119, 87, 0.55) !important;
+    --cds-fill-field-ring: rgba(217, 119, 87, 0.26) !important;
+    --cds-fill-field-hover-ring: rgba(217, 119, 87, 0.36) !important;
+    --cds-segmented-control-track: rgba(217, 119, 87, 0.20) !important;
+    --cds-segmented-control-thumb: #D97757 !important;
+
+    --claude-accent-ink: #E8A184;
+    --claude-accent-soft: rgba(217, 119, 87, 0.14);
+    --claude-accent-line: rgba(217, 119, 87, 0.38);
+    --claude-card: #26221E;
+    --claude-bubble-frame-start: rgba(217, 119, 87, 0.62);
+    --claude-bubble-frame-end: rgba(217, 119, 87, 0.24);
+    --claude-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    --claude-quote-bg: rgba(217, 119, 87, 0.11);
+    --claude-code-border: rgba(217, 119, 87, 0.20);
+    --claude-code-ink: #E6A48B;
+    --claude-table-head: rgba(217, 119, 87, 0.10);
+    --claude-table-border: rgba(217, 119, 87, 0.24);
+    --claude-table-stripe: rgba(217, 119, 87, 0.035);
+    --claude-table-hover: rgba(217, 119, 87, 0.075);
+    --claude-rule: linear-gradient(90deg, transparent, rgba(217, 119, 87, 0.40) 18%, rgba(217, 119, 87, 0.40) 82%, transparent);
+  }
+}
+
+/* Sidebar: terracotta navigation icons, group labels and a railed selected row */
+html.cds-root .dframe-sidebar [data-row-nav] .df-leading-slot {
+  color: var(--claude-accent-ink) !important;
+}
+
+html.cds-root .dframe-sidebar .sb-row:has([data-new-row]) .df-leading-slot,
+html.cds-root .dframe-sidebar .sb-row:has([data-new-row]) .cds-fade-words {
+  color: var(--claude-accent) !important;
+}
+
+html.cds-root .dframe-sidebar .sb-head {
+  color: var(--claude-accent-ink) !important;
+}
+
+html.cds-root .dframe-sidebar li.sb-row[data-selected="focused"],
+html.cds-root .dframe-sidebar li.sb-row[data-selected="true"] {
+  background-color: var(--claude-card) !important;
+  box-shadow: inset 2px 0 0 0 var(--claude-accent), inset 0 0 0 1px var(--claude-accent-line), var(--claude-shadow-s) !important;
+}
+
+html.cds-root .df-user-menu-btn:hover .df-footer-name,
+html.cds-root .df-user-menu-btn:hover .df-user-menu-caret {
+  color: var(--claude-accent-ink) !important;
+}
+
+html.cds-root .df-user-menu-btn [data-cds="Avatar"] {
+  background-color: var(--claude-accent) !important;
+  color: var(--cds-on-accent) !important;
+}
+
+/* Top mode switcher: terracotta thumb */
+html.cds-root .cds-segmented .cds-segmented-thumb {
+  background-color: var(--cds-segmented-control-thumb) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 1px 2px rgba(74, 52, 30, 0.18) !important;
+}
+
+html.cds-root .cds-segmented [data-checked] {
+  color: var(--cds-on-accent) !important;
+}
+
+/* Window chrome and toolbar icon hover */
+html.cds-root .dframe-chrome-bar .cds-btn:hover,
+html.cds-root .epitaxy-titlebar .cds-btn:hover,
+html.cds-root .cds-toolbar .cds-btn:hover {
+  color: var(--claude-accent-ink) !important;
+}
+
+/* User message: warm card bubble with a fading terracotta frame and 2px rail */
+html.cds-root [data-cds="UserMessage"] .cds-message-bubble {
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(var(--claude-card), var(--claude-card)) padding-box,
+    linear-gradient(90deg, var(--claude-bubble-frame-start), var(--claude-bubble-frame-end)) border-box !important;
+  box-shadow: inset 2px 0 0 0 var(--claude-accent), var(--claude-edge-light), var(--claude-shadow-s) !important;
+}
+
+/* Assistant markdown tables: terracotta hairlines, head, striping and hover */
+html.cds-root .prose table {
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+html.cds-root .prose,
+html.cds-root .prose .prose-scroll {
+  --_prose-cell-line: var(--claude-table-border) !important;
+  --_prose-row-line: var(--claude-table-border) !important;
+}
+
+html.cds-root .prose thead th {
+  background-color: var(--claude-table-head) !important;
+  color: var(--cds-text-secondary) !important;
+  border-block-end-color: var(--claude-accent-line) !important;
+}
+
+html.cds-root .prose tbody tr:nth-child(even) td {
+  background-color: var(--claude-table-stripe) !important;
+}
+
+html.cds-root .prose tbody tr:hover td {
+  background-color: var(--claude-table-hover) !important;
+}
+
+/* Tool / status rows and message actions */
+html.cds-root [data-transcript-row] .cds-row-line [data-cds-row-toggle] [data-cds="Icon"] {
+  color: var(--claude-accent) !important;
+}
+
+html.cds-root [data-transcript-row] .cds-row-line:hover {
+  background-color: var(--claude-accent-soft) !important;
+}
+
+html.cds-root [data-cds="MessageActions"] .cds-btn:hover {
+  color: var(--claude-accent-ink) !important;
+}
+
+/* Composer metadata icons */
+html.cds-root [aria-label^="Environment:"] [data-cds="Icon"],
+html.cds-root [aria-label^="Runs on:"] [data-cds="Icon"],
+html.cds-root [data-testid="composer-row-folder"] [data-cds="Icon"] {
+  color: var(--claude-accent-ink) !important;
+}
+
+html.cds-root .cds-composer-leading .cds-btn:hover [data-cds="Icon"] {
+  color: var(--claude-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Print
    -------------------------------------------------------------------------- */
 
 @media print {
