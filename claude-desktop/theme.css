@@ -740,11 +740,11 @@ html.cds-root ::-webkit-scrollbar-thumb:hover {
   --cds-fill-primary: #B85534 !important;
   --cds-fill-primary-hover: #A64B2A !important;
   --cds-on-primary: #FFFBF5 !important;
-  --cds-fill-secondary: rgba(184, 85, 52, 0.075) !important;
-  --cds-fill-secondary-hover: rgba(184, 85, 52, 0.12) !important;
-  --cds-fill-ghost-hover: rgba(184, 85, 52, 0.075) !important;
-  --cds-fill-ghost-hover--mix: rgba(184, 85, 52, 0.075) !important;
-  --cds-fill-button-ghost-hover: rgba(184, 85, 52, 0.085) !important;
+  --cds-fill-secondary: rgba(23, 21, 18, 0.055) !important;
+  --cds-fill-secondary-hover: rgba(23, 21, 18, 0.08) !important;
+  --cds-fill-ghost-hover: rgba(23, 21, 18, 0.045) !important;
+  --cds-fill-ghost-hover--mix: rgba(23, 21, 18, 0.045) !important;
+  --cds-fill-button-ghost-hover: rgba(23, 21, 18, 0.05) !important;
   --cds-fill-ghost-selected: rgba(184, 85, 52, 0.11) !important;
   --cds-fill-ghost-selected--mix: rgba(184, 85, 52, 0.11) !important;
   --cds-bg-user-message: #FFFCF5 !important;
@@ -777,11 +777,11 @@ html.cds-root ::-webkit-scrollbar-thumb:hover {
   --cds-fill-primary: #D97757 !important;
   --cds-fill-primary-hover: #E28B6D !important;
   --cds-on-primary: #1E1B18 !important;
-  --cds-fill-secondary: rgba(217, 119, 87, 0.12) !important;
-  --cds-fill-secondary-hover: rgba(217, 119, 87, 0.18) !important;
-  --cds-fill-ghost-hover: rgba(217, 119, 87, 0.11) !important;
-  --cds-fill-ghost-hover--mix: rgba(217, 119, 87, 0.11) !important;
-  --cds-fill-button-ghost-hover: rgba(217, 119, 87, 0.13) !important;
+  --cds-fill-secondary: rgba(244, 239, 230, 0.10) !important;
+  --cds-fill-secondary-hover: rgba(244, 239, 230, 0.12) !important;
+  --cds-fill-ghost-hover: rgba(244, 239, 230, 0.055) !important;
+  --cds-fill-ghost-hover--mix: rgba(244, 239, 230, 0.055) !important;
+  --cds-fill-button-ghost-hover: rgba(244, 239, 230, 0.065) !important;
   --cds-fill-ghost-selected: rgba(217, 119, 87, 0.17) !important;
   --cds-fill-ghost-selected--mix: rgba(217, 119, 87, 0.17) !important;
   --cds-bg-user-message: #26221E !important;
@@ -815,11 +815,11 @@ html.cds-root ::-webkit-scrollbar-thumb:hover {
     --cds-fill-primary: #B85534 !important;
     --cds-fill-primary-hover: #A64B2A !important;
     --cds-on-primary: #FFFBF5 !important;
-    --cds-fill-secondary: rgba(184, 85, 52, 0.075) !important;
-    --cds-fill-secondary-hover: rgba(184, 85, 52, 0.12) !important;
-    --cds-fill-ghost-hover: rgba(184, 85, 52, 0.075) !important;
-    --cds-fill-ghost-hover--mix: rgba(184, 85, 52, 0.075) !important;
-    --cds-fill-button-ghost-hover: rgba(184, 85, 52, 0.085) !important;
+    --cds-fill-secondary: rgba(23, 21, 18, 0.055) !important;
+    --cds-fill-secondary-hover: rgba(23, 21, 18, 0.08) !important;
+    --cds-fill-ghost-hover: rgba(23, 21, 18, 0.045) !important;
+    --cds-fill-ghost-hover--mix: rgba(23, 21, 18, 0.045) !important;
+    --cds-fill-button-ghost-hover: rgba(23, 21, 18, 0.05) !important;
     --cds-fill-ghost-selected: rgba(184, 85, 52, 0.11) !important;
     --cds-fill-ghost-selected--mix: rgba(184, 85, 52, 0.11) !important;
     --cds-bg-user-message: #FFFCF5 !important;
@@ -854,11 +854,11 @@ html.cds-root ::-webkit-scrollbar-thumb:hover {
     --cds-fill-primary: #D97757 !important;
     --cds-fill-primary-hover: #E28B6D !important;
     --cds-on-primary: #1E1B18 !important;
-    --cds-fill-secondary: rgba(217, 119, 87, 0.12) !important;
-    --cds-fill-secondary-hover: rgba(217, 119, 87, 0.18) !important;
-    --cds-fill-ghost-hover: rgba(217, 119, 87, 0.11) !important;
-    --cds-fill-ghost-hover--mix: rgba(217, 119, 87, 0.11) !important;
-    --cds-fill-button-ghost-hover: rgba(217, 119, 87, 0.13) !important;
+    --cds-fill-secondary: rgba(244, 239, 230, 0.10) !important;
+    --cds-fill-secondary-hover: rgba(244, 239, 230, 0.12) !important;
+    --cds-fill-ghost-hover: rgba(244, 239, 230, 0.055) !important;
+    --cds-fill-ghost-hover--mix: rgba(244, 239, 230, 0.055) !important;
+    --cds-fill-button-ghost-hover: rgba(244, 239, 230, 0.065) !important;
     --cds-fill-ghost-selected: rgba(217, 119, 87, 0.17) !important;
     --cds-fill-ghost-selected--mix: rgba(217, 119, 87, 0.17) !important;
     --cds-bg-user-message: #26221E !important;
@@ -996,7 +996,8 @@ html.cds-root [data-transcript-row] .cds-row-line [data-cds-row-toggle] [data-cd
 }
 
 html.cds-root [data-transcript-row] .cds-row-line:hover {
-  background-color: var(--claude-accent-soft) !important;
+  background-color: var(--cds-fill-ghost-hover) !important;
+  box-shadow: inset 2px 0 0 0 var(--claude-accent) !important;
 }
 
 html.cds-root [data-cds="MessageActions"] .cds-btn:hover {
