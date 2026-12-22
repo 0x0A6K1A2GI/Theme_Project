@@ -235,7 +235,7 @@
   --claude-tool-surface: #FFFCF5;
   --claude-tool-cap-bg: #F3EDE1;
   --claude-tool-step-bg: rgba(120, 95, 60, 0.032);
-  --claude-tool-inner-open-bg: #F4EFE4;
+  --claude-tool-inner-open-bg: #F8F4EC;
   --claude-tool-inner-hover-bg: rgba(184, 85, 52, 0.045);
   --claude-tool-border: #E4DED1;
   --claude-tool-border-strong: #D3CCBC;
@@ -482,7 +482,7 @@
     --claude-tool-surface: #FFFCF5;
     --claude-tool-cap-bg: #F3EDE1;
     --claude-tool-step-bg: rgba(120, 95, 60, 0.032);
-    --claude-tool-inner-open-bg: #F4EFE4;
+    --claude-tool-inner-open-bg: #F8F4EC;
     --claude-tool-inner-hover-bg: rgba(184, 85, 52, 0.045);
     --claude-tool-border: #E4DED1;
     --claude-tool-border-strong: #D3CCBC;
@@ -1186,6 +1186,7 @@ html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data
   position: absolute !important;
   left: var(--claude-tool-pad-x) !important;
   top: 50% !important;
+  z-index: 2 !important;
   width: 6px !important;
   height: 6px !important;
   box-sizing: border-box !important;
@@ -1225,8 +1226,31 @@ html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data
 html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])[aria-expanded="true"]::before,
 html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])[data-state="open"]::before,
 html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])[data-expanded="true"]::before {
+  top: 1.02em !important;
+  transform: none !important;
   border-color: var(--claude-accent) !important;
   background-color: var(--claude-accent) !important;
+}
+
+/* Inline-expanded thinking blocks nest [data-cds-row-panel] inside .cds-row-line.
+   Remove the outer vertical padding & duplicate divider so the 2px accent rail
+   runs cleanly in one continuous tone from hairline to hairline. */
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel]):has([aria-expanded="true"]),
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel]):has([data-state="open"]),
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel]):has([data-expanded="true"]),
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel]):has([data-open]),
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel])[aria-expanded="true"],
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel])[data-state="open"],
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel])[data-expanded="true"] {
+  padding-block: 0 !important;
+}
+
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line [data-cds-row-panel] {
+  margin-block: 0 !important;
+  margin-inline: calc(var(--claude-tool-indent) * -1) calc(var(--claude-tool-pad-x) * -1) !important;
+  padding: 0.58em 2.2em 0.58em var(--claude-tool-indent) !important;
+  border-block-start: 0 !important;
+  box-shadow: inset 2px 0 0 var(--claude-accent) !important;
 }
 
 /* Keep nested inner tool panels crisp inside the unified card */
