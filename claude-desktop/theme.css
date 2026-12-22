@@ -1102,12 +1102,13 @@ html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not
 
 /* Attached lower body shares the exact side/bottom border; -1px overlap lets
    row 1's border-block-start sit directly over the header cap's bottom rule.
-   Panel padding aligns all plain log/status lines to the inner text column;
-   toggle rows pull full-bleed with negative inline margins. */
+   Standalone panels (diffs, file views, single commands) use symmetric padding
+   and keep their internal markup untouched; group panels with inner toggle rows
+   indent plain log lines to align with the dot gutter. */
 html.cds-root [data-transcript-row] [data-cds-row-panel] {
   margin: -1px 0 4px 0 !important;
-  padding: 0 var(--claude-tool-pad-x) 0 var(--claude-tool-indent) !important;
-  color: var(--cds-text-muted) !important;
+  padding: 10px var(--claude-tool-pad-x) !important;
+  color: var(--cds-text-secondary) !important;
   background-color: var(--claude-tool-surface) !important;
   border: 1px solid var(--claude-tool-border-strong) !important;
   border-top: 0 !important;
@@ -1118,9 +1119,14 @@ html.cds-root [data-transcript-row] [data-cds-row-panel] {
   transition: none !important;
 }
 
-/* Strip native wrapper boxes, padding, margins and gaps inside the group panel
-   so inner rows sit flush edge-to-edge with crisp ledger rhythm */
-html.cds-root [data-transcript-row] [data-cds-row-panel] :is(div, section, ul, ol, li):not(.cds-row-line):not(.cds-row-line *):not([data-cds-row-panel]):not([data-cds-row-panel] [data-cds-row-panel] *):not(pre):not(pre *) {
+html.cds-root [data-transcript-row] [data-cds-row-panel]:has(.cds-row-line [data-cds-row-toggle]) {
+  padding: 0 var(--claude-tool-pad-x) 0 var(--claude-tool-indent) !important;
+  color: var(--cds-text-muted) !important;
+}
+
+/* Strip native wrapper boxes, padding, margins and gaps ONLY inside group panels
+   so inner ledger rows sit flush while standalone diff/file cards stay intact */
+html.cds-root [data-transcript-row] [data-cds-row-panel]:has(.cds-row-line [data-cds-row-toggle]) :is(div, section, ul, ol, li):not(.cds-row-line):not(.cds-row-line *):not([data-cds-row-panel]):not([data-cds-row-panel] [data-cds-row-panel] *):not(pre):not(pre *) {
   border: 0 !important;
   border-radius: 0 !important;
   outline: 0 !important;
@@ -1131,9 +1137,9 @@ html.cds-root [data-transcript-row] [data-cds-row-panel] :is(div, section, ul, o
   gap: 0 !important;
 }
 
-/* Subordinate plain log/thought/action lines inside the group panel */
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:not(:has([data-cds-row-toggle])),
-html.cds-root [data-transcript-row] [data-cds-row-panel] :is(p, div):not(.cds-row-line):not(.cds-row-line *):not(:has(p, div, ul, ol, li, pre, .cds-row-line)):not([data-cds-row-panel]):not([data-cds-row-panel] [data-cds-row-panel] *) {
+/* Subordinate plain log/thought/action lines inside group panels */
+html.cds-root [data-transcript-row] [data-cds-row-panel]:has(.cds-row-line [data-cds-row-toggle]) .cds-row-line:not(:has([data-cds-row-toggle])),
+html.cds-root [data-transcript-row] [data-cds-row-panel]:has(.cds-row-line [data-cds-row-toggle]) :is(p, div):not(.cds-row-line):not(.cds-row-line *):not(:has(p, div, ul, ol, li, pre, .cds-row-line)):not([data-cds-row-panel]):not([data-cds-row-panel] [data-cds-row-panel] *) {
   margin: 0 !important;
   padding-block: 0.2em !important;
   padding-inline: 0 !important;
@@ -1143,8 +1149,8 @@ html.cds-root [data-transcript-row] [data-cds-row-panel] :is(p, div):not(.cds-ro
   box-shadow: none !important;
 }
 
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:not(:has([data-cds-row-toggle])):last-child,
-html.cds-root [data-transcript-row] [data-cds-row-panel] :is(p, div):not(.cds-row-line):not(.cds-row-line *):not(:has(p, div, ul, ol, li, pre, .cds-row-line)):not([data-cds-row-panel]):not([data-cds-row-panel] [data-cds-row-panel] *):last-child {
+html.cds-root [data-transcript-row] [data-cds-row-panel]:has(.cds-row-line [data-cds-row-toggle]) .cds-row-line:not(:has([data-cds-row-toggle])):last-child,
+html.cds-root [data-transcript-row] [data-cds-row-panel]:has(.cds-row-line [data-cds-row-toggle]) :is(p, div):not(.cds-row-line):not(.cds-row-line *):not(:has(p, div, ul, ol, li, pre, .cds-row-line)):not([data-cds-row-panel]):not([data-cds-row-panel] [data-cds-row-panel] *):last-child {
   padding-block-end: 0.42em !important;
 }
 
