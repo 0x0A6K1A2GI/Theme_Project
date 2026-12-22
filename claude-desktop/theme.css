@@ -1107,7 +1107,7 @@ html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not
    indent plain log lines to align with the dot gutter. */
 html.cds-root [data-transcript-row] [data-cds-row-panel] {
   margin: -1px 0 4px 0 !important;
-  padding: 10px var(--claude-tool-pad-x) !important;
+  padding: 0 var(--claude-tool-pad-x) !important;
   color: var(--cds-text-secondary) !important;
   background-color: var(--claude-tool-surface) !important;
   border: 1px solid var(--claude-tool-border-strong) !important;
