@@ -1047,30 +1047,14 @@ html.cds-root [data-transcript-row] .cds-row-line code {
 }
 
 html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]) {
-  display: flex !important;
-  align-items: center !important;
   min-height: 0 !important;
   height: auto !important;
-  gap: 0.45em !important;
 }
 
 html.cds-root [data-transcript-row] .cds-row-line [data-cds-row-toggle] {
-  display: flex !important;
-  align-items: center !important;
-  flex: 1 1 auto !important;
-  width: 100% !important;
-  min-width: 0 !important;
   min-height: 0 !important;
-  gap: 0.45em !important;
   padding: 0 !important;
   margin: 0 !important;
-}
-
-/* Right-align trailing disclosure chevron without scattering label nodes */
-html.cds-root [data-transcript-row] .cds-row-line [data-cds-row-toggle] > [data-cds="Icon"]:last-child,
-html.cds-root [data-transcript-row] .cds-row-line [data-cds-row-toggle] > span:last-child:has(> [data-cds="Icon"]):not(:only-child) {
-  margin-inline-start: auto !important;
-  flex: none !important;
 }
 
 html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *) {
