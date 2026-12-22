@@ -230,6 +230,17 @@
   --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(120, 90, 50, 0.06) 100%);
   --claude-focus-halo: rgba(184, 85, 52, 0.16);
   --claude-focus-halo-danger: rgba(176, 76, 52, 0.16);
+  --claude-tool-surface: #FFFCF5;
+  --claude-tool-cap-bg: #F3EDE1;
+  --claude-tool-inner-open-bg: #F4EFE4;
+  --claude-tool-inner-hover-bg: rgba(184, 85, 52, 0.045);
+  --claude-tool-border: #E4DED1;
+  --claude-tool-border-strong: #D3CCBC;
+  --claude-tool-divider: rgba(120, 95, 60, 0.12);
+  --claude-tool-dot-ring: rgba(184, 85, 52, 0.45);
+  --claude-tool-shadow: 0 1px 2px rgba(74, 52, 30, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  --claude-tool-panel-shadow: 0 2px 8px -4px rgba(74, 52, 30, 0.14), 0 1px 2px rgba(74, 52, 30, 0.04);
+  --claude-tool-cap-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
   --claude-backdrop: rgba(23, 21, 18, 0.42);
   --claude-popover-shadow: 0 8px 24px rgba(74, 52, 30, 0.14), 0 2px 6px rgba(74, 52, 30, 0.08);
   --claude-sheet-shadow: 0 12px 36px rgba(74, 52, 30, 0.16), 0 2px 8px rgba(74, 52, 30, 0.08);
@@ -345,6 +356,17 @@
   --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
   --claude-focus-halo: rgba(217, 119, 87, 0.22);
   --claude-focus-halo-danger: rgba(224, 135, 112, 0.22);
+  --claude-tool-surface: #26221E;
+  --claude-tool-cap-bg: #231F1B;
+  --claude-tool-inner-open-bg: #221E1A;
+  --claude-tool-inner-hover-bg: rgba(217, 119, 87, 0.075);
+  --claude-tool-border: #38322B;
+  --claude-tool-border-strong: #4D453B;
+  --claude-tool-divider: rgba(244, 239, 230, 0.08);
+  --claude-tool-dot-ring: rgba(217, 119, 87, 0.52);
+  --claude-tool-shadow: 0 1px 2px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --claude-tool-panel-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.50), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --claude-tool-cap-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   --claude-backdrop: rgba(0, 0, 0, 0.58);
   --claude-popover-shadow: 0 8px 24px rgba(0, 0, 0, 0.50), 0 2px 6px rgba(0, 0, 0, 0.30);
   --claude-sheet-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -451,6 +473,17 @@
     --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(120, 90, 50, 0.06) 100%);
     --claude-focus-halo: rgba(184, 85, 52, 0.16);
     --claude-focus-halo-danger: rgba(176, 76, 52, 0.16);
+    --claude-tool-surface: #FFFCF5;
+    --claude-tool-cap-bg: #F3EDE1;
+    --claude-tool-inner-open-bg: #F4EFE4;
+    --claude-tool-inner-hover-bg: rgba(184, 85, 52, 0.045);
+    --claude-tool-border: #E4DED1;
+    --claude-tool-border-strong: #D3CCBC;
+    --claude-tool-divider: rgba(120, 95, 60, 0.12);
+    --claude-tool-dot-ring: rgba(184, 85, 52, 0.45);
+    --claude-tool-shadow: 0 1px 2px rgba(74, 52, 30, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    --claude-tool-panel-shadow: 0 2px 8px -4px rgba(74, 52, 30, 0.14), 0 1px 2px rgba(74, 52, 30, 0.04);
+    --claude-tool-cap-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
     --claude-backdrop: rgba(23, 21, 18, 0.42);
     --claude-popover-shadow: 0 8px 24px rgba(74, 52, 30, 0.14), 0 2px 6px rgba(74, 52, 30, 0.08);
     --claude-sheet-shadow: 0 12px 36px rgba(74, 52, 30, 0.16), 0 2px 8px rgba(74, 52, 30, 0.08);
@@ -559,6 +592,17 @@
     --claude-vignette: radial-gradient(130% 110% at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
     --claude-focus-halo: rgba(217, 119, 87, 0.22);
     --claude-focus-halo-danger: rgba(224, 135, 112, 0.22);
+    --claude-tool-surface: #26221E;
+    --claude-tool-cap-bg: #231F1B;
+    --claude-tool-inner-open-bg: #221E1A;
+    --claude-tool-inner-hover-bg: rgba(217, 119, 87, 0.075);
+    --claude-tool-border: #38322B;
+    --claude-tool-border-strong: #4D453B;
+    --claude-tool-divider: rgba(244, 239, 230, 0.08);
+    --claude-tool-dot-ring: rgba(217, 119, 87, 0.52);
+    --claude-tool-shadow: 0 1px 2px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    --claude-tool-panel-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.50), 0 1px 2px rgba(0, 0, 0, 0.25);
+    --claude-tool-cap-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     --claude-backdrop: rgba(0, 0, 0, 0.58);
     --claude-popover-shadow: 0 8px 24px rgba(0, 0, 0, 0.50), 0 2px 6px rgba(0, 0, 0, 0.30);
     --claude-sheet-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -990,14 +1034,152 @@ html.cds-root .prose tbody tr:hover td {
   background-color: var(--claude-table-hover) !important;
 }
 
-/* Tool / status rows and message actions */
+/* Tool / status rows — Concept B: stitched paper slip (unified single card) */
 html.cds-root [data-transcript-row] .cds-row-line [data-cds-row-toggle] [data-cds="Icon"] {
   color: var(--claude-accent) !important;
 }
 
-html.cds-root [data-transcript-row] .cds-row-line:hover {
+html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *) {
+  position: relative !important;
+  margin-inline: 0 !important;
+  padding: 0.5em 0.9em !important;
+  color: var(--cds-text-secondary) !important;
+  background-color: var(--claude-tool-surface) !important;
+  border: 1px solid var(--claude-tool-border) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--claude-tool-shadow) !important;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out !important;
+}
+
+html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *):hover {
+  color: var(--cds-text-primary) !important;
+  border-color: var(--claude-tool-border-strong) !important;
+}
+
+/* Expanded header becomes the welded top cap of the unified slip */
+html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *):has([aria-expanded="true"]),
+html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *):has([data-state="open"]),
+html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *):has([data-expanded="true"]),
+html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *):has([data-open]),
+html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *)[aria-expanded="true"],
+html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *)[data-state="open"],
+html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *)[data-expanded="true"] {
+  color: var(--cds-text-primary) !important;
+  background-color: var(--claude-tool-cap-bg) !important;
+  border-color: var(--claude-tool-border-strong) !important;
+  border-bottom-color: var(--claude-tool-border) !important;
+  border-radius: 8px 8px 0 0 !important;
+  box-shadow: var(--claude-tool-cap-shadow) !important;
+}
+
+/* Attached lower body shares the exact side/bottom border with zero seam gap */
+html.cds-root [data-transcript-row] [data-cds-row-panel] {
+  margin: -1px 0 4px 0 !important;
+  padding: 2px 0 !important;
+  background-color: var(--claude-tool-surface) !important;
+  border: 1px solid var(--claude-tool-border-strong) !important;
+  border-top-color: var(--claude-tool-border) !important;
+  border-radius: 0 0 8px 8px !important;
+  outline: none !important;
+  box-shadow: var(--claude-tool-panel-shadow) !important;
+  overflow: hidden !important;
+  transition: none !important;
+}
+
+/* Suppress native inner rounded wrapper borders inside the group panel */
+html.cds-root [data-transcript-row] [data-cds-row-panel] :is(div, section, ul, ol):not(.cds-row-line):not(.cds-row-line *):not([data-cds-row]):not(pre):not(pre *):not([data-cds-row-panel] [data-cds-row-panel] *) {
+  border-color: transparent !important;
+  outline-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html.cds-root [data-transcript-row] .cds-row-line:not([data-cds-row-panel] *):not(:has([data-cds-row-toggle])):hover {
   background-color: var(--cds-fill-ghost-hover) !important;
-  box-shadow: inset 2px 0 0 0 var(--claude-accent) !important;
+}
+
+/* Inner ledger rows with quiet hollow-to-solid terracotta dot markers */
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]) {
+  position: relative !important;
+  margin-inline: 0 !important;
+  padding: 0.56em 0.9em 0.56em 1.85em !important;
+  color: var(--cds-text-secondary) !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-block-end: 1px solid var(--claude-tool-divider) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: background-color 140ms ease-out, color 140ms ease-out, box-shadow 140ms ease-out !important;
+}
+
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0.9em !important;
+  top: 50% !important;
+  width: 6px !important;
+  height: 6px !important;
+  box-sizing: border-box !important;
+  border-radius: 999px !important;
+  border: 1.5px solid var(--claude-tool-dot-ring) !important;
+  background-color: transparent !important;
+  transform: translateY(-50%) !important;
+  pointer-events: none !important;
+  transition: border-color 140ms ease-out, background-color 140ms ease-out !important;
+}
+
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):last-child {
+  border-block-end-color: transparent !important;
+}
+
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):hover {
+  color: var(--cds-text-primary) !important;
+  background-color: var(--claude-tool-inner-hover-bg) !important;
+}
+
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):hover::before {
+  border-color: var(--claude-accent) !important;
+}
+
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([aria-expanded="true"]),
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-state="open"]),
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-expanded="true"]),
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-open]),
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])[aria-expanded="true"],
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])[data-state="open"],
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])[data-expanded="true"] {
+  color: var(--cds-text-primary) !important;
+  background-color: var(--claude-tool-inner-open-bg) !important;
+  box-shadow: inset 2px 0 0 var(--claude-accent) !important;
+}
+
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([aria-expanded="true"])::before,
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-state="open"])::before,
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-expanded="true"])::before,
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-open])::before,
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])[aria-expanded="true"]::before,
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])[data-state="open"]::before,
+html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])[data-expanded="true"]::before {
+  border-color: var(--claude-accent) !important;
+  background-color: var(--claude-accent) !important;
+}
+
+/* Keep nested inner tool panels crisp inside the unified card */
+html.cds-root [data-transcript-row] [data-cds-row-panel] [data-cds-row-panel] {
+  margin: 0 !important;
+  padding: 0.45em 0.9em 0.6em 1.85em !important;
+  background-color: var(--claude-tool-inner-open-bg) !important;
+  border: 0 !important;
+  border-block-end: 1px solid var(--claude-tool-divider) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 2px 0 0 var(--claude-accent-line) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *),
+  html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]),
+  html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])::before {
+    transition: none !important;
+  }
 }
 
 html.cds-root [data-cds="MessageActions"] .cds-btn:hover {
