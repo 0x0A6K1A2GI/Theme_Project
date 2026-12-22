@@ -1044,30 +1044,34 @@ html.cds-root .prose tbody tr:hover td {
   background-color: var(--claude-table-hover) !important;
 }
 
-/* Tool / status rows — Concept B: stitched paper slip (unified single card) */
-html.cds-root [data-transcript-row] .cds-row-line [data-cds-row-toggle] [data-cds="Icon"] {
+/* Tool / status rows — Concept B: stitched paper slip (unified single card).
+   Scope directly to .cds-row-line / [data-cds-row-panel] (excluding chrome,
+   sidebar, dialogs, menus and Accordions) rather than requiring
+   [data-transcript-row], because live/task-plan activity groups can render
+   outside [data-transcript-row] and would otherwise fall back to native UI. */
+html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) [data-cds-row-toggle] [data-cds="Icon"] {
   color: var(--claude-accent) !important;
 }
 
-html.cds-root [data-transcript-row] .cds-row-line code {
+html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) code {
   color: var(--claude-code-ink) !important;
   background-color: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
 }
 
-html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]) {
+html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has([data-cds-row-toggle]) {
   min-height: 0 !important;
   height: auto !important;
 }
 
-html.cds-root [data-transcript-row] .cds-row-line [data-cds-row-toggle] {
+html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) [data-cds-row-toggle] {
   min-height: 0 !important;
   padding: 0 !important;
   margin: 0 !important;
 }
 
-html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *) {
+html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has([data-cds-row-toggle]):not([data-cds-row-panel] *) {
   position: relative !important;
   margin: 0 !important;
   padding: 0.46em var(--claude-tool-pad-x) !important;
@@ -1079,19 +1083,19 @@ html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not
   transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out !important;
 }
 
-html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *):hover {
+html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has([data-cds-row-toggle]):not([data-cds-row-panel] *):hover {
   color: var(--cds-text-primary) !important;
   border-color: var(--claude-tool-border-strong) !important;
 }
 
 /* Expanded header becomes the welded top cap of the unified slip */
-html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *):has([aria-expanded="true"]),
-html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *):has([data-state="open"]),
-html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *):has([data-expanded="true"]),
-html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *):has([data-open]),
-html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *)[aria-expanded="true"],
-html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *)[data-state="open"],
-html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *)[data-expanded="true"] {
+html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has([data-cds-row-toggle]):not([data-cds-row-panel] *):has([aria-expanded="true"]),
+html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has([data-cds-row-toggle]):not([data-cds-row-panel] *):has([data-state="open"]),
+html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has([data-cds-row-toggle]):not([data-cds-row-panel] *):has([data-expanded="true"]),
+html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has([data-cds-row-toggle]):not([data-cds-row-panel] *):has([data-open]),
+html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has([data-cds-row-toggle]):not([data-cds-row-panel] *)[aria-expanded="true"],
+html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has([data-cds-row-toggle]):not([data-cds-row-panel] *)[data-state="open"],
+html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has([data-cds-row-toggle]):not([data-cds-row-panel] *)[data-expanded="true"] {
   color: var(--cds-text-primary) !important;
   background-color: var(--claude-tool-cap-bg) !important;
   border-color: var(--claude-tool-border-strong) !important;
@@ -1105,7 +1109,7 @@ html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not
    Standalone panels (diffs, file views, single commands) use symmetric padding
    and keep their internal markup untouched; group panels with inner toggle rows
    indent plain log lines to align with the dot gutter. */
-html.cds-root [data-transcript-row] [data-cds-row-panel] {
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) {
   margin: -1px 0 4px 0 !important;
   padding: 0 var(--claude-tool-pad-x) !important;
   color: var(--cds-text-secondary) !important;
@@ -1119,14 +1123,14 @@ html.cds-root [data-transcript-row] [data-cds-row-panel] {
   transition: none !important;
 }
 
-html.cds-root [data-transcript-row] [data-cds-row-panel]:has(.cds-row-line [data-cds-row-toggle]) {
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has(.cds-row-line [data-cds-row-toggle]) {
   padding: 0 var(--claude-tool-pad-x) 0 var(--claude-tool-indent) !important;
   color: var(--cds-text-muted) !important;
 }
 
 /* Strip native wrapper boxes, padding, margins and gaps ONLY inside group panels
    so inner ledger rows sit flush while standalone diff/file cards stay intact */
-html.cds-root [data-transcript-row] [data-cds-row-panel]:has(.cds-row-line [data-cds-row-toggle]) :is(div, section, ul, ol, li):not(.cds-row-line):not(.cds-row-line *):not([data-cds-row-panel]):not([data-cds-row-panel] [data-cds-row-panel] *):not(pre):not(pre *) {
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has(.cds-row-line [data-cds-row-toggle]) :is(div, section, ul, ol, li):not(.cds-row-line):not(.cds-row-line *):not([data-cds-row-panel]):not([data-cds-row-panel] [data-cds-row-panel] *):not(pre):not(pre *) {
   border: 0 !important;
   border-radius: 0 !important;
   outline: 0 !important;
@@ -1138,8 +1142,8 @@ html.cds-root [data-transcript-row] [data-cds-row-panel]:has(.cds-row-line [data
 }
 
 /* Subordinate plain log/thought/action lines inside group panels */
-html.cds-root [data-transcript-row] [data-cds-row-panel]:has(.cds-row-line [data-cds-row-toggle]) .cds-row-line:not(:has([data-cds-row-toggle])),
-html.cds-root [data-transcript-row] [data-cds-row-panel]:has(.cds-row-line [data-cds-row-toggle]) :is(p, div):not(.cds-row-line):not(.cds-row-line *):not(:has(p, div, ul, ol, li, pre, .cds-row-line)):not([data-cds-row-panel]):not([data-cds-row-panel] [data-cds-row-panel] *) {
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has(.cds-row-line [data-cds-row-toggle]) .cds-row-line:not(:has([data-cds-row-toggle])),
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has(.cds-row-line [data-cds-row-toggle]) :is(p, div):not(.cds-row-line):not(.cds-row-line *):not(:has(p, div, ul, ol, li, pre, .cds-row-line)):not([data-cds-row-panel]):not([data-cds-row-panel] [data-cds-row-panel] *) {
   margin: 0 !important;
   padding-block: 0.2em !important;
   padding-inline: 0 !important;
@@ -1149,23 +1153,23 @@ html.cds-root [data-transcript-row] [data-cds-row-panel]:has(.cds-row-line [data
   box-shadow: none !important;
 }
 
-html.cds-root [data-transcript-row] [data-cds-row-panel]:has(.cds-row-line [data-cds-row-toggle]) .cds-row-line:not(:has([data-cds-row-toggle])):last-child,
-html.cds-root [data-transcript-row] [data-cds-row-panel]:has(.cds-row-line [data-cds-row-toggle]) :is(p, div):not(.cds-row-line):not(.cds-row-line *):not(:has(p, div, ul, ol, li, pre, .cds-row-line)):not([data-cds-row-panel]):not([data-cds-row-panel] [data-cds-row-panel] *):last-child {
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has(.cds-row-line [data-cds-row-toggle]) .cds-row-line:not(:has([data-cds-row-toggle])):last-child,
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has(.cds-row-line [data-cds-row-toggle]) :is(p, div):not(.cds-row-line):not(.cds-row-line *):not(:has(p, div, ul, ol, li, pre, .cds-row-line)):not([data-cds-row-panel]):not([data-cds-row-panel] [data-cds-row-panel] *):last-child {
   padding-block-end: 0.42em !important;
 }
 
-html.cds-root [data-transcript-row] [data-cds-row-panel] a:not([data-cds-row-toggle]) {
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) a:not([data-cds-row-toggle]) {
   color: var(--claude-link) !important;
   text-decoration-color: var(--claude-link-underline) !important;
   text-underline-offset: 2px !important;
 }
 
-html.cds-root [data-transcript-row] [data-cds-row-panel] a:not([data-cds-row-toggle]):hover {
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) a:not([data-cds-row-toggle]):hover {
   color: var(--claude-link-hover) !important;
   text-decoration-color: currentColor !important;
 }
 
-html.cds-root [data-transcript-row] .cds-row-line:not([data-cds-row-panel] *):not(:has([data-cds-row-toggle])):hover {
+html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):not([data-cds-row-panel] *):not(:has([data-cds-row-toggle])):hover {
   background-color: var(--cds-fill-ghost-hover) !important;
 }
 
@@ -1173,7 +1177,7 @@ html.cds-root [data-transcript-row] .cds-row-line:not([data-cds-row-panel] *):no
    Use border-block-start instead of border-block-end + :last-child because
    React leaves collapsed nested [data-cds-row-panel] nodes mounted after a
    row is opened once, which broke :last-child on never-opened rows. */
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]) {
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]) {
   position: relative !important;
   margin-block: 0 !important;
   margin-inline: calc(var(--claude-tool-indent) * -1) calc(var(--claude-tool-pad-x) * -1) !important;
@@ -1187,7 +1191,7 @@ html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data
   transition: background-color 140ms ease-out, color 140ms ease-out, box-shadow 140ms ease-out !important;
 }
 
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])::before {
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle])::before {
   content: "" !important;
   position: absolute !important;
   left: var(--claude-tool-pad-x) !important;
@@ -1204,34 +1208,34 @@ html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data
   transition: border-color 140ms ease-out, background-color 140ms ease-out !important;
 }
 
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):hover {
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]):hover {
   color: var(--cds-text-primary) !important;
   background-color: var(--claude-tool-inner-hover-bg) !important;
 }
 
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):hover::before {
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]):hover::before {
   border-color: var(--claude-accent) !important;
 }
 
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([aria-expanded="true"]),
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-state="open"]),
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-expanded="true"]),
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-open]),
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])[aria-expanded="true"],
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])[data-state="open"],
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])[data-expanded="true"] {
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]):has([aria-expanded="true"]),
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]):has([data-state="open"]),
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]):has([data-expanded="true"]),
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]):has([data-open]),
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle])[aria-expanded="true"],
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle])[data-state="open"],
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle])[data-expanded="true"] {
   color: var(--cds-text-primary) !important;
   background-color: var(--claude-tool-inner-open-bg) !important;
   box-shadow: inset 2px 0 0 var(--claude-accent) !important;
 }
 
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([aria-expanded="true"])::before,
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-state="open"])::before,
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-expanded="true"])::before,
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-open])::before,
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])[aria-expanded="true"]::before,
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])[data-state="open"]::before,
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])[data-expanded="true"]::before {
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]):has([aria-expanded="true"])::before,
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]):has([data-state="open"])::before,
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]):has([data-expanded="true"])::before,
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]):has([data-open])::before,
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle])[aria-expanded="true"]::before,
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle])[data-state="open"]::before,
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle])[data-expanded="true"]::before {
   top: 1.02em !important;
   transform: none !important;
   border-color: var(--claude-accent) !important;
@@ -1241,17 +1245,17 @@ html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data
 /* Inline-expanded thinking blocks nest [data-cds-row-panel] inside .cds-row-line.
    Remove the outer vertical padding & duplicate divider so the 2px accent rail
    runs cleanly in one continuous tone from hairline to hairline. */
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel]):has([aria-expanded="true"]),
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel]):has([data-state="open"]),
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel]):has([data-expanded="true"]),
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel]):has([data-open]),
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel])[aria-expanded="true"],
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel])[data-state="open"],
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel])[data-expanded="true"] {
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel]):has([aria-expanded="true"]),
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel]):has([data-state="open"]),
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel]):has([data-expanded="true"]),
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel]):has([data-open]),
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel])[aria-expanded="true"],
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel])[data-state="open"],
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]):has([data-cds-row-panel])[data-expanded="true"] {
   padding-block: 0 !important;
 }
 
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line [data-cds-row-panel] {
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line [data-cds-row-panel] {
   margin-block: 0 !important;
   margin-inline: calc(var(--claude-tool-indent) * -1) calc(var(--claude-tool-pad-x) * -1) !important;
   padding: 0.58em 2.2em 0.58em var(--claude-tool-indent) !important;
@@ -1260,7 +1264,7 @@ html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line [data-cds
 }
 
 /* Keep nested inner tool panels crisp inside the unified card */
-html.cds-root [data-transcript-row] [data-cds-row-panel] [data-cds-row-panel] {
+html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) [data-cds-row-panel] {
   margin-block: 0 !important;
   margin-inline: calc(var(--claude-tool-indent) * -1) calc(var(--claude-tool-pad-x) * -1) !important;
   padding: 0.45em var(--claude-tool-pad-x) 0.6em var(--claude-tool-indent) !important;
@@ -1290,9 +1294,9 @@ html.cds-root .cds-row-line:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *),
-  html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]),
-  html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle])::before {
+  html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has([data-cds-row-toggle]):not([data-cds-row-panel] *),
+  html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle]),
+  html.cds-root [data-cds-row-panel]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line:has([data-cds-row-toggle])::before {
     transition: none !important;
   }
 }
