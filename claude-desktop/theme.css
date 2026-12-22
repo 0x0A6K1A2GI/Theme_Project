@@ -1090,13 +1090,14 @@ html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not
   box-shadow: var(--claude-tool-cap-shadow) !important;
 }
 
-/* Attached lower body shares the exact side/bottom border with zero seam gap */
+/* Attached lower body shares the exact side/bottom border; -1px overlap lets
+   row 1's border-block-start sit directly over the header cap's bottom rule. */
 html.cds-root [data-transcript-row] [data-cds-row-panel] {
   margin: -1px 0 4px 0 !important;
   padding: 0 !important;
   background-color: var(--claude-tool-surface) !important;
   border: 1px solid var(--claude-tool-border-strong) !important;
-  border-top-color: var(--claude-tool-border) !important;
+  border-top: 0 !important;
   border-radius: 0 0 8px 8px !important;
   outline: none !important;
   box-shadow: var(--claude-tool-panel-shadow) !important;
@@ -1121,7 +1122,10 @@ html.cds-root [data-transcript-row] .cds-row-line:not([data-cds-row-panel] *):no
   background-color: var(--cds-fill-ghost-hover) !important;
 }
 
-/* Inner ledger rows with quiet hollow-to-solid terracotta dot markers */
+/* Inner ledger rows with quiet hollow-to-solid terracotta dot markers.
+   Use border-block-start instead of border-block-end + :last-child because
+   React leaves collapsed nested [data-cds-row-panel] nodes mounted after a
+   row is opened once, which broke :last-child on never-opened rows. */
 html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]) {
   position: relative !important;
   margin: 0 !important;
@@ -1129,7 +1133,7 @@ html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data
   color: var(--cds-text-secondary) !important;
   background-color: transparent !important;
   border: 0 !important;
-  border-block-end: 1px solid var(--claude-tool-divider) !important;
+  border-block-start: 1px solid var(--claude-tool-divider) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   transition: background-color 140ms ease-out, color 140ms ease-out, box-shadow 140ms ease-out !important;
@@ -1149,10 +1153,6 @@ html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data
   transform: translateY(-50%) !important;
   pointer-events: none !important;
   transition: border-color 140ms ease-out, background-color 140ms ease-out !important;
-}
-
-html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):last-child {
-  border-block-end-color: transparent !important;
 }
 
 html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]):hover {
@@ -1193,7 +1193,7 @@ html.cds-root [data-transcript-row] [data-cds-row-panel] [data-cds-row-panel] {
   padding: 0.45em 0.9em 0.6em 1.85em !important;
   background-color: var(--claude-tool-inner-open-bg) !important;
   border: 0 !important;
-  border-block-end: 1px solid var(--claude-tool-divider) !important;
+  border-block-start: 1px solid var(--claude-tool-divider) !important;
   border-radius: 0 !important;
   box-shadow: inset 2px 0 0 var(--claude-accent-line) !important;
 }
