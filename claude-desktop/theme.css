@@ -236,7 +236,7 @@
   --claude-tool-inner-hover-bg: rgba(184, 85, 52, 0.045);
   --claude-tool-border: #E4DED1;
   --claude-tool-border-strong: #D3CCBC;
-  --claude-tool-divider: rgba(120, 95, 60, 0.12);
+  --claude-tool-divider: #E4DED1;
   --claude-tool-dot-ring: rgba(184, 85, 52, 0.45);
   --claude-tool-shadow: 0 1px 2px rgba(74, 52, 30, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.72);
   --claude-tool-panel-shadow: 0 2px 8px -4px rgba(74, 52, 30, 0.14), 0 1px 2px rgba(74, 52, 30, 0.04);
@@ -362,7 +362,7 @@
   --claude-tool-inner-hover-bg: rgba(217, 119, 87, 0.075);
   --claude-tool-border: #38322B;
   --claude-tool-border-strong: #4D453B;
-  --claude-tool-divider: rgba(244, 239, 230, 0.08);
+  --claude-tool-divider: #38322B;
   --claude-tool-dot-ring: rgba(217, 119, 87, 0.52);
   --claude-tool-shadow: 0 1px 2px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   --claude-tool-panel-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.50), 0 1px 2px rgba(0, 0, 0, 0.25);
@@ -479,7 +479,7 @@
     --claude-tool-inner-hover-bg: rgba(184, 85, 52, 0.045);
     --claude-tool-border: #E4DED1;
     --claude-tool-border-strong: #D3CCBC;
-    --claude-tool-divider: rgba(120, 95, 60, 0.12);
+    --claude-tool-divider: #E4DED1;
     --claude-tool-dot-ring: rgba(184, 85, 52, 0.45);
     --claude-tool-shadow: 0 1px 2px rgba(74, 52, 30, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.72);
     --claude-tool-panel-shadow: 0 2px 8px -4px rgba(74, 52, 30, 0.14), 0 1px 2px rgba(74, 52, 30, 0.04);
@@ -598,7 +598,7 @@
     --claude-tool-inner-hover-bg: rgba(217, 119, 87, 0.075);
     --claude-tool-border: #38322B;
     --claude-tool-border-strong: #4D453B;
-    --claude-tool-divider: rgba(244, 239, 230, 0.08);
+    --claude-tool-divider: #38322B;
     --claude-tool-dot-ring: rgba(217, 119, 87, 0.52);
     --claude-tool-shadow: 0 1px 2px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     --claude-tool-panel-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.50), 0 1px 2px rgba(0, 0, 0, 0.25);
@@ -1039,10 +1039,44 @@ html.cds-root [data-transcript-row] .cds-row-line [data-cds-row-toggle] [data-cd
   color: var(--claude-accent) !important;
 }
 
+html.cds-root [data-transcript-row] .cds-row-line code {
+  color: var(--claude-code-ink) !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]) {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 0 !important;
+  height: auto !important;
+  gap: 0.45em !important;
+}
+
+html.cds-root [data-transcript-row] .cds-row-line [data-cds-row-toggle] {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  gap: 0.45em !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Right-align trailing disclosure chevron without scattering label nodes */
+html.cds-root [data-transcript-row] .cds-row-line [data-cds-row-toggle] > [data-cds="Icon"]:last-child,
+html.cds-root [data-transcript-row] .cds-row-line [data-cds-row-toggle] > span:last-child:has(> [data-cds="Icon"]):not(:only-child) {
+  margin-inline-start: auto !important;
+  flex: none !important;
+}
+
 html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not([data-cds-row-panel] *) {
   position: relative !important;
-  margin-inline: 0 !important;
-  padding: 0.5em 0.9em !important;
+  margin: 0 !important;
+  padding: 0.46em 0.9em !important;
   color: var(--cds-text-secondary) !important;
   background-color: var(--claude-tool-surface) !important;
   border: 1px solid var(--claude-tool-border) !important;
@@ -1075,7 +1109,7 @@ html.cds-root [data-transcript-row] .cds-row-line:has([data-cds-row-toggle]):not
 /* Attached lower body shares the exact side/bottom border with zero seam gap */
 html.cds-root [data-transcript-row] [data-cds-row-panel] {
   margin: -1px 0 4px 0 !important;
-  padding: 2px 0 !important;
+  padding: 0 !important;
   background-color: var(--claude-tool-surface) !important;
   border: 1px solid var(--claude-tool-border-strong) !important;
   border-top-color: var(--claude-tool-border) !important;
@@ -1086,11 +1120,17 @@ html.cds-root [data-transcript-row] [data-cds-row-panel] {
   transition: none !important;
 }
 
-/* Suppress native inner rounded wrapper borders inside the group panel */
-html.cds-root [data-transcript-row] [data-cds-row-panel] :is(div, section, ul, ol):not(.cds-row-line):not(.cds-row-line *):not([data-cds-row]):not(pre):not(pre *):not([data-cds-row-panel] [data-cds-row-panel] *) {
-  border-color: transparent !important;
-  outline-color: transparent !important;
+/* Strip native wrapper boxes, padding, margins and gaps inside the group panel
+   so inner rows sit flush edge-to-edge with crisp ledger rhythm */
+html.cds-root [data-transcript-row] [data-cds-row-panel] :is(div, section, ul, ol, li):not(.cds-row-line):not(.cds-row-line *):not([data-cds-row-panel]):not([data-cds-row-panel] [data-cds-row-panel] *):not(pre):not(pre *) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
   box-shadow: none !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
 }
 
 html.cds-root [data-transcript-row] .cds-row-line:not([data-cds-row-panel] *):not(:has([data-cds-row-toggle])):hover {
@@ -1100,8 +1140,8 @@ html.cds-root [data-transcript-row] .cds-row-line:not([data-cds-row-panel] *):no
 /* Inner ledger rows with quiet hollow-to-solid terracotta dot markers */
 html.cds-root [data-transcript-row] [data-cds-row-panel] .cds-row-line:has([data-cds-row-toggle]) {
   position: relative !important;
-  margin-inline: 0 !important;
-  padding: 0.56em 0.9em 0.56em 1.85em !important;
+  margin: 0 !important;
+  padding: 0.44em 0.9em 0.44em 1.85em !important;
   color: var(--cds-text-secondary) !important;
   background-color: transparent !important;
   border: 0 !important;
