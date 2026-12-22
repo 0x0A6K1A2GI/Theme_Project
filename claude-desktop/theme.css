@@ -1266,19 +1266,21 @@ html.cds-root [data-transcript-row] [data-cds-row-panel] [data-cds-row-panel] {
   box-shadow: inset 2px 0 0 var(--claude-accent-line) !important;
 }
 
-/* Quiet transcript focus-visible rings: pressing Mod/Super on Wayland activates
-   :focus-visible on the focused message row, turning Claude's native
-   --cds-fill-accent 1px ring into a harsh opaque terracotta wireframe. */
+/* Remove transcript focus-visible rings completely (e.g. pressing Mod/Super on Wayland). */
 html.cds-root [data-transcript-row]:focus-visible,
 html.cds-root [data-transcript-row] :is(div, article, section, li):not(.cds-row-line):not(.cds-message-bubble):not(button):not(a):not(input):not(textarea):focus-visible {
   outline: none !important;
-  box-shadow: inset 0 0 0 1px var(--claude-focus-halo) !important;
+  box-shadow: none !important;
 }
 
-html.cds-root .cds-row-line:focus-visible,
+html.cds-root .cds-row-line:not([aria-expanded="true"]):not([data-state="open"]):not([data-expanded="true"]):not(:has([aria-expanded="true"], [data-state="open"], [data-expanded="true"], [data-open])):focus-visible,
 html.cds-root .cds-row-stretch:focus-visible::before {
   outline: none !important;
-  box-shadow: inset 0 0 0 1px var(--claude-focus-halo) !important;
+  box-shadow: none !important;
+}
+
+html.cds-root .cds-row-line:focus-visible {
+  outline: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
