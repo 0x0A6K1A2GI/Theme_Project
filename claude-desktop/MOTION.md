@@ -284,3 +284,17 @@ html.cds-root:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) { /
 1. 先落 **A（交互微反馈）+ D 的侧栏运行点 + C 的 `hr` 显影**：纯 CSS、改动面小、可逐条回滚。
 2. 再根据实机 DOM 确认消息挂载行为，决定 B 的入场走纯 CSS 最后一行方案还是扩展 JS 钩子的 `data-claude-enter` 方案。
 3. 工具行内层梯队淡入、chevron 旋转等依赖展开 DOM 细节的项，先在真机确认节点保留/挂载行为再实现。
+
+## 10. 已落地状态（阶段一）
+
+本分支已先实现第 1 条，全部在 `theme.css` 内并带 reduce-motion / `data-reduce-motion` 关闭规则：
+
+- A.1 按钮背景 `.cds-btn-paint` 与 `[data-cds="Icon"]` 颜色过渡；
+- A.2 侧栏 `.sb-row` 悬停/选中底色与描边、`.sb-row > button` 透明度、`.df-leading-slot` 颜色过渡；
+- A.3 `.prose a` 与表格单元格底色过渡；
+- A.4 工具签纸面 hover 1px 轻抬（展开中的 cap 不动，避免接缝错位）；
+- C.9 `hr` 手绘线 View Timeline 居中展开（不支持时自动退化为静态线）；
+- D.11 侧栏运行中会话圆点朱砂色 + 呼吸；
+- D.13 composer 聚焦 1px 轻抬与朱砂光标。
+
+尚未实现并在等待真机验证的：B（消息入场、流式淡入、工具行梯队）、JS 钩子增强（E）、chevron 旋转。

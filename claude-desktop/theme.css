@@ -117,6 +117,12 @@
   --claude-tool-pad-x: 13px;
   --claude-tool-indent: 26px;
 
+  /* Motion: calm paper-settle timings, kept below the app's own 300ms sheet duration */
+  --claude-dur-micro: 130ms;
+  --claude-dur-lift: 150ms;
+  --claude-dur-enter: 220ms;
+  --claude-ease-settle: cubic-bezier(.2, .8, .2, 1);
+
   /* Residual app tokens aligned with the shared Claude palette */
   --cds-chat-composer-link: var(--claude-link) !important;
   --cds-chat-composer-link-hover: var(--claude-link-hover) !important;
@@ -684,6 +690,7 @@ html.cds-root .prose a {
   color: var(--claude-link) !important;
   text-decoration-color: var(--claude-link-underline) !important;
   text-underline-offset: 2px !important;
+  transition: color var(--claude-dur-micro) var(--cds-ease-out), text-decoration-color var(--claude-dur-micro) var(--cds-ease-out), box-shadow var(--cds-dur-fast) var(--cds-ease-out) !important;
 }
 
 html.cds-root .prose a:hover {
@@ -720,6 +727,24 @@ html.cds-root .prose hr {
   border: none !important;
   height: 1px !important;
   background: var(--claude-rule) !important;
+}
+
+/* The hand-ruled line draws in from the middle as it enters the viewport */
+@keyframes claude-rule-draw {
+  from { clip-path: inset(0 50% 0 50%); }
+  to   { clip-path: inset(0); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html.cds-root .prose hr {
+      animation-name: claude-rule-draw;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
 }
 
 /* Keyboard keys: little raised paper keycaps */
@@ -947,6 +972,34 @@ html.cds-root .dframe-sidebar {
   box-shadow: inset -1px 0 0 var(--claude-line) !important;
 }
 
+/* Smooth hover/selection fills and fades instead of native instant swaps */
+html.cds-root .dframe-sidebar .sb-row {
+  transition: background-color var(--claude-dur-micro) var(--cds-ease-out), box-shadow var(--claude-dur-lift) var(--cds-ease-out), color var(--claude-dur-micro) var(--cds-ease-out) !important;
+}
+
+html.cds-root .dframe-sidebar .sb-row > button {
+  transition: opacity 120ms var(--cds-ease-out) !important;
+}
+
+html.cds-root .dframe-sidebar .df-leading-slot {
+  transition: color var(--claude-dur-micro) var(--cds-ease-out) !important;
+}
+
+@keyframes claude-cinnabar-breathe {
+  0%, 100% { opacity: 1; scale: 1; }
+  50%      { opacity: .55; scale: 1.18; }
+}
+
+html.cds-root .dframe-sidebar .sb-row[data-state="running"] > .sb-dot {
+  background-color: var(--claude-accent) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.cds-root .dframe-sidebar .sb-row[data-state="running"] > .sb-dot {
+    animation: claude-cinnabar-breathe 2.6s ease-in-out infinite;
+  }
+}
+
 html.cds-root .dframe-sidebar [data-row-nav] .df-leading-slot {
   color: var(--cds-text-muted) !important;
 }
@@ -1044,6 +1097,10 @@ html.cds-root .prose tbody tr:hover td {
   background-color: var(--claude-table-hover) !important;
 }
 
+html.cds-root .prose tbody td {
+  transition: background-color var(--claude-dur-micro) var(--cds-ease-out) !important;
+}
+
 /* Tool / status rows — Concept B: stitched paper slip (unified single card).
    Scope directly to .cds-row-line / [data-cds-row-panel] (excluding chrome,
    sidebar, dialogs, menus and Accordions) rather than requiring
@@ -1080,12 +1137,19 @@ html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"
   border: 1px solid var(--claude-tool-border) !important;
   border-radius: 8px !important;
   box-shadow: var(--claude-tool-shadow) !important;
-  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out !important;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, translate var(--claude-dur-lift) var(--cds-ease-out) !important;
 }
 
 html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has([data-cds-row-toggle]):not([data-cds-row-panel] *):hover {
   color: var(--cds-text-primary) !important;
   border-color: var(--claude-tool-border-strong) !important;
+}
+
+/* Standing slips lift a hair on hover; open caps stay seated so the seam holds */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.cds-root .cds-row-line:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *):has([data-cds-row-toggle]):not([data-cds-row-panel] *):hover:not([aria-expanded="true"], [data-state="open"], [data-expanded="true"], :has([aria-expanded="true"], [data-state="open"], [data-expanded="true"], [data-open])) {
+    translate: 0 -1px;
+  }
 }
 
 /* Expanded header becomes the welded top cap of the unified slip */
@@ -1305,6 +1369,15 @@ html.cds-root [data-cds="MessageActions"] .cds-btn:hover {
   color: var(--claude-accent-ink) !important;
 }
 
+/* Control feedback: hover fills and icon ink shift instead of snapping */
+html.cds-root .cds-btn-paint {
+  transition: background-color 140ms var(--cds-ease-out), box-shadow var(--cds-dur-fast) var(--cds-ease-out) !important;
+}
+
+html.cds-root [data-cds="Icon"] {
+  transition: color 140ms var(--cds-ease-out), opacity 140ms var(--cds-ease-out) !important;
+}
+
 /* Composer: borderless floating paper slip with soft all-around elevation */
 html.cds-root [data-cds-part="composer-card"] {
   background-color: var(--claude-composer-bg, var(--claude-card)) !important;
@@ -1312,13 +1385,23 @@ html.cds-root [data-cds-part="composer-card"] {
   border: 0 !important;
   outline: none !important;
   box-shadow: var(--claude-composer-shadow) !important;
-  transition: box-shadow 180ms ease-out, background-color 180ms ease-out !important;
+  transition: box-shadow 180ms ease-out, background-color 180ms ease-out, translate 180ms var(--claude-ease-settle) !important;
 }
 
 html.cds-root [data-cds-part="composer-card"]:has([data-cds="ChatComposerEditor"]:focus-within) {
   border: 0 !important;
   outline: none !important;
   box-shadow: var(--claude-composer-shadow-focus) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.cds-root [data-cds-part="composer-card"]:has([data-cds="ChatComposerEditor"]:focus-within) {
+    translate: 0 -1px;
+  }
+}
+
+html.cds-root [data-cds="ChatComposerEditor"] {
+  caret-color: var(--claude-accent) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1336,6 +1419,34 @@ html.cds-root [data-testid="composer-row-folder"] [data-cds="Icon"] {
 
 html.cds-root .cds-composer-leading .cds-btn:hover [data-cds="Icon"] {
   color: var(--claude-accent) !important;
+}
+
+/* Reduced motion: stop all theme-added motion, both OS and in-app settings */
+@media (prefers-reduced-motion: reduce) {
+  html.cds-root .cds-btn-paint,
+  html.cds-root [data-cds="Icon"],
+  html.cds-root .dframe-sidebar .sb-row,
+  html.cds-root .dframe-sidebar .sb-row > button,
+  html.cds-root .dframe-sidebar .df-leading-slot,
+  html.cds-root .prose a,
+  html.cds-root .prose tbody td,
+  html.cds-root [data-cds-part="composer-card"] {
+    transition: none !important;
+  }
+
+  html.cds-root .dframe-sidebar .sb-row[data-state="running"] > .sb-dot {
+    animation: none !important;
+  }
+}
+
+html.cds-root[data-reduce-motion="true"] :is(.cds-btn-paint, [data-cds="Icon"], .dframe-sidebar .sb-row, .dframe-sidebar .sb-row > button, .dframe-sidebar .df-leading-slot, .prose a, .prose tbody td, [data-cds-part="composer-card"]),
+html.cds-root [data-reduce-motion="true"] :is(.cds-btn-paint, [data-cds="Icon"], .dframe-sidebar .sb-row, .dframe-sidebar .sb-row > button, .dframe-sidebar .df-leading-slot, .prose a, .prose tbody td, [data-cds-part="composer-card"]) {
+  transition: none !important;
+}
+
+html.cds-root[data-reduce-motion="true"] .dframe-sidebar .sb-row[data-state="running"] > .sb-dot,
+html.cds-root [data-reduce-motion="true"] .dframe-sidebar .sb-row[data-state="running"] > .sb-dot {
+  animation: none !important;
 }
 
 /* --------------------------------------------------------------------------
