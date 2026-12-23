@@ -11,6 +11,8 @@ Claude Desktop（Linux 版 Electron 应用，`claude-desktop` 包）的 Claude �
 
 主题只覆盖 Claude Design System 的 `--cds-*` 令牌（`[data-mode=light|dark|system]`，同时覆盖应用根节点内嵌的 `.cds-root` React 容器），并针对助手 markdown 的引用块 / 行内代码 / 代码块 / `kbd` / `hr` / 列表、选区、滚动条与纸纹叠加做细节处理。由于使用 `cssOrigin: 'user'` + `!important`，优先于应用自带样式，但不会破坏组件内部有意的局部变量覆盖（如表格弱化行）。
 
+增加动效前先看 [MOTION.md](MOTION.md)：原生动效基线、可用 DOM/状态钩子、与原生 FLIP 的冲突点，以及按优先级排列的动效候选与代码草案。
+
 ## 安装 / 更新
 
 ```bash
