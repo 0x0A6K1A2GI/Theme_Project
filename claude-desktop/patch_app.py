@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Patch a Claude Desktop app.asar so every window injects the Claude theme CSS.
+"""Patch a Claude Desktop app.asar so every window injects the Claude theme.
 
 The patch appends a small hook to .vite/build/index.js inside app.asar. It reads
 ~/.config/claude-desktop-claude/theme.css (or $CLAUDE_DESKTOP_THEME_CSS) and
-calls webContents.insertCSS(..., { cssOrigin: 'user' }) on every dom-ready of
+~/.config/claude-desktop-claude/motion.js (or $CLAUDE_DESKTOP_THEME_JS), then
+injects the CSS with webContents.insertCSS(..., { cssOrigin: 'user' }) and runs
+the motion script with webContents.executeJavaScript on every dom-ready of
 every BrowserWindow.
 
 Usage: patch_app.py <source app.asar> <output app.asar>
@@ -30,13 +32,21 @@ try {
     const os = require("node:os");
     const path = require("node:path");
     const { app } = require("electron");
+    const configDir = process.env.XDG_CONFIG_HOME || path.join(os.homedir(), ".config");
     const cssPath = process.env.CLAUDE_DESKTOP_THEME_CSS ||
-      path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), ".config"), "claude-desktop-claude", "theme.css");
+      path.join(configDir, "claude-desktop-claude", "theme.css");
+    const jsPath = process.env.CLAUDE_DESKTOP_THEME_JS ||
+      path.join(configDir, "claude-desktop-claude", "motion.js");
     const inject = (contents) => {
       try {
         if (contents.isDestroyed()) return;
         const css = fs.readFileSync(cssPath, "utf8");
         if (css) void Promise.resolve(contents.insertCSS(css, { cssOrigin: "user" })).catch(() => {});
+      } catch {}
+      try {
+        if (contents.isDestroyed()) return;
+        const js = fs.readFileSync(jsPath, "utf8");
+        if (js) void Promise.resolve(contents.executeJavaScript(js)).catch(() => {});
       } catch {}
     };
     app.on("web-contents-created", (_event, contents) => {

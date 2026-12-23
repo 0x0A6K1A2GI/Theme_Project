@@ -1387,8 +1387,12 @@ html.cds-root .cds-btn-paint {
   transition: background-color 140ms var(--cds-ease-out), box-shadow var(--cds-dur-fast) var(--cds-ease-out) !important;
 }
 
+/* Longhands keep native rotate/translate utilities (e.g. disclosure carets)
+   alive while letting their ink and rotation share the paper-settle timing. */
 html.cds-root [data-cds="Icon"] {
-  transition: color 140ms var(--cds-ease-out), opacity 140ms var(--cds-ease-out) !important;
+  transition-property: color, opacity, rotate, translate, scale, transform !important;
+  transition-duration: 140ms, 140ms, 180ms, 180ms, 180ms, 180ms !important;
+  transition-timing-function: var(--cds-ease-out), var(--cds-ease-out), var(--claude-ease-settle), var(--claude-ease-settle), var(--claude-ease-settle), var(--claude-ease-settle) !important;
 }
 
 /* Composer: borderless floating paper slip with soft all-around elevation */
@@ -1434,6 +1438,43 @@ html.cds-root .cds-composer-leading .cds-btn:hover [data-cds="Icon"] {
   color: var(--claude-accent) !important;
 }
 
+/* --------------------------------------------------------------------------
+   Motion — paper-settle entrances (phase 2)
+   -------------------------------------------------------------------------- */
+
+/* New user message: ink settles into the page (bubble tagged by motion.js) */
+@keyframes claude-ink-settle {
+  from { opacity: 0; translate: 0 6px; scale: .996; }
+  to   { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+/* Streaming reply: soft ink fade while the app's own spring rise runs */
+@keyframes claude-reply-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Tool rows revealed inside an expanding panel step down like ledger lines */
+@keyframes claude-ledger-in {
+  from { opacity: 0; transform: translateY(-2px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.cds-root [data-cds="UserMessage"] .cds-message-bubble[data-claude-enter="user"] {
+    animation: claude-ink-settle var(--claude-dur-enter) var(--claude-ease-settle) backwards;
+  }
+
+  html.cds-root [data-transcript-row] [data-reply-scope] > [data-is-streaming="true"] {
+    animation: claude-reply-fade var(--claude-dur-enter) var(--cds-ease-out) backwards;
+  }
+
+  html.cds-root [data-cds-row-panel][data-open][data-claude-open]:not(.dframe-sidebar *, .cds-dialog *, [role="dialog"] *, [data-cds-popup] *, [role="menu"] *, [data-cds="Accordion"] *) .cds-row-line {
+    animation: claude-ledger-in var(--claude-dur-enter) var(--cds-ease-out) backwards;
+    animation-delay: calc(var(--claude-stagger, 0) * 24ms);
+  }
+}
+
 /* Reduced motion: stop all theme-added motion, both OS and in-app settings */
 @media (prefers-reduced-motion: reduce) {
   html.cds-root .cds-btn-paint,
@@ -1452,11 +1493,24 @@ html.cds-root .cds-composer-leading .cds-btn:hover [data-cds="Icon"] {
   html.cds-root .dframe-sidebar .status-dot[data-kind="running"] {
     animation: none !important;
   }
+
+  html.cds-root .cds-message-bubble[data-claude-enter="user"],
+  html.cds-root [data-transcript-row] [data-reply-scope] > [data-is-streaming="true"],
+  html.cds-root [data-cds-row-panel][data-open][data-claude-open] .cds-row-line {
+    animation: none !important;
+  }
 }
 
 html.cds-root[data-reduce-motion="true"] :is(.cds-btn-paint, [data-cds="Icon"], .dframe-sidebar .sb-row, .dframe-sidebar .sb-row > button, .dframe-sidebar .df-leading-slot, .prose a, .prose tbody td, [data-cds-part="composer-card"]),
 html.cds-root [data-reduce-motion="true"] :is(.cds-btn-paint, [data-cds="Icon"], .dframe-sidebar .sb-row, .dframe-sidebar .sb-row > button, .dframe-sidebar .df-leading-slot, .prose a, .prose tbody td, [data-cds-part="composer-card"]) {
   transition: none !important;
+}
+
+html.cds-root[data-reduce-motion="true"] :is(.cds-message-bubble[data-claude-enter="user"], [data-transcript-row] [data-reply-scope] > [data-is-streaming="true"], [data-cds-row-panel][data-open][data-claude-open] .cds-row-line),
+html.cds-root [data-reduce-motion="true"] :is(.cds-message-bubble[data-claude-enter="user"], [data-transcript-row] [data-reply-scope] > [data-is-streaming="true"], [data-cds-row-panel][data-open][data-claude-open] .cds-row-line),
+html.cds-root[data-motion-rest] :is(.cds-message-bubble[data-claude-enter="user"], [data-transcript-row] [data-reply-scope] > [data-is-streaming="true"], [data-cds-row-panel][data-open][data-claude-open] .cds-row-line),
+html.cds-root [data-motion-rest] :is(.cds-message-bubble[data-claude-enter="user"], [data-transcript-row] [data-reply-scope] > [data-is-streaming="true"], [data-cds-row-panel][data-open][data-claude-open] .cds-row-line) {
+  animation: none !important;
 }
 
 html.cds-root[data-reduce-motion="true"] .dframe-sidebar .sb-row[data-state="running"] > .sb-dot,

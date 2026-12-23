@@ -15,22 +15,43 @@ TARGET_ROOT="${CLAUDE_DESKTOP_TARGET_ROOT:-$HOME/.local/opt/claude-desktop-claud
 TARGET_APP="$TARGET_ROOT/claude-desktop"
 STAMP_FILE="$TARGET_ROOT/.source-asar.sha256"
 CSS_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/claude-desktop-claude"
+CSS_SRC="$SCRIPT_DIR/theme.css"
+JS_SRC="$SCRIPT_DIR/motion.js"
 CSS_DEST="$CSS_DIR/theme.css"
+JS_DEST="$CSS_DIR/motion.js"
 LAUNCHER="${CLAUDE_DESKTOP_LAUNCHER:-$HOME/.local/bin/claude-desktop}"
 
 if [[ ! -x "$SRC_APP/claude-desktop" || ! -f "$SRC_APP/resources/app.asar" ]]; then
   echo "error: Claude Desktop not found at $SRC_APP" >&2
   exit 1
 fi
-if [[ ! -f "$SCRIPT_DIR/theme.css" ]]; then
+if [[ ! -f "$CSS_SRC" ]]; then
   echo "error: theme.css not found beside install.sh" >&2
+  exit 1
+fi
+if [[ ! -f "$JS_SRC" ]]; then
+  echo "error: motion.js not found beside install.sh" >&2
   exit 1
 fi
 
 mkdir -p "$TARGET_ROOT" "$CSS_DIR" "$(dirname -- "$LAUNCHER")"
 SRC_STAMP="$(sha256sum "$SRC_APP/resources/app.asar" | awk '{print $1}')"
+PATCH_STAMP="$(sha256sum "$SCRIPT_DIR/patch_app.py" | awk '{print $1}')"
+STAMP_VALUE="$SRC_STAMP:$PATCH_STAMP"
 
-if [[ ! -x "$TARGET_APP/claude-desktop" || ! -f "$TARGET_APP/resources/app.asar" || ! -f "$STAMP_FILE" || "$(cat "$STAMP_FILE" 2>/dev/null || true)" != "$SRC_STAMP" ]]; then
+CURRENT_STAMP="$(cat "$STAMP_FILE" 2>/dev/null || true)"
+
+if [[ -x "$TARGET_APP/claude-desktop" && -f "$TARGET_APP/resources/app.asar" && -f "$STAMP_FILE" ]] && [[ "$CURRENT_STAMP" == "$SRC_STAMP" || "$CURRENT_STAMP" == "$SRC_STAMP:"* ]]; then
+  if [[ "$CURRENT_STAMP" == "$STAMP_VALUE" ]]; then
+    echo "Patched Claude Desktop copy is up to date: $TARGET_APP"
+  else
+    echo "Updating app.asar hook in $TARGET_APP ..."
+    PATCHED_TMP="$TARGET_APP/resources/app.asar.theme-tmp"
+    python3 "$SCRIPT_DIR/patch_app.py" "$SRC_APP/resources/app.asar" "$PATCHED_TMP"
+    mv -f "$PATCHED_TMP" "$TARGET_APP/resources/app.asar"
+    printf '%s\n' "$STAMP_VALUE" > "$STAMP_FILE"
+  fi
+else
   echo "Syncing Claude Desktop into $TARGET_APP ..."
   rm -rf "$TARGET_APP"
   cp -a --no-preserve=ownership "$SRC_APP" "$TARGET_APP"
@@ -38,14 +59,14 @@ if [[ ! -x "$TARGET_APP/claude-desktop" || ! -f "$TARGET_APP/resources/app.asar"
   rm -f "$TARGET_APP/chrome-sandbox"
   ln -s "$SRC_APP/chrome-sandbox" "$TARGET_APP/chrome-sandbox"
   python3 "$SCRIPT_DIR/patch_app.py" "$SRC_APP/resources/app.asar" "$TARGET_APP/resources/app.asar"
-  printf '%s\n' "$SRC_STAMP" > "$STAMP_FILE"
-else
-  echo "Patched Claude Desktop copy is up to date: $TARGET_APP"
+  printf '%s\n' "$STAMP_VALUE" > "$STAMP_FILE"
 fi
 
-# Keep the live CSS copy synced with the repository source.
-install -m 644 "$SCRIPT_DIR/theme.css" "$CSS_DEST"
+# Keep the live CSS / motion script copies synced with the repository source.
+install -m 644 "$CSS_SRC" "$CSS_DEST"
+install -m 644 "$JS_SRC" "$JS_DEST"
 echo "Installed CSS: $CSS_DEST"
+echo "Installed JS: $JS_DEST"
 
 TARGET_BIN="$TARGET_APP/claude-desktop"
 if [[ -e "$LAUNCHER" && "$(cat "$LAUNCHER" 2>/dev/null || true)" != *"$TARGET_BIN"* ]]; then

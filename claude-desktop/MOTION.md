@@ -297,4 +297,23 @@ html.cds-root:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) { /
 - D.11 侧栏运行中会话圆点朱砂色 + 呼吸（同时覆盖经典 `.sb-row[data-state="running"] > .sb-dot` 与 hub 侧栏的 `[data-row-decoration] .df-tab-dot-running` 图标；后者原生只做 1.2s 透明度闪烁）；
 - D.13 composer 聚焦 1px 轻抬与朱砂光标。
 
-尚未实现并在等待真机验证的：B（消息入场、流式淡入、工具行梯队）、JS 钩子增强（E）、chevron 旋转。
+尚未实现并在等待真机验证的：JS 钩子增强（E）。
+
+## 11. 已落地状态（阶段二）
+
+阶段二把 B.5–B.8 落地；除 chevron 过渡外都需要一点 DOM 事实支撑，已从 `ion-dist.asar` 源码核对：
+
+- **B.5 用户消息气泡 · 墨落**
+  - `patch_app.py` 的钩子在 `dom-ready` 除了 `insertCSS`，还会 `executeJavaScript` 读取 `~/.config/claude-desktop-claude/motion.js`（可用 `$CLAUDE_DESKTOP_THEME_JS` 覆盖）；`install.sh` 同步该文件，并把 `patch_app.py` 的哈希也计入重建戳。
+  - `motion.js` 在首屏转写出现后延迟 700ms（无转写时最多 2.4s）才开始监听新增节点；只对**单个**、位于 `[data-transcript-row]` 内、视口下方（且不在滚动容器上 35%）的新 `[data-cds="UserMessage"]` 气泡加 `data-claude-enter="user"`，多点同批插入（会话切换 / 历史加载）直接跳过；气泡文本做 1.5s 去重。
+  - CSS：`.cds-message-bubble[data-claude-enter="user"]` 播放 `claude-ink-settle`（220ms，`opacity 0→1`、`translate 0 6px→0`、`scale .996→1`，`backwards`），`animationend` 或 900ms 后由脚本移除标记。源生 `UserMessage` 没有入场动画（`c94540107` 里 450ms 的 `_enter_1htpu` 只属于特定 coach 场景），因此不会叠加。
+- **B.6 流式回复淡入**
+  - 原生 `OA` 组件在 Chrome 下用 WAAPI 对 `[data-transcript-live]` 做 1.1s 弹簧 `translateY(10px→0)`（`message-fade-up` 是回退路径），没有透明度变化。主题只在其外层 `[data-transcript-row] [data-reply-scope] > [data-is-streaming="true"]` 加 `claude-reply-fade`（220ms 纯 opacity），不触碰原生 `message-fade-up` 关键帧。
+- **B.7 工具行展开梯队**
+  - 展开面板 `$0` 组件会给 `[data-cds-row-panel]` 加 `data-open` / `data-closed`，首次打开前节点不存在，折叠后保留挂载（`hidden`）。`motion.js` 监听 `data-open` 属性变化与新插入的 `[data-cds-row-panel][data-open]`，给面板加 `data-claude-open`，并按 DOM 顺序给内部 `.cds-row-line` 写 `--claude-stagger`（封顶 6）。
+  - CSS：`[data-cds-row-panel][data-open][data-claude-open] .cds-row-line` 播放 `claude-ledger-in`（220ms，`opacity 0→1`、`transform: translateY(-2px→0)`，`backwards`），`animation-delay: calc(var(--claude-stagger, 0) * 24ms)`。用 `transform` 而不是独立 `translate`，不顶掉行悬停的 `translate: 0 -1px`；折叠时 `data-open` 移除，再次展开会重新触发。
+- **B.8 展开箭头**
+  - 原生 `DisclosureCaret` 渲染 `[data-cds="Icon"]`（`CaretDownSmall`），靠 `-rotate-90` 类与 `transition-transform duration-fast` 旋转。阶段一给 `[data-cds="Icon"]` 写的 `transition` 简写会把这条旋转过渡顶掉，现改为长写 `transition-property/duration/timing-function`：颜色/透明度 140ms，`rotate/translate/scale/transform` 180ms `--claude-ease-settle`，原生旋转状态类无需改动。
+- **Reduce Motion**：新增动画同时列入 `@media (prefers-reduced-motion: reduce)`、根/子级 `[data-reduce-motion="true"]` 与 `[data-motion-rest]` 的 `animation: none !important` 规则；`motion.js` 在这些状态下也不再标记新消息。
+
+真机验证仍需确认：新发消息是否只播一次、会话切换/滚动回填不重播；工具行展开的梯队节奏；箭头旋转观感；以及亮/暗/减少动态效果下的表现。
