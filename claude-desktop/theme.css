@@ -990,21 +990,24 @@ html.cds-root .dframe-sidebar .df-leading-slot {
   50%      { opacity: .55; scale: 1.18; }
 }
 
-/* Running sign: classic rows use an empty <b class="sb-dot">, the hub sidebar
-   renders an icon carrying .df-tab-dot-running inside [data-row-decoration]. */
-html.cds-root .dframe-sidebar .sb-row[data-state="running"] > .sb-dot {
-  background-color: var(--claude-accent) !important;
-}
-
-html.cds-root .dframe-sidebar .df-tab-dot-running {
+/* Running sign: classic rows use an empty <b class="sb-dot">; the hub sidebar
+   renders an icon carrying .df-tab-dot-running inside [data-row-decoration].
+   The Pulse span paints its fill through inline `background`, so the accent
+   must override background-color (color alone only covers the currentColor
+   branch), and legacy rows use .status-dot[data-kind="running"]. */
+html.cds-root .dframe-sidebar .sb-row[data-state="running"] > .sb-dot,
+html.cds-root .dframe-sidebar .df-tab-dot-running,
+html.cds-root .dframe-sidebar .status-dot[data-kind="running"] {
   color: var(--claude-accent) !important;
+  background-color: var(--claude-accent) !important;
   transform-box: fill-box;
   transform-origin: center;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html.cds-root .dframe-sidebar .sb-row[data-state="running"] > .sb-dot,
-  html.cds-root .dframe-sidebar .df-tab-dot-running {
+  html.cds-root .dframe-sidebar .df-tab-dot-running,
+  html.cds-root .dframe-sidebar .status-dot[data-kind="running"] {
     animation: claude-cinnabar-breathe 2.6s ease-in-out infinite !important;
     transform-origin: center;
   }
@@ -1445,7 +1448,8 @@ html.cds-root .cds-composer-leading .cds-btn:hover [data-cds="Icon"] {
   }
 
   html.cds-root .dframe-sidebar .sb-row[data-state="running"] > .sb-dot,
-  html.cds-root .dframe-sidebar .df-tab-dot-running {
+  html.cds-root .dframe-sidebar .df-tab-dot-running,
+  html.cds-root .dframe-sidebar .status-dot[data-kind="running"] {
     animation: none !important;
   }
 }
@@ -1459,8 +1463,12 @@ html.cds-root[data-reduce-motion="true"] .dframe-sidebar .sb-row[data-state="run
 html.cds-root [data-reduce-motion="true"] .dframe-sidebar .sb-row[data-state="running"] > .sb-dot,
 html.cds-root[data-reduce-motion="true"] .dframe-sidebar .df-tab-dot-running,
 html.cds-root [data-reduce-motion="true"] .dframe-sidebar .df-tab-dot-running,
+html.cds-root[data-reduce-motion="true"] .dframe-sidebar .status-dot[data-kind="running"],
+html.cds-root [data-reduce-motion="true"] .dframe-sidebar .status-dot[data-kind="running"],
 html.cds-root[data-motion-rest] .dframe-sidebar .df-tab-dot-running,
-html.cds-root [data-motion-rest] .dframe-sidebar .df-tab-dot-running {
+html.cds-root [data-motion-rest] .dframe-sidebar .df-tab-dot-running,
+html.cds-root[data-motion-rest] .dframe-sidebar .status-dot[data-kind="running"],
+html.cds-root [data-motion-rest] .dframe-sidebar .status-dot[data-kind="running"] {
   animation: none !important;
 }
 
