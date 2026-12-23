@@ -294,7 +294,7 @@ html.cds-root:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) { /
 - A.3 `.prose a` 与表格单元格底色过渡；
 - A.4 工具签纸面 hover 1px 轻抬（展开中的 cap 不动，避免接缝错位）；
 - C.9 `hr` 手绘线 View Timeline 居中展开（不支持时自动退化为静态线）；
-- D.11 侧栏运行中会话圆点朱砂色 + 呼吸；
+- D.11 侧栏运行中会话圆点朱砂色 + 呼吸（同时覆盖经典 `.sb-row[data-state="running"] > .sb-dot` 与 hub 侧栏的 `[data-row-decoration] .df-tab-dot-running` 图标；后者原生只做 1.2s 透明度闪烁）；
 - D.13 composer 聚焦 1px 轻抬与朱砂光标。
 
 尚未实现并在等待真机验证的：B（消息入场、流式淡入、工具行梯队）、JS 钩子增强（E）、chevron 旋转。
